@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>Archives des Volla - Azkali</title>
+	<atom:link href="https://azka.li/category/mobile-linux/volla/feed/" rel="self" type="application/rss+xml" />
+	<link>https://azka.li/category/mobile-linux/volla/</link>
+	<description>Personal blog of Azkali</description>
+	<lastBuildDate>Sun, 18 Oct 2026 15:49:16 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=7.1.5</generator>
+	<item>
+		<title>What I&#8217;ve been pushing to the UBports GitLab lately</title>
+		<link>https://azka.li/what-ive-been-pushing-to-the-ubports-gitlab-lately/</link>
+		
+		<dc:creator><![CDATA[azkali]]></dc:creator>
+		<pubDate>Thu, 16 Jul 2026 13:27:49 +0000</pubDate>
+				<category><![CDATA[Volla]]></category>
+		<guid isPermaLink="false">https://azka.li/?p=383</guid>
+
+					<description><![CDATA[<p>A roundup of my recent UBports GitLab merge requests, grouped by theme: the big Mir 2 display-stack port, the Volla-sponsored powersave and battery work, charge limiting, small device niceties, and boot/build plumbing.</p>
+<p>L’article <a href="https://azka.li/what-ive-been-pushing-to-the-ubports-gitlab-lately/">What I&#8217;ve been pushing to the UBports GitLab lately</a> est apparu en premier sur <a href="https://azka.li">Azkali</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<div class="wp-block-group post-hero is-layout-flow wp-block-group-is-layout-flow">
+<div class="wp-block-group frame is-layout-flow wp-block-group-is-layout-flow">
+<figure class="wp-block-image"><img decoding="async" src="/wp-content/themes/azkali/assets/moon.webp" alt="" /></figure>
+</div>
+</div>
+
+
+
+<div class="wp-block-group layout is-layout-flow wp-block-group-is-layout-flow">
+<aside class="wp-block-group toc is-layout-flow wp-block-group-is-layout-flow">
+<h4 class="wp-block-heading">Contents</h4>
+
+
+
+<ol class="wp-block-list">
+<li><a href="#s0">Preamble</a></li>
+
+
+
+<li><a href="#s1">The big one: porting the display stack to Mir 2</a></li>
+
+
+
+<li><a href="#s2">Power saving and battery — the Volla-sponsored set</a></li>
+
+
+
+<li><a href="#s3">Charge limiting — stop at 80, live longer</a></li>
+
+
+
+<li><a href="#s4">Small device niceties</a></li>
+
+
+
+<li><a href="#s5">Boot and build plumbing</a></li>
+
+
+
+<li><a href="#s6">So what’s next?</a></li>
+
+
+
+<li><a href="#thanks">Special thanks &amp; sources</a></li>
+</ol>
+</aside>
+
+
+
+<article class="wp-block-group prose is-layout-flow wp-block-group-is-layout-flow">
+<h2 id="s0" class="wp-block-heading"><span class="n">00</span> Preamble</h2>
+
+
+
+<p class="wp-block-paragraph">I don’t write much about the <em>upstream</em> side of my Volla work most of what ends up on this blog is the device-specific stuff, the kernels and the boot delays and the things that make a tablet feel like a tablet. But a lot of the work doesn’t live in a device tree. It lives in merge requests against the UBports GitLab, where it gets argued over, reworked, sometimes merged, sometimes closed, and occasionally just sits there waiting for a reviewer to wake up.</p>
+
+
+
+<p class="wp-block-paragraph">So this one is a little tour of what I’ve had open lately. Less of a how-to, more of a “here’s where my time went”. I’ll group it by theme and I’ll be honest about status “merged” only means merged, everything else is open or still under review. All of this is the state of things as of mid-June 2026, and on a fast-moving project states can change under you between the time I write this and the time you read it…</p>
+
+
+
+<p class="wp-block-paragraph">The merge-request references below link to the relevant discussions and diffs. Statuses describe the period covered by this article; follow the links for the current state.</p>
+
+
+
+<h2 id="s1" class="wp-block-heading"><span class="n">01</span> The big one: porting the display stack to Mir 2</h2>
+
+
+
+<p class="wp-block-paragraph">This is the meaty one, so it goes first. Ubuntu Touch is moving to 26.04 / Resolute Racon, and the plan is to move forward on historical technical debt. The whole display stack has to come up onto <strong>Mir 2.x</strong> and its MirAL idiom. That’s not a tidy little patch it’s surgery on the thing that draws every pixel on the screen, and if you get it wrong nothing boots to a UI at all.</p>
+
+
+
+<p class="wp-block-paragraph">The core of it is <strong>lomiri-system-compositor <a href="https://gitlab.com/ubports/development/core/lomiri-system-compositor/-/merge_requests/39" aria-label="lomiri-system-compositor merge request 39">!39</a></strong> — <em>“Port to mir 2.x MirAL”</em>. The system compositor used to be written by subclassing <code>mir::Server</code> directly; the modern way is the MirAL idiom, so it had to be essentially rewritten around that. Still <strong>open</strong>, because it’s the keystone and I’d rather it be right than fast.</p>
+
+
+
+<p class="wp-block-paragraph">Underneath that sits the graphics platform. <strong>mir-android2-platform <a href="https://gitlab.com/ubports/development/core/hybris-support/mir-android2-platform/-/merge_requests/20" aria-label="mir-android2-platform merge request 20">!20</a></strong> ports the Halium / libhybris android platform to the Mir 2.25 buffer API — which also drags the whole thing into C++20. This one I didn’t start from scratch: it builds on NotKit / TheKit’s earlier mir2 branch, so a lot of credit there is theirs. Also <strong>open</strong>.</p>
+
+
+
+<p class="wp-block-paragraph">Then there’s the chain of consumers that have to stop talking to the old Mir client library:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>lomiri-app-launch <a href="https://gitlab.com/ubports/development/core/lomiri-app-launch/-/merge_requests/79" aria-label="lomiri-app-launch merge request 79">!79</a></strong> — drop <code>mirclient</code>, switch to the Wayland QPA, and disable client-side decorations. Open.</li>
+
+
+
+<li><strong>qtmir <a href="https://gitlab.com/ubports/development/core/qtmir/-/merge_requests/107" aria-label="qtmir merge request 107">!107</a></strong> — <em>“Fix synchronization bug with Mir2 crashing Mir”</em>. This one is <strong>merged</strong>, which is a nice feeling because a sync bug that crashes the compositor is exactly the kind of thing that makes the whole port look broken when it isn’t.</li>
+
+
+
+<li><strong>qtmir <a href="https://gitlab.com/ubports/development/core/qtmir/-/merge_requests/90" aria-label="qtmir merge request 90">!90</a></strong> (still a draft) — fixing the cursor position after a screen rotation, the classic <code>mapFromGlobal</code> story where the pointer lands somewhere that made sense before you turned the screen.</li>
+
+
+
+<li><strong>qtmir <a href="https://gitlab.com/ubports/development/core/qtmir/-/merge_requests/114" aria-label="qtmir merge request 114">!114</a></strong> — use <code>Qt::AutoConnection</code> instead of <code>Qt::DirectConnection</code>, a threading fix. Open.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">And the boring-but-necessary plumbing: <strong>packaging/mir2 <a href="https://gitlab.com/ubports/development/core/packaging/mir2/-/merge_requests/2" aria-label="mir2 merge request 2">!2</a></strong>, <em>“Sync mir 2.25.2-5 from Debian unstable”</em> — because before you can port onto Mir 2.25 you need Mir 2.25 actually packaged for us. Open. (sunweaver has been the one keeping the qtmir packaging sane through all this credit where it’s due.)</p>
+
+
+
+<p class="wp-block-paragraph">One thing I’m a little proud of: a couple of the bugs I hit weren’t <em>ours</em>, they were in Mir itself, in the path where Mir runs nested under another compositor. So I sent them upstream <strong><a href="https://github.com/canonical/mir/pull/5020">canonical/mir PR #5020</a></strong>, two fixes: fall back to the output-mode size when we get a zero-size <code>toplevel_configure</code>, and retry <code>poll()</code> on <code>EINTR</code> instead of just dying. Open upstream at the time of writing. It’s always a good sign when a downstream port starts handing fixes <em>back</em> up the river.</p>
+
+
+
+<h2 id="s2" class="wp-block-heading"><span class="n">02</span> Power saving and battery  </h2>
+
+
+
+<p class="wp-block-paragraph">The heart of it is <strong>repowerd <a href="https://gitlab.com/ubports/development/core/repowerd/-/merge_requests/101" aria-label="repowerd merge request 101">!101</a></strong>: a proper CPU power-save service plus a battery-saver mode. It exposes a new <code>com.lomiri.Repowerd.PowerSaver</code> interface, it can cap the per-cluster maximum CPU frequency (through the MediaTek PPM, or just <code>scaling_max_freq</code>), and it implements a Samsung-style battery saver — drop 5G down to LTE, knock 10% off the brightness, shorten the sleep timeouts. Nothing exotic, all the boring levers that together buy you real minutes. Open; mariogrip has been reviewing it.</p>
+
+
+
+<p class="wp-block-paragraph">A service nobody can toggle is useless, so it needed UI on both ends:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>lomiri-system-settings <a href="https://gitlab.com/ubports/development/core/lomiri-system-settings/-/merge_requests/546" aria-label="lomiri-system-settings merge request 546">!546</a></strong> — the battery-saver section in the Battery panel, wired to that <code>PowerSaver</code> service. Open; peat-psuwit is reviewing.</li>
+
+
+
+<li><strong>ayatana-indicator-power <a href="https://gitlab.com/ubports/development/core/packaging/ayatana-indicators/ayatana-indicator-power/-/merge_requests/12" aria-label="ayatana-indicator-power merge request 12">!12</a></strong> — a battery-saver toggle right in the power indicator, driven by the same repowerd PowerSaver, and politely hidden when the service isn’t there at all. There’s an upstream form of it too: <strong><a href="https://github.com/AyatanaIndicators/ayatana-indicator-power/pull/99">AyatanaIndicators/ayatana-indicator-power PR #99</a></strong>, because the indicator isn’t only ours and it’s rude to fork what you can upstream.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Not everything landed the way I first drew it, and I’d rather say so. <strong>deviceinfo <a href="https://gitlab.com/ubports/development/core/deviceinfo/-/merge_requests/38" aria-label="deviceinfo merge request 38">!38</a></strong> was going to store the power-save profiles the per-device LITTLE / BIG max-kHz numbers inside the device configs. In the end I <strong>closed</strong> it: the reviewer steered the profiles to live somewhere else, and once that decision was made the MR didn’t have a reason to exist anymore. That’s not a failure, that’s just review doing its job, but it’s an honest part of the picture.</p>
+
+
+
+<p class="wp-block-paragraph">There’s also <strong>repowerd <a href="https://gitlab.com/ubports/development/core/repowerd/-/merge_requests/103" aria-label="repowerd merge request 103">!103</a></strong> (a draft) an Android 10+ <code>SystemSuspend</code> wakelock backend, closing #43. Still cooking.</p>
+
+
+
+<h2 id="s3" class="wp-block-heading"><span class="n">03</span> Charge limiting — stop at 80, live longer</h2>
+
+
+
+<p class="wp-block-paragraph">Related but its own thing: capping the charge at around 80–85% so the cell doesn’t sit at a constant 100% and die young. <strong>lomiri-system-settings <a href="https://gitlab.com/ubports/development/core/lomiri-system-settings/-/merge_requests/506" aria-label="lomiri-system-settings merge request 506">!506</a></strong> <em>“Add battery charge limiter for mediatek devices”</em>  is the UI for that on MTK hardware. It’s open and it’s had a long review; peat-psuwit drove most of the design discussion, and honestly the back-and-forth made it better.</p>
+
+
+
+<p class="wp-block-paragraph">The interesting part is the journey of the enforcement logic. It started life as a little standalone <code>chargepolicyd</code> proof-of-concept a daemon whose whole job was to watch the battery and stop the charge and the conclusion of the review was that a separate daemon was the wrong shape for it. So it got folded into repowerd as a proper service instead. Less code to babysit, one fewer thing in the process list, and it sits next to the power-save logic where it belongs.</p>
+
+
+
+<h2 id="s4" class="wp-block-heading"><span class="n">04</span> Small device niceties</h2>
+
+
+
+<p class="wp-block-paragraph">Not everything has to be a saga. Some MRs are just small quality-of-life things that I wanted on my own devices and figured others would too.</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>lomiri <a href="https://gitlab.com/ubports/development/core/lomiri/-/merge_requests/160" aria-label="lomiri merge request 160">!160</a></strong> — <em>“Add reboot to recovery option”</em>, a <em>“Restart to Recovery”</em> entry in the power dialog. It’s gated twice: behind a deviceinfo capability so it only shows where it actually works, and behind a GSettings opt-in so it’s not in your face by default. Open.</li>
+
+
+
+<li><strong>deviceinfo <a href="https://gitlab.com/ubports/development/core/deviceinfo/-/merge_requests/37" aria-label="deviceinfo merge request 37">!37</a></strong> — the other half of that: it adds the capability keys <code>supportsRebootToRecovery</code> (the one !160 keys off) and <code>supportsMultiColorLed</code>. Open.</li>
+
+
+
+<li><strong>seeds/ubuntu-touch <a href="https://gitlab.com/ubports/development/core/seeds/ubuntu-touch/-/merge_requests/137" aria-label="ubuntu-touch merge request 137">!137</a></strong> — add <code>python3-evdev</code> to the seed, for the Touchpad gesture service that needs it. Tiny, one-line in spirit, and <strong>merged</strong>. Sometimes the small ones go through clean and it’s lovely.</li>
+</ul>
+
+
+
+<h2 id="s5" class="wp-block-heading"><span class="n">05</span> Boot and build plumbing</h2>
+
+
+
+<p class="wp-block-paragraph">Last theme, the least glamorous and the closest to the metal the porting tools and the device kernels. Nobody cheers for build plumbing, but it’s where a lot of the “why does this device take eight seconds to show a logo” answers actually live.</p>
+
+
+
+<p class="wp-block-paragraph">On the generic side, in <code>halium-generic-adaptation-build-tools</code>:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong><a href="https://gitlab.com/ubports/porting/community-ports/halium-generic-adaptation-build-tools/-/merge_requests/69" aria-label="halium-generic-adaptation-build-tools merge request 69">!69</a></strong> <em>“dtbo: add dtbo_ids”</em> — <strong>merged</strong>.</li>
+
+
+
+<li><strong><a href="https://gitlab.com/ubports/porting/community-ports/halium-generic-adaptation-build-tools/-/merge_requests/72" aria-label="halium-generic-adaptation-build-tools merge request 72">!72</a></strong> <em>“make-bootimage.sh: extract ramdisk before copy and compress”</em> — open.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">And the device kernels themselves:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>android_kernel_volla_mt8781 <a href="https://gitlab.com/ubports/porting/reference-device-ports/halium13/volla-tablet/android_kernel_volla_mt8781/-/merge_requests/6" aria-label="android_kernel_volla_mt8781 merge request 6">!6</a></strong> — dts fixes for boot delays and TCPC conflicts. Open. (This is the one chasing those slow-boot seconds.)</li>
+
+
+
+<li><strong>android_kernel_volla_mt8781 <a href="https://gitlab.com/ubports/porting/reference-device-ports/halium13/volla-tablet/android_kernel_volla_mt8781/-/merge_requests/4" aria-label="android_kernel_volla_mt8781 merge request 4">!4</a></strong> — hybrid touchscreen support. <strong>Merged.</strong></li>
+
+
+
+<li><strong>kernel-volla-mt6877</strong> (the Quintus) <strong><a href="https://gitlab.com/ubports/porting/reference-device-ports/halium13/volla-phone-quintus/kernel-volla-mt6877/-/merge_requests/7" aria-label="kernel-volla-mt6877 merge request 7">!7</a></strong> — boot-speed optimizations. Open.</li>
+
+
+
+<li><strong>kernel-volla-mt6877 <a href="https://gitlab.com/ubports/porting/reference-device-ports/halium13/volla-phone-quintus/kernel-volla-mt6877/-/merge_requests/6" aria-label="kernel-volla-mt6877 merge request 6">!6</a></strong> — a USB gadget scatter-gather fix. <strong>Merged.</strong></li>
+</ul>
+
+
+
+<h2 id="s6" class="wp-block-heading"><span class="n">06</span> So what’s next?</h2>
+
+
+
+<p class="wp-block-paragraph">The honest answer is: land the Mir 2 port. Everything in section 1 is the difference between Ubuntu Touch having a better future or not, and we are <em>this close</em>. The powersave and charge-limiter work is the stuff I most want in users’ hands, and that one is mostly a matter of grinding through review.</p>
+
+
+
+<p class="wp-block-paragraph">If you want to actually watch any of this happen, it’s all out in the open on the UBports GitLab come read the diffs, come argue with me in the threads, that’s the whole point of doing it upstream.</p>
+
+
+
+<div id="thanks" class="wp-block-group thanks is-layout-flow wp-block-group-is-layout-flow">
+<h2 id="thanks-h" class="wp-block-heading">Special thanks</h2>
+
+
+
+<p class="wp-block-paragraph">Special thanks to peat-psuwit (Ratchanan Srirattanamet) for driving the charge-limiter design and reviewing half of this, to NotKit / TheKit whose mir2 work the android2 platform is built on, to mariogrip for reviewing the powersave set, and to sunweaver for keeping the qtmir packaging together. And to Volla / Volla Systeme GmbH, the reason I got to do it properly instead of in stolen evenings.</p>
+
+
+
+<h3 class="wp-block-heading">Sources &amp; further reading</h3>
+
+
+
+<ul class="wp-block-list sources">
+<li>The UBports GitLab — <code>gitlab.com/ubports</code> (the MRs above, by <code>repo!NN</code>)</li>
+
+
+
+<li>Mir upstream — <code>canonical/mir</code> PR #5020</li>
+
+
+
+<li>Ayatana Indicators — <code>AyatanaIndicators/ayatana-indicator-power</code> PR #99</li>
+</ul>
+</div>
+</article>
+</div>
+<p>L’article <a href="https://azka.li/what-ive-been-pushing-to-the-ubports-gitlab-lately/">What I&#8217;ve been pushing to the UBports GitLab lately</a> est apparu en premier sur <a href="https://azka.li">Azkali</a>.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+	</channel>
+</rss>
+
+<!--
+Performance optimized by W3 Total Cache. Learn more: https://www.boldgrid.com/w3-total-cache/?utm_source=w3tc&utm_medium=footer_comment&utm_campaign=free_plugin
+
+Page Caching using Disk: Enhanced (Page is feed) 
+Lazy Loading (feed)
+Database Caching 36/43 queries in 0.007 seconds using Disk
+
+Served from: azka.li @ 2026-11-28 11:59:06 by W3 Total Cache
+-->
