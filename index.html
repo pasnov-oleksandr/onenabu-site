@@ -18,7 +18,8 @@
       <a href="#releases" style="color: #a8b3d1; text-decoration: none;">Releases</a>
       <a href="#features" style="color: #a8b3d1; text-decoration: none;">Features</a>
       <a href="#dualboot" style="color: #a8b3d1; text-decoration: none;">Dual-Boot</a>
-      <a href="#community" style="color: #a8b3d1; text-decoration: none;">Links ↗</a>
+      <a href="#support" style="color: #5ce1ff; text-decoration: none; font-weight: 600;">Support</a>
+      <a href="https://github.com/pasnov-oleksandr/GalaxyBookNabu" target="_blank" rel="noopener" style="color: #a8b3d1; text-decoration: none;">GitHub ↗</a>
     </nav>
   </header>
 
@@ -84,6 +85,59 @@
       </div>
     </section>
 
+    <section id="support" style="margin-top: 3.5rem;">
+      <p class="spec-tag">DIRECT SYNC · GITHUB ISSUES &amp; EMAIL</p>
+      <h2 style="margin-top: 0.2rem;">Support &amp; Bug Report</h2>
+      <p style="color: #a8b3d1; font-size: 0.95rem; max-width: 720px; margin-bottom: 1.5rem;">
+        Submit a bug report or technical question directly to the <strong>GalaxyBookNabu</strong> issue tracker. Provide your email if you want to receive replies and follow up directly from your inbox.
+      </p>
+
+      <div class="spec-box" style="max-width: 760px;">
+        <form id="onenabu-support-form" style="display: flex; flex-direction: column; gap: 1rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+            <div>
+              <label for="ticket-type" style="display: block; font-size: 0.85rem; color: #a8b3d1; margin-bottom: 0.35rem;">Ticket Type</label>
+              <select id="ticket-type" name="type" required style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(13, 18, 30, 0.85); border: 1px solid rgba(92, 225, 255, 0.28); border-radius: 6px; color: #f3f6ff; font-size: 0.95rem;">
+                <option value="question">Question / Support</option>
+                <option value="bug">Bug Report</option>
+              </select>
+            </div>
+            <div>
+              <label for="ticket-env" style="display: block; font-size: 0.85rem; color: #a8b3d1; margin-bottom: 0.35rem;">OS / Build / Environment</label>
+              <input id="ticket-env" type="text" name="environment" placeholder="e.g. Win11 ARM64 / One UI 8.0 / v1.2" style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(13, 18, 30, 0.85); border: 1px solid rgba(92, 225, 255, 0.28); border-radius: 6px; color: #f3f6ff; font-size: 0.95rem; box-sizing: border-box;" />
+            </div>
+          </div>
+
+          <div>
+            <label for="ticket-title" style="display: block; font-size: 0.85rem; color: #a8b3d1; margin-bottom: 0.35rem;">Subject / Short Summary *</label>
+            <input id="ticket-title" type="text" name="title" required placeholder="Brief summary of the issue or question" style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(13, 18, 30, 0.85); border: 1px solid rgba(92, 225, 255, 0.28); border-radius: 6px; color: #f3f6ff; font-size: 0.95rem; box-sizing: border-box;" />
+          </div>
+
+          <div>
+            <label for="ticket-desc" style="display: block; font-size: 0.85rem; color: #a8b3d1; margin-bottom: 0.35rem;">Description *</label>
+            <textarea id="ticket-desc" name="description" rows="4" required placeholder="Describe the problem, expected behavior, or your question..." style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(13, 18, 30, 0.85); border: 1px solid rgba(92, 225, 255, 0.28); border-radius: 6px; color: #f3f6ff; font-size: 0.95rem; font-family: inherit; box-sizing: border-box;"></textarea>
+          </div>
+
+          <div id="steps-wrapper" style="display: none;">
+            <label for="ticket-steps" style="display: block; font-size: 0.85rem; color: #a8b3d1; margin-bottom: 0.35rem;">Steps to Reproduce (optional)</label>
+            <textarea id="ticket-steps" name="steps" rows="3" placeholder="1. Boot into...&#10;2. Run..." style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(13, 18, 30, 0.85); border: 1px solid rgba(92, 225, 255, 0.28); border-radius: 6px; color: #f3f6ff; font-size: 0.95rem; font-family: inherit; box-sizing: border-box;"></textarea>
+          </div>
+
+          <div>
+            <label for="ticket-email" style="display: block; font-size: 0.85rem; color: #a8b3d1; margin-bottom: 0.35rem;">Email for notifications (optional — kept private, never published on GitHub)</label>
+            <input id="ticket-email" type="email" name="email" placeholder="you@example.com" style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(13, 18, 30, 0.85); border: 1px solid rgba(92, 225, 255, 0.28); border-radius: 6px; color: #f3f6ff; font-size: 0.95rem; box-sizing: border-box;" />
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 0.25rem;">
+            <button type="submit" id="ticket-submit" style="padding: 0.7rem 1.4rem; background: #5ce1ff; color: #070b14; font-weight: 700; border: none; border-radius: 6px; cursor: pointer; font-size: 0.95rem;">
+              Submit Ticket
+            </button>
+            <span id="form-status" style="font-size: 0.92rem; color: #a8b3d1;"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
     <footer id="community" style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid rgba(155, 107, 255, 0.25); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; color: #6f7b9e; font-size: 0.9rem;">
       <div>
         <strong style="color: #f3f6ff;">ONENABU 2IN1</strong> · Xiaomi Pad 5 (nabu) Port &amp; Tweaks by Oleksandr_Pasnov
@@ -93,5 +147,53 @@
       </div>
     </footer>
   </main>
+
+  <script>
+    const typeSelect = document.getElementById("ticket-type");
+    const stepsWrapper = document.getElementById("steps-wrapper");
+    const form = document.getElementById("onenabu-support-form");
+    const statusEl = document.getElementById("form-status");
+    const submitBtn = document.getElementById("ticket-submit");
+
+    typeSelect.addEventListener("change", () => {
+      stepsWrapper.style.display = typeSelect.value === "bug" ? "block" : "none";
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      statusEl.style.color = "#a8b3d1";
+      statusEl.textContent = "Creating GitHub Issue...";
+
+      const raw = Object.fromEntries(new FormData(form).entries());
+      if (!raw.email) delete raw.email;
+      if (!raw.environment) raw.environment = "Not specified";
+
+      try {
+        const res = await fetch("/api/tickets", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(raw)
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          statusEl.style.color = "#5ce1ff";
+          statusEl.innerHTML = `Created! Tracking ID: <a href="${data.url}" target="_blank" rel="noopener" style="color:#5ce1ff; text-decoration:underline;">#${data.issue_number}</a>`;
+          form.reset();
+          stepsWrapper.style.display = "none";
+        } else {
+          const err = await res.json().catch(() => ({}));
+          statusEl.style.color = "#ff6b8b";
+          statusEl.textContent = err.detail || "Failed to submit ticket. Please try again.";
+        }
+      } catch (err) {
+        statusEl.style.color = "#ff6b8b";
+        statusEl.textContent = "Network error while connecting to support API.";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
 </body>
 </html>
