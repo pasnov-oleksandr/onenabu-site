@@ -562,6 +562,87 @@
       }
       .tg-item-avatar { width: 34px; height: 34px; font-size: 12px; }
     }
+  
+    /* Dopasowanie widżetu Ko-fi do układu Telegrama (niżej, bez zasłaniania przycisku Send) */
+    .floatingchat-container-wrap,
+    .floatingchat-container-wrap-mobi {
+      right: 16px !important;
+      bottom: calc(14px + 2.5vh) !important;
+      z-index: 90 !important;
+    }
+    .floatingchat-container,
+    .floatingchat-container-mobi {
+      right: 16px !important;
+      bottom: calc(72px + 2.5vh) !important;
+      z-index: 95 !important;
+    }
+
+  
+    /* Prezentacja główna main.jpeg oraz blok specyfikacji Xiaomi Pad 5 */
+    .main-showcase-img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+      display: block;
+      border-radius: 16px;
+      border: 1px solid var(--tg-card-border);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      margin-bottom: 18px;
+    }
+    .device-power-banner {
+      margin-top: 18px;
+      background: linear-gradient(135deg, rgba(24, 37, 51, 0.94), rgba(16, 28, 44, 0.96));
+      border: 1px solid rgba(106, 179, 243, 0.28);
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .device-power-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .device-power-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #8cc8ff;
+      background: rgba(106, 179, 243, 0.15);
+      border: 1px solid rgba(106, 179, 243, 0.3);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .spec-pill {
+      background: rgba(14, 22, 33, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .spec-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--tg-muted);
+      margin-bottom: 4px;
+    }
+    .spec-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: #f5f7fa;
+    }
+
   </style>
 </head>
 <body>
@@ -699,6 +780,8 @@
       <div class="workspace-content">
         <!-- 1. MAIN -->
         <section class="tab-panel active" id="tab-main">
+          <img class="main-showcase-img" src="/assets/media/main.jpeg" alt="OneNabu 2in1 Samsung OneUI & Galaxy Book Experience" onerror="this.style.display='none';" />
+
           <div class="media-preview-box">
             <video autoplay muted loop playsinline preload="metadata" onerror="this.parentElement.style.display='none';">
               <source src="/assets/media/hero-demo.mp4" type="video/mp4" />
@@ -709,19 +792,75 @@
             <article class="tg-info-bubble">
               <div class="bubble-sender">Oleksandr_Pasnov <span>Pinned · Overview</span></div>
               <h3>About OneNabu 2in1 Project</h3>
-              <p>OneNabu 2in1 brings a full Samsung OneUI tablet experience and desktop-class productivity tweaks to the <strong>Xiaomi Pad 5 (nabu)</strong>, featuring multi-boot support, hardware-accelerated rendering, and deep ecosystem integration.</p>
+              <p>OneNabu 2in1 transforms the <strong>Xiaomi Pad 5 (nabu)</strong> into a complete Samsung OneUI &amp; Galaxy Book workstation — combining desktop multitasking, multi-boot freedom, and seamless cross-device continuity.</p>
               <ul>
-                <li><strong>Device:</strong> Xiaomi Pad 5 (codename: <code>nabu</code>, SM8150)</li>
-                <li><strong>Architecture:</strong> ARM64 · Multi-Boot &amp; Play Integrity ready</li>
+                <li><strong>Target Device:</strong> Xiaomi Pad 5 (<code>nabu</code> · Qualcomm SM8150)</li>
+                <li><strong>System Architecture:</strong> ARM64 · Multi-Boot &amp; Play Integrity ready</li>
                 <li><strong>Maintainer:</strong> Oleksandr_Pasnov</li>
               </ul>
             </article>
 
             <article class="tg-info-bubble">
-              <div class="bubble-sender">System Architecture <span>Hardware &amp; Kernel</span></div>
-              <h3>Snapdragon 860 Optimized</h3>
-              <p>Tuned display refresh rates, low-latency stylus digitizer calibration, multi-channel speaker audio profiles, and clean dual/multi-boot partition management.</p>
+              <div class="bubble-sender">Samsung OneUI 8.0 <span>Full Tablet Experience</span></div>
+              <h3>Complete OneUI &amp; DeX Capabilities</h3>
+              <p>Full Samsung OneUI interface tuned for large-screen productivity, window snapping, and hardware-accelerated animations:</p>
+              <ul>
+                <li><strong>Samsung DeX Desktop:</strong> Resizable windows, taskbar, external display scaling, and keyboard shortcuts.</li>
+                <li><strong>Good Lock &amp; MultiStar:</strong> Full support for Theme Park, Home Up, One Hand Operation+, and split-screen presets.</li>
+                <li><strong>Samsung Notes &amp; Stylus:</strong> Low-latency pen input, screen-off memos, and PDF annotation.</li>
+              </ul>
             </article>
+
+            <article class="tg-info-bubble">
+              <div class="bubble-sender">Galaxy Book Ecosystem <span>Cross-Device Continuity</span></div>
+              <h3>Native Galaxy Book Integration</h3>
+              <p>Connect your tablet directly into the Samsung Galaxy ecosystem as an extended workspace and companion hub:</p>
+              <ul>
+                <li><strong>Multi-Control &amp; Second Screen:</strong> Control the tablet using your Galaxy Book trackpad/keyboard or extend your laptop display.</li>
+                <li><strong>Quick Share &amp; Universal Clipboard:</strong> Instant peer-to-peer file drops, shared copy-paste, and Samsung Cloud sync.</li>
+                <li><strong>Galaxy Buds Auto-Switch &amp; Call/Text Continuity:</strong> Seamless audio handoff and notifications across devices.</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Podsumowanie na końcu: zasilane przez jedno urządzenie — moc i parametry Xiaomi Pad 5 -->
+          <div class="device-power-banner">
+            <div class="device-power-header">
+              <div>
+                <div class="bubble-sender" style="margin-bottom:4px;">Single-Device Powerhouse <span>All-in-One Hardware</span></div>
+                <h3 style="font-size:18px; color:#fff;">Powered by One Device — Xiaomi Pad 5 (nabu) Performance &amp; Specs</h3>
+              </div>
+              <span class="device-power-badge">100% Native Hardware</span>
+            </div>
+            <p style="font-size:13.5px; line-height:1.55; color:#d6e2f0;">
+              Everything — from Samsung OneUI 8.0 and DeX desktop multitasking to multi-boot OS switching and Galaxy Book continuity — runs natively on a single <strong>Xiaomi Pad 5</strong> without external compute hardware.
+            </p>
+            <div class="specs-grid">
+              <div class="spec-pill">
+                <div class="spec-label">Processor (SoC)</div>
+                <div class="spec-value">Qualcomm Snapdragon 860 (7 nm · Kryo 485 up to 2.96 GHz)</div>
+              </div>
+              <div class="spec-pill">
+                <div class="spec-label">Graphics (GPU)</div>
+                <div class="spec-value">Adreno 640 · Vulkan &amp; OpenGL ES Hardware Accelerated</div>
+              </div>
+              <div class="spec-pill">
+                <div class="spec-label">Display</div>
+                <div class="spec-value">11.0&quot; WQHD+ (2560 × 1600) · 120 Hz · HDR10 &amp; Dolby Vision</div>
+              </div>
+              <div class="spec-pill">
+                <div class="spec-label">Memory &amp; Storage</div>
+                <div class="spec-value">6 GB LPDDR4X RAM · 128 / 256 GB UFS 3.1 High-Speed Storage</div>
+              </div>
+              <div class="spec-pill">
+                <div class="spec-label">Battery &amp; Charging</div>
+                <div class="spec-value">8720 mAh High-Capacity Cell · 33W Fast Charging</div>
+              </div>
+              <div class="spec-pill">
+                <div class="spec-label">Audio &amp; I/O</div>
+                <div class="spec-value">Quad Stereo Speakers (Dolby Atmos) · USB-C 3.2 / Display Out &amp; Pogo Pins</div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -1006,6 +1145,21 @@
 
     refreshFeed();
     setInterval(refreshFeed, 10000);
+  </script>
+
+  <!-- Ko-fi Floating Donate Cart Widget -->
+  <script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (typeof kofiWidgetOverlay !== "undefined") {
+        kofiWidgetOverlay.draw('oleksandr_pasnov', {
+          'type': 'floating-chat',
+          'floating-chat.donateButton.text': '🛒 Buy a coffee',
+          'floating-chat.donateButton.background-color': '#2b5278',
+          'floating-chat.donateButton.text-color': '#ffffff'
+        });
+      }
+    });
   </script>
 </body>
 </html>
