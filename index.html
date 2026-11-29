@@ -581,7 +581,7 @@
     /* Prezentacja główna main.jpeg oraz blok specyfikacji Xiaomi Pad 5 */
     .main-showcase-img {
       width: 100%;
-      max-height: 460px;
+      max-height: 414px;
       object-fit: cover;
       display: block;
       border-radius: 16px;
@@ -641,6 +641,47 @@
       font-size: 14px;
       font-weight: 600;
       color: #f5f7fa;
+    }
+
+  
+    /* Przycisk zachęcający do przewinięcia w dół pod zdjęciem */
+    .scroll-cue-wrap {
+      display: flex;
+      justify-content: center;
+      margin: -4px 0 22px;
+    }
+    .scroll-cue-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(106, 179, 243, 0.32);
+      background: rgba(23, 33, 43, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #cfe4ff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+      transition: transform 0.25s var(--ease-smooth), border-color 0.25s, background 0.25s;
+    }
+    .scroll-cue-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(106, 179, 243, 0.65);
+      background: rgba(43, 82, 120, 0.65);
+      color: #ffffff;
+    }
+    .scroll-cue-arrow {
+      display: inline-block;
+      color: var(--tg-accent);
+      font-size: 14px;
+      animation: bounceDown 1.8s ease-in-out infinite;
+    }
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
     }
 
   </style>
@@ -782,13 +823,20 @@
         <section class="tab-panel active" id="tab-main">
           <img class="main-showcase-img" src="/assets/media/main.jpeg" alt="OneNabu 2in1 Samsung OneUI & Galaxy Book Experience" onerror="this.style.display='none';" />
 
+          <div class="scroll-cue-wrap">
+            <button type="button" class="scroll-cue-btn" id="scrollDownBtn">
+              <span>Explore Dual Spoof Galaxy AI Workspace &amp; Specs</span>
+              <span class="scroll-cue-arrow">↓</span>
+            </button>
+          </div>
+
           <div class="media-preview-box">
             <video autoplay muted loop playsinline preload="metadata" onerror="this.parentElement.style.display='none';">
               <source src="/assets/media/hero-demo.mp4" type="video/mp4" />
             </video>
           </div>
 
-          <div class="tg-cards-grid">
+          <div class="tg-cards-grid" id="mainFeaturesAnchor">
             <article class="tg-info-bubble">
               <div class="bubble-sender">Oleksandr_Pasnov <span>Pinned · Overview</span></div>
               <h3>About OneNabu 2in1 Project</h3>
@@ -1129,7 +1177,18 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         msgEl.value = "";
         status.textContent = "Sent to GitHub Issues & Community Feed.";
-        refreshFeed();
+    
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("#scrollDownBtn");
+      if (!btn) return;
+      e.preventDefault();
+      const target = document.getElementById("mainFeaturesAnchor");
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
+    refreshFeed();
       } catch (err) {
         status.textContent = "Failed to send message. Please try again.";
       }
