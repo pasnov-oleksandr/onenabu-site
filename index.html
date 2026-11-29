@@ -1,199 +1,1011 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ONENABU 2IN1 — Xiaomi Pad 5 (nabu) Dual-Boot &amp; Samsung Ecosystem</title>
-  <meta name="description" content="Dual-Boot ONE UI 8.0 &amp; Galaxy Book System on Xiaomi Pad 5 (nabu). ONE Device. In two variants together." />
-  <meta property="og:title" content="ONENABU 2IN1 — Xiaomi Pad 5 | NABU" />
-  <meta property="og:description" content="Dual-Boot ONE UI 8.0 &amp; Galaxy Book System. Galaxy Book Spoof, Pen Support, One UI &amp; Win Dual-Boot, ARM64 Core Packages." />
-  <link rel="stylesheet" href="assets/theme-onenabu.css" media="all" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>OneNabu 2in1 · Xiaomi Pad 5 (nabu)</title>
+  <link rel="stylesheet" href="/assets/theme-onenabu.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --tg-sidebar-bg: #17212b;
+      --tg-sidebar-hover: #202b36;
+      --tg-sidebar-active: #2b5278;
+      --tg-chat-bg: #0e1621;
+      --tg-card-bg: rgba(24, 37, 51, 0.88);
+      --tg-card-border: rgba(106, 179, 243, 0.14);
+      --tg-msg-out: #2b5278;
+      --tg-text: #f5f5f5;
+      --tg-muted: #708499;
+      --tg-accent: #6ab3f3;
+      --tg-btn: #5288c1;
+      --tg-divider: #0b111a;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--tg-chat-bg);
+      color: var(--tg-text);
+      height: 100dvh;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Główny układ 2-kolumnowy jak w Telegram Desktop */
+    .tg-app {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      height: 100dvh;
+      width: 100%;
+    }
+
+    /* LEWA KOLUMNA: Lista czatów / grup Telegrama */
+    .tg-sidebar {
+      background: var(--tg-sidebar-bg);
+      border-right: 1px solid var(--tg-divider);
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      overflow: hidden;
+      z-index: 20;
+    }
+    .tg-sidebar-top {
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .tg-hamburger {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--tg-muted);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .tg-hamburger:hover { background: var(--tg-sidebar-hover); color: var(--tg-text); }
+    .tg-search-box {
+      flex: 1;
+      background: #242f3d;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 7px 14px;
+      color: var(--tg-text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .tg-search-box:focus {
+      background: #182533;
+      border-color: var(--tg-accent);
+    }
+    .tg-search-box::placeholder { color: var(--tg-muted); }
+
+    .tg-folder-strip {
+      display: flex;
+      gap: 14px;
+      padding: 8px 16px 0;
+      border-bottom: 1px solid var(--tg-divider);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--tg-muted);
+    }
+    .tg-folder-tab {
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--tg-accent);
+      color: var(--tg-accent);
+    }
+
+    .tg-chat-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .tg-chat-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--tg-text);
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.18s var(--ease-smooth), transform 0.18s var(--ease-smooth);
+    }
+    .tg-chat-item:hover { background: var(--tg-sidebar-hover); }
+    .tg-chat-item.active { background: var(--tg-sidebar-active); }
+
+    .tg-item-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+    .av-main { background: linear-gradient(135deg, #3a8ee6, #1d5fa7); }
+    .av-guide { background: linear-gradient(135deg, #2ea66f, #1b6e48); }
+    .av-samsung { background: linear-gradient(135deg, #6b63ff, #3b35b5); }
+    .av-sources { background: linear-gradient(135deg, #e07a3f, #9e4716); }
+    .av-download { background: linear-gradient(135deg, #2798c9, #155c7d); }
+    .av-community { background: linear-gradient(135deg, #d94e78, #8c2344); }
+
+    .tg-item-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .tg-item-row1 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+    .tg-item-title {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tg-item-time {
+      font-size: 11px;
+      color: var(--tg-muted);
+      flex-shrink: 0;
+    }
+    .tg-chat-item.active .tg-item-time { color: rgba(255, 255, 255, 0.8); }
+
+    .tg-item-row2 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .tg-item-preview {
+      font-size: 12.5px;
+      color: var(--tg-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tg-chat-item.active .tg-item-preview { color: rgba(255, 255, 255, 0.85); }
+
+    .tg-unread-badge {
+      background: #3d5265;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .tg-unread-badge.live { background: #4da3ff; }
+    .tg-chat-item.active .tg-unread-badge { background: rgba(255, 255, 255, 0.25); }
+
+    .tg-sidebar-footer {
+      padding: 10px 14px;
+      border-top: 1px solid var(--tg-divider);
+      font-size: 11.5px;
+      color: var(--tg-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* PRAWA KOLUMNA: Tło ze wzorem telegramowym + Szeroki Baner + Treść */
+    .tg-workspace {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      overflow-y: auto;
+      position: relative;
+      background-color: #0e1621;
+      /* Subtelny wzór SVG inspirowany tapetą Telegram Dark */
+      background-image: url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%236ab3f3' stroke-opacity='0.065' stroke-width='1.3'%3E%3Cpath d='M22 28l18-7-7 18-3-7-8-4z'/%3E%3Crect x='78' y='18' width='22' height='15' rx='5'/%3E%3Cpath d='M84 33l-4 5 8-5'/%3E%3Ccircle cx='118' cy='76' r='8'/%3E%3Cpath d='M118 72v4l3 2'/%3E%3Cpath d='M32 94l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z'/%3E%3Crect x='74' y='92' width='26' height='18' rx='4'/%3E%3Cpath d='M82 114h10'/%3E%3Cpath d='M18 62c4-4 10-4 14 0'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    /* SZEROKI BANER NA GÓRZE */
+    .wide-banner {
+      position: relative;
+      width: 100%;
+      min-height: 195px;
+      background: linear-gradient(120deg, #13233a 0%, #1c3961 48%, #0f1b2d 100%);
+      border-bottom: 1px solid rgba(106, 179, 243, 0.22);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+    .wide-banner-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.07' stroke-width='1.5'%3E%3Cpath d='M18 24l22-9-9 22-4-9-9-4z'/%3E%3Ccircle cx='88' cy='32' r='11'/%3E%3Crect x='64' y='74' width='32' height='20' rx='6'/%3E%3Cpath d='M24 84l14-14M38 84L24 70'/%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .wide-banner video,
+    .wide-banner img.banner-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.34;
+      pointer-events: none;
+    }
+    .wide-banner-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .banner-left {
+      max-width: 660px;
+    }
+    .banner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(106, 179, 243, 0.18);
+      border: 1px solid rgba(106, 179, 243, 0.35);
+      color: #8cc8ff;
+      font-size: 11.5px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .banner-title {
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+    .banner-desc {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(235, 244, 255, 0.82);
+    }
+    .banner-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-tg-primary {
+      padding: 9px 18px;
+      border-radius: 10px;
+      border: none;
+      background: #4da3ff;
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(77, 163, 255, 0.3);
+      transition: transform 0.2s var(--ease-smooth), background 0.2s;
+    }
+    .btn-tg-primary:hover { transform: translateY(-2px); background: #60aeff; }
+    .btn-tg-glass {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(23, 33, 43, 0.65);
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s var(--ease-smooth), background 0.2s;
+    }
+    .btn-tg-glass:hover { transform: translateY(-2px); background: rgba(43, 82, 120, 0.65); }
+
+    /* Kontener sekcji pod banerem */
+    .workspace-content {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 22px 26px 36px;
+      flex: 1;
+    }
+
+    .tab-panel {
+      display: none;
+      opacity: 0;
+    }
+    .tab-panel.active {
+      display: block;
+      animation: fadeSlideUp 0.42s var(--ease-smooth) forwards;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Karty w stylu dymków / kart informacyjnych Telegrama */
+    .tg-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+    }
+    .tg-info-bubble {
+      background: var(--tg-card-bg);
+      border: 1px solid var(--tg-card-border);
+      border-radius: 16px 16px 16px 4px;
+      padding: 18px 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      transition: transform 0.28s var(--ease-smooth), border-color 0.28s var(--ease-smooth);
+    }
+    .tg-info-bubble:hover {
+      transform: translateY(-3px);
+      border-color: rgba(106, 179, 243, 0.4);
+    }
+    .bubble-sender {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--tg-accent);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .bubble-sender span {
+      font-weight: 400;
+      color: var(--tg-muted);
+      font-size: 11px;
+    }
+    .tg-info-bubble h3 {
+      font-size: 16.5px;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .tg-info-bubble p, .tg-info-bubble li {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #d6e2f0;
+    }
+    .tg-info-bubble ul { padding-left: 18px; margin-top: 6px; }
+    .tg-info-bubble li { margin-bottom: 5px; }
+    .tg-info-bubble code {
+      background: rgba(106, 179, 243, 0.14);
+      color: #8cc8ff;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+
+    /* Ramka wideo wewnątrz sekcji */
+    .media-preview-box {
+      margin-bottom: 16px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--tg-card-border);
+      background: #131e2c;
+      max-height: 360px;
+    }
+    .media-preview-box video {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Strumień czatu grupy w zakładce Community & Support */
+    .tg-group-shell {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--tg-card-border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(18, 28, 40, 0.9);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+    .tg-pinned {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(23, 33, 43, 0.85);
+    }
+    .tg-pinned-accent { width: 3px; height: 28px; border-radius: 2px; background: var(--tg-accent); flex-shrink: 0; }
+    .tg-pinned-title { font-size: 12px; font-weight: 600; color: var(--tg-accent); }
+    .tg-pinned-body { font-size: 12px; color: var(--tg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .tg-topics {
+      display: flex;
+      gap: 8px;
+      padding: 9px 14px;
+      overflow-x: auto;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(23, 33, 43, 0.55);
+    }
+    .tg-topic-btn {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--tg-muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tg-topic-btn.active { background: #2b5278; border-color: #5288c1; color: #fff; }
+
+    .tg-feed {
+      height: 330px;
+      overflow-y: auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tg-day-pill {
+      align-self: center;
+      font-size: 11px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(23, 33, 43, 0.9);
+      color: var(--tg-muted);
+    }
+    .tg-msg { display: flex; gap: 8px; max-width: 84%; }
+    .tg-msg.out { align-self: flex-end; flex-direction: row-reverse; }
+    .tg-msg-av {
+      width: 30px; height: 30px; border-radius: 50%; background: #2b5278;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; flex-shrink: 0; align-self: flex-end;
+    }
+    .tg-bubble {
+      background: #182533;
+      padding: 9px 13px;
+      border-radius: 14px 14px 14px 4px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .tg-msg.out .tg-bubble { background: var(--tg-msg-out); border-radius: 14px 14px 4px 14px; }
+    .tg-author { font-size: 12px; font-weight: 600; color: var(--tg-accent); margin-bottom: 2px; }
+    .tg-role { font-size: 10px; color: var(--tg-muted); font-weight: 400; margin-left: 6px; }
+    .tg-msg-meta { display: flex; justify-content: flex-end; gap: 6px; font-size: 11px; color: var(--tg-muted); margin-top: 4px; }
+
+    .tg-composer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(23, 33, 43, 0.92);
+    }
+    .tg-composer-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .tg-composer-meta input, .tg-composer-row input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #0e1621;
+      color: var(--tg-text);
+      font-size: 13px;
+      outline: none;
+    }
+    .tg-composer-row { display: flex; gap: 8px; align-items: center; }
+    .tg-send-btn {
+      padding: 9px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--tg-btn);
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tg-status-msg { font-size: 12px; color: var(--tg-muted); }
+
+    .site-footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--tg-muted);
+    }
+
+    /* Responsywność na węższe ekrany (tablet pionowo / telefon) */
+    @media (max-width: 820px) {
+      .tg-app {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+      }
+      .tg-sidebar {
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--tg-divider);
+      }
+      .tg-sidebar-top, .tg-folder-strip, .tg-sidebar-footer { display: none; }
+      .tg-chat-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 8px 10px;
+        gap: 8px;
+      }
+      .tg-chat-item {
+        width: auto;
+        min-width: 165px;
+        padding: 7px 10px;
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .tg-item-avatar { width: 34px; height: 34px; font-size: 12px; }
+    }
+  </style>
 </head>
 <body>
-  <header class="site-header" style="max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.25rem; display: flex; justify-content: space-between; align-items: center;">
-    <a class="brand" href="index.html" style="text-decoration: none; color: #f3f6ff; font-weight: 700; font-size: 1.15rem;">
-      <span class="brand-mark">2IN1</span> <span>ONENABU<span style="color:#5ce1ff;">.</span></span>
-    </a>
-    <nav aria-label="Main navigation" style="display: flex; gap: 1.5rem;">
-      <a href="#releases" style="color: #a8b3d1; text-decoration: none;">Releases</a>
-      <a href="#features" style="color: #a8b3d1; text-decoration: none;">Features</a>
-      <a href="#dualboot" style="color: #a8b3d1; text-decoration: none;">Dual-Boot</a>
-      <a href="#support" style="color: #5ce1ff; text-decoration: none; font-weight: 600;">Support</a>
-      <a href="https://github.com/pasnov-oleksandr/GalaxyBookNabu" target="_blank" rel="noopener" style="color: #a8b3d1; text-decoration: none;">GitHub ↗</a>
-    </nav>
-  </header>
-
-  <main style="max-width: 1120px; margin: 0 auto; padding: 1rem 1.25rem 4rem;">
-    <section>
-      <p class="spec-tag">XIAOMI PAD 5 | NABU · #NABU RELEASE · PORT &amp; TWEAKS BY OLEKSANDR_PASNOV</p>
-      <h1 style="font-size: clamp(2rem, 4.5vw, 3.3rem); line-height: 1.12; margin: 0.4rem 0 1rem;">
-        ONENABU 2IN1 — Dual-Boot ONE UI &amp; GalaxyBook System.
-      </h1>
-      <p style="font-size: 1.15rem; color: #a8b3d1; max-width: 720px; margin-bottom: 1.5rem;">
-        ONE Device. In two variants together. The magic of Samsung Ecosystem on your Xiaomi Pad 5 (nabu) — combining full One UI 8.0 and Windows ARM64 Galaxy Book experience.
-      </p>
-
-      <div class="hero-banner-card">
-        <img src="assets/88.jpg" alt="ONENABU 2IN1 — Xiaomi Pad 5 NABU Samsung Galaxy Book &amp; Tab ONE UI 8.0" />
+  <div class="tg-app">
+    <!-- LEWE MENU: Układ listy grup/czatów użytkownika w Telegramie -->
+    <aside class="tg-sidebar" aria-label="OneNabu Telegram Channels">
+      <div class="tg-sidebar-top">
+        <button type="button" class="tg-hamburger" title="OneNabu Navigation">☰</button>
+        <input type="text" class="tg-search-box" id="chatSearch" placeholder="Search sections..." />
       </div>
-    </section>
 
-    <section id="features">
-      <div class="specs-grid">
-        <div class="spec-box">
-          <span class="spec-tag">01 / IDENTITY</span>
-          <h3 style="margin: 0 0 0.4rem;">Galaxy Book Spoof</h3>
-          <p style="color: #a8b3d1; font-size: 0.92rem; margin: 0;">Full hardware &amp; SMBIOS spoofing enabling native Samsung Ecosystem apps, Quick Share and Galaxy Book integration.</p>
-        </div>
-        <div class="spec-box">
-          <span class="spec-tag">02 / INPUT</span>
-          <h3 style="margin: 0 0 0.4rem;">Pen Support</h3>
-          <p style="color: #a8b3d1; font-size: 0.92rem; margin: 0;">Low-latency stylus support calibrated across both One UI 8.0 tablet mode and Windows ARM64 desktop environment.</p>
-        </div>
-        <div class="spec-box">
-          <span class="spec-tag">03 / ARCHITECTURE</span>
-          <h3 style="margin: 0 0 0.4rem;">One UI &amp; Win Dual-Boot</h3>
-          <p style="color: #a8b3d1; font-size: 0.92rem; margin: 0;">Seamless UEFI dual-boot switching between Android One UI 8.0 and Windows 11 ARM64 on a single UFS partition layout.</p>
-        </div>
-        <div class="spec-box">
-          <span class="spec-tag">04 / SYSTEM</span>
-          <h3 style="margin: 0 0 0.4rem;">ARM64 Core Packages</h3>
-          <p style="color: #a8b3d1; font-size: 0.92rem; margin: 0;">Pre-integrated Snapdragon 860 (SM8150) drivers, Adreno GPU acceleration, audio routing and power management.</p>
-        </div>
+      <div class="tg-folder-strip">
+        <span class="tg-folder-tab">All Channels</span>
+        <span>OneUI 8.0</span>
+        <span>Nabu</span>
       </div>
-    </section>
 
-    <section id="releases" style="margin-top: 3rem;">
-      <p class="spec-tag">SELECTED BUILDS</p>
-      <h2 style="margin-top: 0.2rem;">Project Variants &amp; Modules</h2>
-      <div class="specs-grid">
-        <article class="spec-box">
-          <span class="spec-tag">WINDOWS ARM64 · GALAXY BOOK</span>
-          <h3>GalaxyBookNabu Edition</h3>
-          <p style="color: #a8b3d1; font-size: 0.94rem;">Custom Windows 11 ARM64 image tailored for Xiaomi Pad 5 with Samsung Galaxy Book services, ACPI patches and optimized thermal profile.</p>
-        </article>
-        <article class="spec-box">
-          <span class="spec-tag">ANDROID · ONE UI 8.0</span>
-          <h3>Tab ONE UI 8.0 Port</h3>
-          <p style="color: #a8b3d1; font-size: 0.94rem;">Samsung Galaxy Tab One UI 8.0 port for nabu with 120 Hz display support, DeX desktop mode and full peripheral compatibility.</p>
-        </article>
-        <article class="spec-box" id="dualboot">
-          <span class="spec-tag">BOOTLOADER · UEFI</span>
-          <h3>ONENABU Dual-Boot Toolkit</h3>
-          <p style="color: #a8b3d1; font-size: 0.94rem;">Partitioning scripts, custom UEFI boot images and one-tap OS switcher to boot directly into One UI or Windows without a PC.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="support" style="margin-top: 3.5rem;">
-      <p class="spec-tag">DIRECT SYNC · GITHUB ISSUES &amp; EMAIL</p>
-      <h2 style="margin-top: 0.2rem;">Support &amp; Bug Report</h2>
-      <p style="color: #a8b3d1; font-size: 0.95rem; max-width: 720px; margin-bottom: 1.5rem;">
-        Submit a bug report or technical question directly to the <strong>GalaxyBookNabu</strong> issue tracker. Provide your email if you want to receive replies and follow up directly from your inbox.
-      </p>
-
-      <div class="spec-box" style="max-width: 760px;">
-        <form id="onenabu-support-form" style="display: flex; flex-direction: column; gap: 1rem;">
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
-            <div>
-              <label for="ticket-type" style="display: block; font-size: 0.85rem; color: #a8b3d1; margin-bottom: 0.35rem;">Ticket Type</label>
-              <select id="ticket-type" name="type" required style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(13, 18, 30, 0.85); border: 1px solid rgba(92, 225, 255, 0.28); border-radius: 6px; color: #f3f6ff; font-size: 0.95rem;">
-                <option value="question">Question / Support</option>
-                <option value="bug">Bug Report</option>
-              </select>
+      <nav class="tg-chat-list" id="sidebarChatList">
+        <button type="button" class="tg-chat-item active" data-tab="main" data-keywords="main overview about nabu sm8150">
+          <div class="tg-item-avatar av-main">ON</div>
+          <div class="tg-item-body">
+            <div class="tg-item-row1">
+              <span class="tg-item-title">Main · Overview</span>
+              <span class="tg-item-time">PIN</span>
             </div>
-            <div>
-              <label for="ticket-env" style="display: block; font-size: 0.85rem; color: #a8b3d1; margin-bottom: 0.35rem;">OS / Build / Environment</label>
-              <input id="ticket-env" type="text" name="environment" placeholder="e.g. Win11 ARM64 / One UI 8.0 / v1.2" style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(13, 18, 30, 0.85); border: 1px solid rgba(92, 225, 255, 0.28); border-radius: 6px; color: #f3f6ff; font-size: 0.95rem; box-sizing: border-box;" />
+            <div class="tg-item-row2">
+              <span class="tg-item-preview">OneNabu 2in1 · Xiaomi Pad 5 (nabu)</span>
+              <span class="tg-unread-badge">1</span>
             </div>
           </div>
+        </button>
 
-          <div>
-            <label for="ticket-title" style="display: block; font-size: 0.85rem; color: #a8b3d1; margin-bottom: 0.35rem;">Subject / Short Summary *</label>
-            <input id="ticket-title" type="text" name="title" required placeholder="Brief summary of the issue or question" style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(13, 18, 30, 0.85); border: 1px solid rgba(92, 225, 255, 0.28); border-radius: 6px; color: #f3f6ff; font-size: 0.95rem; box-sizing: border-box;" />
+        <button type="button" class="tg-chat-item" data-tab="guide" data-keywords="guide install flash recovery multiboot">
+          <div class="tg-item-avatar av-guide">GD</div>
+          <div class="tg-item-body">
+            <div class="tg-item-row1">
+              <span class="tg-item-title">Installation Guide</span>
+              <span class="tg-item-time">v8.0</span>
+            </div>
+            <div class="tg-item-row2">
+              <span class="tg-item-preview">Multi-boot, recovery &amp; partition setup</span>
+            </div>
           </div>
+        </button>
 
-          <div>
-            <label for="ticket-desc" style="display: block; font-size: 0.85rem; color: #a8b3d1; margin-bottom: 0.35rem;">Description *</label>
-            <textarea id="ticket-desc" name="description" rows="4" required placeholder="Describe the problem, expected behavior, or your question..." style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(13, 18, 30, 0.85); border: 1px solid rgba(92, 225, 255, 0.28); border-radius: 6px; color: #f3f6ff; font-size: 0.95rem; font-family: inherit; box-sizing: border-box;"></textarea>
+        <button type="button" class="tg-chat-item" data-tab="samsung" data-keywords="samsung dex quick share notes good lock oneui">
+          <div class="tg-item-avatar av-samsung">SF</div>
+          <div class="tg-item-body">
+            <div class="tg-item-row1">
+              <span class="tg-item-title">Samsung Features</span>
+              <span class="tg-item-time">DeX</span>
+            </div>
+            <div class="tg-item-row2">
+              <span class="tg-item-preview">DeX, Multi-Control, Quick Share &amp; Notes</span>
+              <span class="tg-unread-badge">4</span>
+            </div>
           </div>
+        </button>
 
-          <div id="steps-wrapper" style="display: none;">
-            <label for="ticket-steps" style="display: block; font-size: 0.85rem; color: #a8b3d1; margin-bottom: 0.35rem;">Steps to Reproduce (optional)</label>
-            <textarea id="ticket-steps" name="steps" rows="3" placeholder="1. Boot into...&#10;2. Run..." style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(13, 18, 30, 0.85); border: 1px solid rgba(92, 225, 255, 0.28); border-radius: 6px; color: #f3f6ff; font-size: 0.95rem; font-family: inherit; box-sizing: border-box;"></textarea>
+        <button type="button" class="tg-chat-item" data-tab="sources" data-keywords="sources github repo kernel tree webhook">
+          <div class="tg-item-avatar av-sources">SR</div>
+          <div class="tg-item-body">
+            <div class="tg-item-row1">
+              <span class="tg-item-title">Sources &amp; GitHub</span>
+              <span class="tg-item-time">GIT</span>
+            </div>
+            <div class="tg-item-row2">
+              <span class="tg-item-preview">pasnov-oleksandr/GalaxyBookNabu</span>
+            </div>
           </div>
+        </button>
 
-          <div>
-            <label for="ticket-email" style="display: block; font-size: 0.85rem; color: #a8b3d1; margin-bottom: 0.35rem;">Email for notifications (optional — kept private, never published on GitHub)</label>
-            <input id="ticket-email" type="email" name="email" placeholder="you@example.com" style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(13, 18, 30, 0.85); border: 1px solid rgba(92, 225, 255, 0.28); border-radius: 6px; color: #f3f6ff; font-size: 0.95rem; box-sizing: border-box;" />
+        <button type="button" class="tg-chat-item" data-tab="download" data-keywords="download releases rom boot kernel modules">
+          <div class="tg-item-avatar av-download">DL</div>
+          <div class="tg-item-body">
+            <div class="tg-item-row1">
+              <span class="tg-item-title">Download Releases</span>
+              <span class="tg-item-time">ZIP</span>
+            </div>
+            <div class="tg-item-row2">
+              <span class="tg-item-preview">Latest builds, boot images &amp; modules</span>
+              <span class="tg-unread-badge live">NEW</span>
+            </div>
           </div>
+        </button>
 
-          <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 0.25rem;">
-            <button type="submit" id="ticket-submit" style="padding: 0.7rem 1.4rem; background: #5ce1ff; color: #070b14; font-weight: 700; border: none; border-radius: 6px; cursor: pointer; font-size: 0.95rem;">
-              Submit Ticket
-            </button>
-            <span id="form-status" style="font-size: 0.92rem; color: #a8b3d1;"></span>
+        <button type="button" class="tg-chat-item" data-tab="community" data-keywords="community support bug report telegram chat">
+          <div class="tg-item-avatar av-community">TG</div>
+          <div class="tg-item-body">
+            <div class="tg-item-row1">
+              <span class="tg-item-title">Community &amp; Support</span>
+              <span class="tg-item-time">LIVE</span>
+            </div>
+            <div class="tg-item-row2">
+              <span class="tg-item-preview" id="sidebarLastMsg">Synced with GitHub Issues &amp; Telegram</span>
+              <span class="tg-unread-badge live" id="sidebarMsgCount">•</span>
+            </div>
           </div>
-        </form>
+        </button>
+      </nav>
+
+      <div class="tg-sidebar-footer">
+        <span>Telegram WebApp Ready</span>
+        <span id="tgUserBadge">Browser Mode</span>
       </div>
-    </section>
+    </aside>
 
-    <footer id="community" style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid rgba(155, 107, 255, 0.25); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; color: #6f7b9e; font-size: 0.9rem;">
-      <div>
-        <strong style="color: #f3f6ff;">ONENABU 2IN1</strong> · Xiaomi Pad 5 (nabu) Port &amp; Tweaks by Oleksandr_Pasnov
+    <!-- PRAWA PRZESTRZEŃ: Szeroki Baner u góry + Wzorzyste tło Telegrama -->
+    <main class="tg-workspace" id="workspaceArea">
+      <!-- SZEROKI BANER NA GÓRZE -->
+      <header class="wide-banner">
+        <div class="wide-banner-pattern"></div>
+        <!-- Opcjonalne wideo lub grafika banera: wrzuć /assets/media/banner.mp4 lub banner.jpg -->
+        <video autoplay muted loop playsinline preload="metadata" onerror="this.style.display='none';">
+          <source src="/assets/media/banner.mp4" type="video/mp4" />
+        </video>
+        <img class="banner-media" src="/assets/media/banner.jpg" alt="" onerror="this.style.display='none';" />
+
+        <div class="wide-banner-inner">
+          <div class="banner-left">
+            <div class="banner-pill">● OneUI 8.0 · Xiaomi Pad 5 (nabu)</div>
+            <h1 class="banner-title">OneNabu 2in1 · Xiaomi Pad 5 (nabu)</h1>
+            <p class="banner-desc">
+              OneUI Port, Samsung Ecosystem Tweaks, Installation Guide &amp; Community Support synced with GitHub and Telegram.
+            </p>
+          </div>
+          <div class="banner-actions">
+            <button type="button" class="btn-tg-primary" data-jump="download">Download Build</button>
+            <button type="button" class="btn-tg-glass" data-jump="community">Open Support Chat</button>
+            <a class="btn-tg-glass" id="tgExternalLink" href="https://t.me/" target="_blank" rel="noopener">Join Telegram ↗</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="workspace-content">
+        <!-- 1. MAIN -->
+        <section class="tab-panel active" id="tab-main">
+          <div class="media-preview-box">
+            <video autoplay muted loop playsinline preload="metadata" onerror="this.parentElement.style.display='none';">
+              <source src="/assets/media/hero-demo.mp4" type="video/mp4" />
+            </video>
+          </div>
+
+          <div class="tg-cards-grid">
+            <article class="tg-info-bubble">
+              <div class="bubble-sender">Oleksandr_Pasnov <span>Pinned · Overview</span></div>
+              <h3>About OneNabu 2in1 Project</h3>
+              <p>OneNabu 2in1 brings a full Samsung OneUI tablet experience and desktop-class productivity tweaks to the <strong>Xiaomi Pad 5 (nabu)</strong>, featuring multi-boot support, hardware-accelerated rendering, and deep ecosystem integration.</p>
+              <ul>
+                <li><strong>Device:</strong> Xiaomi Pad 5 (codename: <code>nabu</code>, SM8150)</li>
+                <li><strong>Architecture:</strong> ARM64 · Multi-Boot &amp; Play Integrity ready</li>
+                <li><strong>Maintainer:</strong> Oleksandr_Pasnov</li>
+              </ul>
+            </article>
+
+            <article class="tg-info-bubble">
+              <div class="bubble-sender">System Architecture <span>Hardware &amp; Kernel</span></div>
+              <h3>Snapdragon 860 Optimized</h3>
+              <p>Tuned display refresh rates, low-latency stylus digitizer calibration, multi-channel speaker audio profiles, and clean dual/multi-boot partition management.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 2. GUIDE -->
+        <section class="tab-panel" id="tab-guide">
+          <div class="tg-cards-grid">
+            <article class="tg-info-bubble">
+              <div class="bubble-sender">Step 01 <span>Preparation</span></div>
+              <h3>Unlock Bootloader &amp; Recovery</h3>
+              <p>Ensure your Xiaomi Pad 5 (<code>nabu</code>) bootloader is unlocked and boot into the recommended custom recovery with dynamic partition support.</p>
+            </article>
+            <article class="tg-info-bubble">
+              <div class="bubble-sender">Step 02 <span>Safety Backup</span></div>
+              <h3>Back Up Persist &amp; Modem</h3>
+              <p>Always archive your <code>persist</code>, <code>modem</code>, and internal user data before resizing or switching multi-boot slots.</p>
+            </article>
+            <article class="tg-info-bubble">
+              <div class="bubble-sender">Step 03 <span>Flashing</span></div>
+              <h3>Install OneNabu 2in1 ROM</h3>
+              <p>Flash the OneNabu 2in1 package via ADB sideload or recovery, format data if coming from MIUI/HyperOS, and complete initial OneUI setup.</p>
+            </article>
+            <article class="tg-info-bubble">
+              <div class="bubble-sender">Step 04 <span>Post-Install</span></div>
+              <h3>Apply Integrity &amp; Ecosystem Modules</h3>
+              <p>Install the companion kernel and Play Integrity packages from the Download channel to unlock full Samsung Cloud and Galaxy app features.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 3. SAMSUNG FEATURES -->
+        <section class="tab-panel" id="tab-samsung">
+          <div class="media-preview-box">
+            <video autoplay muted loop playsinline preload="metadata" onerror="this.parentElement.style.display='none';">
+              <source src="/assets/media/samsung-features.mp4" type="video/mp4" />
+            </video>
+          </div>
+
+          <div class="tg-cards-grid">
+            <article class="tg-info-bubble">
+              <div class="bubble-sender">Desktop Experience <span>OneUI DeX</span></div>
+              <h3>Samsung DeX Mode</h3>
+              <p>Full desktop windowing environment with bottom taskbar, external monitor output, and hardware keyboard/trackpad shortcuts.</p>
+            </article>
+            <article class="tg-info-bubble">
+              <div class="bubble-sender">Galaxy Continuity <span>Cross-Device</span></div>
+              <h3>Multi-Control &amp; Quick Share</h3>
+              <p>Instant peer-to-peer file sharing, universal clipboard sync, and seamless cursor/keyboard sharing with Galaxy Book laptops.</p>
+            </article>
+            <article class="tg-info-bubble">
+              <div class="bubble-sender">Stylus &amp; Notes <span>Productivity</span></div>
+              <h3>Samsung Notes &amp; Pen Suite</h3>
+              <p>Low-latency pen input, screen-off memo, PDF annotation, and full Good Lock module compatibility (MultiStar, Home Up, Theme Park).</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 4. SOURCES -->
+        <section class="tab-panel" id="tab-sources">
+          <div class="tg-cards-grid">
+            <article class="tg-info-bubble">
+              <div class="bubble-sender">GitHub Repository <span>Open Source</span></div>
+              <h3>pasnov-oleksandr/GalaxyBookNabu</h3>
+              <p>All device trees, automation workflows, kernel configurations, and public issue tracking are hosted openly on GitHub.</p>
+              <br />
+              <a class="btn-tg-primary" href="https://github.com/pasnov-oleksandr/GalaxyBookNabu" target="_blank" rel="noopener">Open GitHub Repository ↗</a>
+            </article>
+            <article class="tg-info-bubble">
+              <div class="bubble-sender">Live Bridge <span>GitHub + Telegram</span></div>
+              <h3>Automated Issue &amp; Chat Sync</h3>
+              <p>Bug reports and support questions posted in the Community &amp; Support channel automatically sync with GitHub Issues and the Telegram group.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 5. DOWNLOAD -->
+        <section class="tab-panel" id="tab-download">
+          <div class="tg-cards-grid">
+            <article class="tg-info-bubble">
+              <div class="bubble-sender">Latest Release <span>ROM Package</span></div>
+              <h3>OneNabu 2in1 Full Build (nabu)</h3>
+              <p>Complete OneUI 8.0 port archive for Xiaomi Pad 5 with pre-configured Samsung DeX, Multi-Boot scripts, and ecosystem tweaks.</p>
+              <br />
+              <a class="btn-tg-primary" href="https://github.com/pasnov-oleksandr/GalaxyBookNabu/releases" target="_blank" rel="noopener">Download from GitHub Releases ↗</a>
+            </article>
+            <article class="tg-info-bubble">
+              <div class="bubble-sender">Add-ons <span>Kernel &amp; Integrity</span></div>
+              <h3>Boot Images &amp; Companion Modules</h3>
+              <p>Download matching vendor boot images, audio fixes, and Play Integrity helper modules.</p>
+              <br />
+              <a class="btn-tg-glass" href="https://github.com/pasnov-oleksandr/GalaxyBookNabu" target="_blank" rel="noopener">Browse Files &amp; Releases ↗</a>
+            </article>
+          </div>
+        </section>
+
+        <!-- 6. COMMUNITY & SUPPORT -->
+        <section class="tab-panel" id="tab-community">
+          <div class="tg-group-shell" aria-label="OneNabu Telegram Community Feed">
+            <div class="tg-pinned">
+              <div class="tg-pinned-accent"></div>
+              <div style="min-width:0">
+                <div class="tg-pinned-title">Pinned Message · #releases</div>
+                <div class="tg-pinned-body">Post your message or bug report below — synced directly with GalaxyBookNabu GitHub Issues and the Telegram group.</div>
+              </div>
+            </div>
+
+            <nav class="tg-topics" id="tgTopics">
+              <button type="button" class="tg-topic-btn active" data-topic="all"># All</button>
+              <button type="button" class="tg-topic-btn" data-topic="bug"># Bug Report</button>
+              <button type="button" class="tg-topic-btn" data-topic="support"># Support / Questions</button>
+              <button type="button" class="tg-topic-btn" data-topic="updates"># Nabu Updates</button>
+            </nav>
+
+            <div class="tg-feed" id="tgFeed">
+              <div class="tg-day-pill">Group Stream · GitHub &amp; Telegram</div>
+            </div>
+
+            <form class="tg-composer" id="tgComposer">
+              <div class="tg-composer-meta" id="webExtraFields">
+                <input type="text" id="envInput" placeholder="OS / Build / Environment (optional)" />
+                <input type="email" id="emailInput" placeholder="Email for private replies (optional)" />
+              </div>
+              <div class="tg-composer-row">
+                <input type="text" id="msgInput" placeholder="Write a message or describe a bug..." required />
+                <button type="submit" class="tg-send-btn">Send ➤</button>
+              </div>
+              <div class="tg-status-msg" id="submitStatus"></div>
+            </form>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          ONENABU 2IN1 · Xiaomi Pad 5 (nabu) Port &amp; Tweaks by Oleksandr_Pasnov ©
+        </footer>
       </div>
-      <div>
-        © 2026 ONENABU Project · Powered by Debian &amp; Cloudflare
-      </div>
-    </footer>
-  </main>
+    </main>
+  </div>
 
   <script>
-    const typeSelect = document.getElementById("ticket-type");
-    const stepsWrapper = document.getElementById("steps-wrapper");
-    const form = document.getElementById("onenabu-support-form");
-    const statusEl = document.getElementById("form-status");
-    const submitBtn = document.getElementById("ticket-submit");
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    let activeTopic = "all";
 
-    typeSelect.addEventListener("change", () => {
-      stepsWrapper.style.display = typeSelect.value === "bug" ? "block" : "none";
+    function switchTab(targetName) {
+      const targetItem = document.querySelector(`.tg-chat-item[data-tab="${targetName}"]`);
+      const targetPanel = document.getElementById("tab-" + targetName);
+      if (!targetItem || !targetPanel) return;
+
+      document.querySelectorAll(".tg-chat-item").forEach(i => i.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+
+      targetItem.classList.add("active");
+      targetPanel.classList.add("active");
+      document.getElementById("workspaceArea").scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("sidebarChatList").addEventListener("click", (e) => {
+      const item = e.target.closest(".tg-chat-item");
+      if (item) switchTab(item.dataset.tab);
     });
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      submitBtn.disabled = true;
-      statusEl.style.color = "#a8b3d1";
-      statusEl.textContent = "Creating GitHub Issue...";
+    document.querySelectorAll("[data-jump]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        switchTab(btn.dataset.jump);
+      });
+    });
 
-      const raw = Object.fromEntries(new FormData(form).entries());
-      if (!raw.email) delete raw.email;
-      if (!raw.environment) raw.environment = "Not specified";
+    // Filtrowanie listy kanałów po lewej stronie (Search)
+    document.getElementById("chatSearch").addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll(".tg-chat-item").forEach(item => {
+        const hay = (item.textContent + " " + (item.dataset.keywords || "")).toLowerCase();
+        item.style.display = hay.includes(q) ? "flex" : "none";
+      });
+    });
 
+    // Automatyczne wykrycie Telegram Mini App
+    if (tg && tg.initData) {
+      tg.ready();
+      tg.expand();
+      document.getElementById("tgExternalLink").style.display = "none";
+      document.getElementById("webExtraFields").style.display = "none";
+      const u = tg.initDataUnsafe?.user;
+      if (u) {
+        document.getElementById("tgUserBadge").textContent = `@${u.username || u.first_name}`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    function renderBubble(msg) {
+      const row = document.createElement("div");
+      row.className = "tg-msg" + (msg.is_out ? " out" : "");
+      const initials = (msg.author || "U").slice(0, 2).toUpperCase();
+      row.innerHTML = `
+        ${msg.is_out ? "" : `<div class="tg-msg-av">${escapeHtml(initials)}</div>`}
+        <div class="tg-bubble">
+          ${msg.is_out ? "" : `<div class="tg-author">${escapeHtml(msg.author)}<span class="tg-role">${escapeHtml(msg.role || "")}</span></div>`}
+          <div>${escapeHtml(msg.text)}</div>
+          <div class="tg-msg-meta"><span>#${escapeHtml(msg.topic || "support")}</span> · <span>${escapeHtml(msg.time || "")}</span></div>
+        </div>
+      `;
+      return row;
+    }
+
+    async function refreshFeed() {
+      const feed = document.getElementById("tgFeed");
       try {
-        const res = await fetch("/api/tickets", {
+        const res = await fetch(`/api/chat/feed?topic=${encodeURIComponent(activeTopic)}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const msgs = data.messages || [];
+        feed.innerHTML = `<div class="tg-day-pill">Group Stream · GitHub &amp; Telegram</div>`;
+        msgs.forEach(m => feed.appendChild(renderBubble(m)));
+        feed.scrollTop = feed.scrollHeight;
+
+        if (msgs.length > 0) {
+          document.getElementById("sidebarLastMsg").textContent = msgs[msgs.length - 1].text;
+          document.getElementById("sidebarMsgCount").textContent = String(msgs.length);
+        }
+      } catch (_) {}
+    }
+
+    document.getElementById("tgComposer").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const status = document.getElementById("submitStatus");
+      const msgEl = document.getElementById("msgInput");
+      const text = msgEl.value.trim();
+      if (!text) return;
+
+      const topic = activeTopic === "all" ? "support" : activeTopic;
+      const env = document.getElementById("envInput").value.trim();
+      const email = document.getElementById("emailInput").value.trim();
+
+      status.textContent = "Sending...";
+      try {
+        let res = await fetch("/api/chat/send", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(raw)
+          body: JSON.stringify({
+            text,
+            topic,
+            environment: env,
+            email,
+            tg_init_data: tg ? tg.initData : ""
+          })
         });
 
-        if (res.ok) {
-          const data = await res.json();
-          statusEl.style.color = "#5ce1ff";
-          statusEl.innerHTML = `Created! Tracking ID: <a href="${data.url}" target="_blank" rel="noopener" style="color:#5ce1ff; text-decoration:underline;">#${data.issue_number}</a>`;
-          form.reset();
-          stepsWrapper.style.display = "none";
-        } else {
-          const err = await res.json().catch(() => ({}));
-          statusEl.style.color = "#ff6b8b";
-          statusEl.textContent = err.detail || "Failed to submit ticket. Please try again.";
+        if (res.status === 404) {
+          res = await fetch("/api/tickets", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              ticket_type: topic === "bug" ? "Bug Report" : "Question / Support",
+              environment: env || "Web / Telegram",
+              subject: text.slice(0, 80),
+              description: text,
+              email
+            })
+          });
         }
+
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        msgEl.value = "";
+        status.textContent = "Sent to GitHub Issues & Community Feed.";
+        refreshFeed();
       } catch (err) {
-        statusEl.style.color = "#ff6b8b";
-        statusEl.textContent = "Network error while connecting to support API.";
-      } finally {
-        submitBtn.disabled = false;
+        status.textContent = "Failed to send message. Please try again.";
       }
     });
+
+    document.getElementById("tgTopics").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("tg-topic-btn")) return;
+      document.querySelectorAll(".tg-topic-btn").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      activeTopic = e.target.dataset.topic;
+      refreshFeed();
+    });
+
+    refreshFeed();
+    setInterval(refreshFeed, 10000);
   </script>
 </body>
 </html>
