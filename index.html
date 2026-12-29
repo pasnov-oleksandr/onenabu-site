@@ -2593,76 +2593,199 @@
         </section>
 
 <section class="tab-panel" id="tab-guide">
-          <div class="tg-cards-grid">
+  <style>
+    .guide-cascade {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      position: relative;
+    }
+    .guide-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 180px;
+      transition: transform 0.28s cubic-bezier(.22,1,.36,1), z-index 0s, box-shadow 0.28s ease;
+      cursor: pointer;
+    }
+    /* Układ kaskadowy (jak miejsca parkingowe) */
+    .guide-card.slot-1 { transform: translateY(0px) rotate(-0.8deg); }
+    .guide-card.slot-2 { transform: translateY(10px) rotate(0.7deg); }
+    .guide-card.slot-3 { transform: translateY(4px) rotate(-0.6deg); }
+    .guide-card.slot-4 { transform: translateY(12px) rotate(0.8deg); }
+    .guide-card.slot-5 { transform: translateY(2px) rotate(-0.7deg); }
+    .guide-card.slot-6 { transform: translateY(10px) rotate(0.6deg); }
 
-            <!-- Separator: Warning -->
-            <div style="grid-column:1 / -1; display:flex; align-items:center; gap:12px; margin:6px 0 4px;">
-              <span style="font-size:12px; font-weight:800; letter-spacing:1.2px; color:#ff9e9e; padding:4px 12px; border-radius:999px; background:rgba(255,107,107,0.18); border:1px solid rgba(255,107,107,0.45);">Warning</span>
-              <div style="flex:1; height:1px; background:linear-gradient(90deg, rgba(255,107,107,0.6), rgba(255,107,107,0.08));"></div>
-              <span style="font-size:11.5px; color:#ff9e9e; opacity:.85;">Read First · Safety</span>
-            </div>
+    .guide-card:hover {
+      transform: translateY(-6px) scale(1.03) rotate(0deg);
+      z-index: 50;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+    }
 
-            <article class="tg-info-bubble" style="background:rgba(33,18,22,0.55); border:1px dashed rgba(255,107,107,0.45);">
-              <div class="bubble-sender">Step 02 <span style="color:#ff8a8a;">Safety Backup</span></div>
-              <h3>Back Up Persist &amp; Modem</h3>
-              <p>Always archive your <code>persist</code>, <code>modem</code>, and internal user data before resizing or switching multi-boot slots.</p>
-            </article>
+    /* Podgląd dużej białej strony na pierwszym planie po najechaniu */
+    .guide-preview-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -48%) scale(0.92);
+      width: min(760px, 88vw);
+      height: min(460px, 68vh);
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65);
+      border: 2px solid rgba(106, 179, 243, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: opacity 0.22s ease, transform 0.24s cubic-bezier(.22,1,.36,1);
+    }
+    .guide-preview-modal.is-open {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .guide-preview-modal img {
+      width: 100%;
+      height: calc(100% - 46px);
+      object-fit: cover;
+      background: #ffffff;
+      display: block;
+    }
+    .guide-preview-bar {
+      height: 46px;
+      background: #f3f6fa;
+      color: #0e1621;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      font-size: 13px;
+      font-weight: 700;
+      border-top: 1px solid #dce3ec;
+    }
+    .guide-preview-bar span {
+      font-weight: 500;
+      color: #4b5c74;
+      font-size: 12px;
+    }
+  </style>
 
-            <!-- Separator: Unlocking Bootloader -->
-            <div style="grid-column:1 / -1; display:flex; align-items:center; gap:12px; margin:14px 0 4px;">
-              <span style="font-size:12px; font-weight:800; letter-spacing:1.2px; color:#fff; padding:4px 12px; border-radius:999px; background:rgba(106,179,243,0.22); border:1px solid rgba(106,179,243,0.5);">Unlocking Bootloader</span>
-              <div style="flex:1; height:1px; background:linear-gradient(90deg, rgba(106,179,243,0.6), rgba(106,179,243,0.08));"></div>
-              <span style="font-size:11.5px; opacity:.65;">Preparation</span>
-            </div>
+  <div class="tg-cards-grid guide-cascade">
 
-            <article class="tg-info-bubble">
-              <div class="bubble-sender">Step 01 <span>Preparation</span></div>
-              <h3>Unlock Bootloader &amp; Recovery</h3>
-              <p>Ensure your Xiaomi Pad 5 (<code>nabu</code>) bootloader is unlocked and boot into the recommended custom recovery with dynamic partition support.</p>
-            </article>
+    <!-- Separator: Warning -->
+    <div style="grid-column:1 / -1; display:flex; align-items:center; gap:12px; margin:6px 0 4px;">
+      <span style="font-size:12px; font-weight:800; letter-spacing:1.2px; color:#ff9e9e; padding:4px 12px; border-radius:999px; background:rgba(255,107,107,0.18); border:1px solid rgba(255,107,107,0.45);">Warning</span>
+      <div style="flex:1; height:1px; background:linear-gradient(90deg, rgba(255,107,107,0.6), rgba(255,107,107,0.08));"></div>
+      <span style="font-size:11.5px; color:#ff9e9e; opacity:.85;">Read First · Safety</span>
+    </div>
 
-            <!-- Separator: Custom ROM -->
-            <div style="grid-column:1 / -1; display:flex; align-items:center; gap:12px; margin:14px 0 4px;">
-              <span style="font-size:12px; font-weight:800; letter-spacing:1.2px; color:#fff; padding:4px 12px; border-radius:999px; background:rgba(106,179,243,0.22); border:1px solid rgba(106,179,243,0.5);">Custom ROM</span>
-              <div style="flex:1; height:1px; background:linear-gradient(90deg, rgba(106,179,243,0.6), rgba(106,179,243,0.08));"></div>
-              <span style="font-size:11.5px; opacity:.65;">Flashing</span>
-            </div>
+    <article class="tg-info-bubble guide-card slot-1" data-preview="assets/guide-preview.jpg" data-title="Warning · Safety Backup" data-sub="Hover preview (guide-preview.jpg)" style="background:rgba(33,18,22,0.55); border:1px dashed rgba(255,107,107,0.45);">
+      <div class="bubble-sender">Warning <span style="color:#ff8a8a;">Safety Backup</span></div>
+      <h3>Back Up Persist &amp; Modem</h3>
+      <p>Before resizing partitions or flashing multi-boot builds, back up <code>persist</code>, <code>modem</code>, and all important user files. Incorrect partitioning can cause data loss or bootloops.</p>
+    </article>
 
-            <article class="tg-info-bubble">
-              <div class="bubble-sender">Step 03 <span>Flashing</span></div>
-              <h3>Install OneNabu 2in1 ROM</h3>
-              <p>Flash the OneNabu 2in1 package via ADB sideload or recovery, format data if coming from MIUI/HyperOS, and complete initial OneUI setup.</p>
-            </article>
+    <!-- Separator: Unlocking Bootloader -->
+    <div style="grid-column:1 / -1; display:flex; align-items:center; gap:12px; margin:14px 0 4px;">
+      <span style="font-size:12px; font-weight:800; letter-spacing:1.2px; color:#fff; padding:4px 12px; border-radius:999px; background:rgba(106,179,243,0.22); border:1px solid rgba(106,179,243,0.5);">Unlocking Bootloader</span>
+      <div style="flex:1; height:1px; background:linear-gradient(90deg, rgba(106,179,243,0.6), rgba(106,179,243,0.08));"></div>
+      <span style="font-size:11.5px; opacity:.65;">Preparation</span>
+    </div>
 
-            <!-- Separator: Dual Boot Windows -->
-            <div style="grid-column:1 / -1; display:flex; align-items:center; gap:12px; margin:14px 0 4px;">
-              <span style="font-size:12px; font-weight:800; letter-spacing:1.2px; color:#8cc8ff; padding:4px 12px; border-radius:999px; background:rgba(106,179,243,0.12); border:1px solid rgba(106,179,243,0.35);">Dual Boot Windows</span>
-              <div style="flex:1; height:1px; background:linear-gradient(90deg, rgba(106,179,243,0.45), rgba(106,179,243,0.05));"></div>
-              <span style="font-size:11.5px; opacity:.55;">Android + Windows 11</span>
-            </div>
+    <article class="tg-info-bubble guide-card slot-2" data-preview="assets/guide-preview.jpg" data-title="Unlocking Bootloader" data-sub="Hover preview (guide-preview.jpg)">
+      <div class="bubble-sender">Preparation <span>Xiaomi Pad 5 (nabu)</span></div>
+      <h3>Unlock Bootloader &amp; Recovery</h3>
+      <p>Unlock your Xiaomi Pad 5 bootloader using the official Mi Unlock flow, verify fastboot access on PC, and boot the recommended custom recovery with dynamic partition support.</p>
+    </article>
 
-            <!-- Separator: Galaxy Book Windows -->
-            <div style="grid-column:1 / -1; display:flex; align-items:center; gap:12px; margin:14px 0 4px;">
-              <span style="font-size:12px; font-weight:800; letter-spacing:1.2px; color:#8cc8ff; padding:4px 12px; border-radius:999px; background:rgba(106,179,243,0.12); border:1px solid rgba(106,179,243,0.35);">Galaxy Book Windows</span>
-              <div style="flex:1; height:1px; background:linear-gradient(90deg, rgba(106,179,243,0.45), rgba(106,179,243,0.05));"></div>
-              <span style="font-size:11.5px; opacity:.55;">WoA · GalaxyBook</span>
-            </div>
+    <!-- Separator: Custom ROM -->
+    <div style="grid-column:1 / -1; display:flex; align-items:center; gap:12px; margin:14px 0 4px;">
+      <span style="font-size:12px; font-weight:800; letter-spacing:1.2px; color:#fff; padding:4px 12px; border-radius:999px; background:rgba(106,179,243,0.22); border:1px solid rgba(106,179,243,0.5);">Custom ROM</span>
+      <div style="flex:1; height:1px; background:linear-gradient(90deg, rgba(106,179,243,0.6), rgba(106,179,243,0.08));"></div>
+      <span style="font-size:11.5px; opacity:.65;">Flashing</span>
+    </div>
 
-            <!-- Separator: Post-Install & Extras -->
-            <div style="grid-column:1 / -1; display:flex; align-items:center; gap:12px; margin:14px 0 4px;">
-              <span style="font-size:12px; font-weight:800; letter-spacing:1.2px; color:#8cc8ff; padding:4px 12px; border-radius:999px; background:rgba(106,179,243,0.12); border:1px solid rgba(106,179,243,0.35);">Post-Install &amp; Extras</span>
-              <div style="flex:1; height:1px; background:linear-gradient(90deg, rgba(106,179,243,0.45), rgba(106,179,243,0.05));"></div>
-              <span style="font-size:11.5px; opacity:.55;">Modules &amp; Recovery</span>
-            </div>
+    <article class="tg-info-bubble guide-card slot-3" data-preview="assets/guide-preview.jpg" data-title="Custom ROM · OneNabu" data-sub="Hover preview (guide-preview.jpg)">
+      <div class="bubble-sender">Flashing <span>One UI &amp; Lineage Base</span></div>
+      <h3>Install Custom ROM</h3>
+      <p>Flash the ROM package via ADB sideload or fastboot, format <code>/data</code> when switching from MIUI/HyperOS, and complete the initial setup before adding modules.</p>
+    </article>
 
-            <article class="tg-info-bubble">
-              <div class="bubble-sender">Step 04 <span>Post-Install</span></div>
-              <h3>Apply Integrity &amp; Ecosystem Modules</h3>
-              <p>Install the companion kernel and Play Integrity packages from the Download channel to unlock full Samsung Cloud and Galaxy app features.</p>
-            </article>
+    <!-- Separator: Dual Boot Windows -->
+    <div style="grid-column:1 / -1; display:flex; align-items:center; gap:12px; margin:14px 0 4px;">
+      <span style="font-size:12px; font-weight:800; letter-spacing:1.2px; color:#8cc8ff; padding:4px 12px; border-radius:999px; background:rgba(106,179,243,0.12); border:1px solid rgba(106,179,243,0.35);">Dual Boot Windows</span>
+      <div style="flex:1; height:1px; background:linear-gradient(90deg, rgba(106,179,243,0.45), rgba(106,179,243,0.05));"></div>
+      <span style="font-size:11.5px; opacity:.55;">Android + Windows 11</span>
+    </div>
 
-          </div>
-        </section>
+    <article class="tg-info-bubble guide-card slot-4" data-preview="assets/guide-preview.jpg" data-title="Dual Boot Windows 11" data-sub="Hover preview (guide-preview.jpg)">
+      <div class="bubble-sender">Multi-Boot <span>Android + Windows 11</span></div>
+      <h3>Partition &amp; Install Windows</h3>
+      <p>Split internal storage between Android and Windows 11 ARM, apply the Windows image and UEFI boot files, and configure the dual-boot switcher for fast OS switching.</p>
+    </article>
+
+    <!-- Separator: Galaxy Book Windows -->
+    <div style="grid-column:1 / -1; display:flex; align-items:center; gap:12px; margin:14px 0 4px;">
+      <span style="font-size:12px; font-weight:800; letter-spacing:1.2px; color:#8cc8ff; padding:4px 12px; border-radius:999px; background:rgba(106,179,243,0.12); border:1px solid rgba(106,179,243,0.35);">Galaxy Book Windows</span>
+      <div style="flex:1; height:1px; background:linear-gradient(90deg, rgba(106,179,243,0.45), rgba(106,179,243,0.05));"></div>
+      <span style="font-size:11.5px; opacity:.55;">WoA · GalaxyBook</span>
+    </div>
+
+    <article class="tg-info-bubble guide-card slot-5" data-preview="assets/guide-preview.jpg" data-title="Galaxy Book Windows" data-sub="Hover preview (guide-preview.jpg)">
+      <div class="bubble-sender">WoA <span>GalaxyBook Drivers &amp; Tools</span></div>
+      <h3>Drivers, Audio &amp; OfflineUpdater</h3>
+      <p>Install the GalaxyBookNabu driver package, enable audio, stylus, and 120Hz display tuning, and keep UEFI components up to date via <code>OfflineUpdater.cmd</code>.</p>
+    </article>
+
+    <!-- Separator: Post-Install & Extras -->
+    <div style="grid-column:1 / -1; display:flex; align-items:center; gap:12px; margin:14px 0 4px;">
+      <span style="font-size:12px; font-weight:800; letter-spacing:1.2px; color:#8cc8ff; padding:4px 12px; border-radius:999px; background:rgba(106,179,243,0.12); border:1px solid rgba(106,179,243,0.35);">Post-Install &amp; Extras</span>
+      <div style="flex:1; height:1px; background:linear-gradient(90deg, rgba(106,179,243,0.45), rgba(106,179,243,0.05));"></div>
+      <span style="font-size:11.5px; opacity:.55;">Modules &amp; Recovery</span>
+    </div>
+
+    <article class="tg-info-bubble guide-card slot-6" data-preview="assets/guide-preview.jpg" data-title="Post-Install &amp; Extras" data-sub="Hover preview (guide-preview.jpg)">
+      <div class="bubble-sender">Extras <span>Integrity &amp; Ecosystem</span></div>
+      <h3>Apply Integrity &amp; Companion Modules</h3>
+      <p>Add the recommended kernel, Play Integrity fixes, and companion packages from the Download section to complete your setup and keep Samsung services working smoothly.</p>
+    </article>
+
+  </div>
+
+  <!-- Duża biała strona podglądu na pierwszym planie -->
+  <div class="guide-preview-modal" id="guide-preview-modal" aria-hidden="true">
+    <img id="guide-preview-img" src="assets/guide-preview.jpg" alt="Guide Preview" />
+    <div class="guide-preview-bar">
+      <div id="guide-preview-title">Guide Preview</div>
+      <span id="guide-preview-sub">Replace assets/guide-preview.jpg with your screenshot</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const modal = document.getElementById("guide-preview-modal");
+      const imgEl = document.getElementById("guide-preview-img");
+      const titleEl = document.getElementById("guide-preview-title");
+      const subEl = document.getElementById("guide-preview-sub");
+      if (!modal) return;
+
+      document.querySelectorAll("#tab-guide .guide-card").forEach((card) => {
+        card.addEventListener("mouseenter", () => {
+          imgEl.src = card.dataset.preview || "assets/guide-preview.jpg";
+          titleEl.textContent = card.dataset.title || "Guide Preview";
+          subEl.textContent = card.dataset.sub || "";
+          modal.classList.add("is-open");
+        });
+        card.addEventListener("mouseleave", () => {
+          modal.classList.remove("is-open");
+        });
+      });
+    })();
+  </script>
+</section>
 
 <section class="tab-panel" id="tab-fastboot">
           <div class="tg-cards-grid">
