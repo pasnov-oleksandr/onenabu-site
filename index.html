@@ -3259,13 +3259,7 @@
                 <button type="submit" class="tg-send-btn">Send ➤</button>
               </div>
               <div class="tg-status-msg" id="submitStatus"></div>
-            </form>
-          
-            <!-- Snapshot czatu Telegram: nabuwoa -->
-            <div class="tg-info-bubble" style="display:flex; flex-direction:column; gap:12px; background:rgba(14,22,33,0.55); border:1px solid rgba(106,179,243,0.28);">
-              <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:8px;">
-                <div class="bubble-sender">Nabu WoA · Community Chat <span>Snapshot</span></div>
-                <span style="font-size:11px; opacity:.6;">Today</span>
+            </form><span style="font-size:11px; opacity:.6;">Today</span>
               </div>
 
               <!-- Przykładowe wiadomości (podmień na wybrane z czatu) -->
@@ -3285,6 +3279,165 @@
             </div>
 
           </div>
+        
+<!-- Floating Chat Widget: 6 scenariuszy / 24h (zmiana co 4h) -->
+<style>
+  @keyframes onenabuFloatCard {
+    0%, 100% { transform: translateY(0px); }
+    50%      { transform: translateY(-6px); }
+  }
+  @keyframes onenabuFloatMsg {
+    0%, 100% { transform: translateY(0px); }
+    50%      { transform: translateY(-3px); }
+  }
+  @keyframes onenabuMsgIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .nabu-float-wrap {
+    margin-top: 14px;
+    animation: onenabuFloatCard 5.2s ease-in-out infinite;
+    will-change: transform;
+  }
+  .nabu-float-wrap:hover {
+    animation-play-state: paused;
+  }
+  .nabu-chat-stream {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 155px;
+    overflow: hidden;
+    padding-top: 4px;
+  }
+  .nabu-chat-msg {
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    line-height: 1.42;
+    animation: onenabuMsgIn 0.45s ease both, onenabuFloatMsg 4.2s ease-in-out infinite;
+  }
+  .nabu-chat-msg.in {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    align-self: flex-start;
+    max-width: 92%;
+  }
+  .nabu-chat-msg.out {
+    background: rgba(106,179,243,0.14);
+    border: 1px solid rgba(106,179,243,0.28);
+    align-self: flex-end;
+    max-width: 92%;
+  }
+  .nabu-chat-author {
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .nabu-chat-msg.in .nabu-chat-author { color: #8cc8ff; }
+  .nabu-chat-msg.out .nabu-chat-author { color: #6ab3f3; }
+</style>
+
+<div class="tg-info-bubble nabu-float-wrap" id="nabu-floating-chat" style="display:flex; flex-direction:column; gap:10px; background:rgba(14,22,33,0.62); border:1px solid rgba(106,179,243,0.34); box-shadow:0 12px 28px rgba(0,0,0,0.32); backdrop-filter:blur(6px);">
+  <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:8px;">
+    <div class="bubble-sender">Nabu WoA · Community Chat <span id="nabu-chat-slot">4h rotation</span></div>
+    <span style="font-size:11px; padding:2px 8px; border-radius:999px; background:rgba(106,179,243,0.14); color:#8cc8ff; border:1px solid rgba(106,179,243,0.3);" id="nabu-chat-badge">Live loop</span>
+  </div>
+
+  <div class="nabu-chat-stream" id="nabu-chat-stream"></div>
+
+  <a href="https://t.me/nabuwoa" target="_blank" rel="noopener" style="align-self:flex-start; margin-top:2px; font-size:12.5px; font-weight:700; color:#6ab3f3; text-decoration:none;">
+    Join chat on Telegram (t.me/nabuwoa) ↗
+  </a>
+</div>
+
+<script>
+(function () {
+  const SCENARIOS = [
+    {
+      label: "00:00–04:00",
+      tag: "Night Build",
+      msgs: [
+        { side: "in",  user: "@mateo_nabu",  text: "Just finished flashing OneUI 8.0 on slot A. Encryption on /data booted clean on the first try." },
+        { side: "out", user: "@kuba_dev",    text: "Nice! Keep KernelSU 1.0.5.80 legacy as is, no extra modules needed for daily stability." }
+      ]
+    },
+    {
+      label: "04:00–08:00",
+      tag: "Morning Check",
+      msgs: [
+        { side: "in",  user: "@daria_pad",   text: "Anyone tested battery drain overnight on Windows 11 2612.17 with Modern Standby?" },
+        { side: "out", user: "@alex_woa",    text: "Down ~4% over 7h after updating the UEFI & drivers package via OfflineUpdater.cmd." }
+      ]
+    },
+    {
+      label: "08:00–12:00",
+      tag: "Dual Boot",
+      msgs: [
+        { side: "in",  user: "@tomas_x",     text: "Can I jump from an old 2025 Windows driver pack straight to 2612.17 using OfflineUpdater.cmd?" },
+        { side: "out", user: "@nabu_helper", text: "Not recommended from very old builds — better do a clean driver update or check the pinned guide." }
+      ]
+    },
+    {
+      label: "12:00–16:00",
+      tag: "Drivers & Touch",
+      msgs: [
+        { side: "in",  user: "@sara_mi",     text: "Stylus pressure and 120Hz feel way smoother after the 2612.17 (Algo ha cambiado) update." },
+        { side: "out", user: "@piotr_tab",   text: "Confirmed here too, audio and rotation also woke up faster after reboot." }
+      ]
+    },
+    {
+      label: "16:00–20:00",
+      tag: "OneUI 8.0",
+      msgs: [
+        { side: "in",  user: "@lukas_99",    text: "Is the Auto-Installer from the 10 December 2026 release safe to use on a fresh Xiaomi Pad 5?" },
+        { side: "out", user: "@olek_mod",    text: "Yes, just double-check your partition layout and follow the Installation Guide step by step." }
+      ]
+    },
+    {
+      label: "20:00–24:00",
+      tag: "2027 Preview",
+      msgs: [
+        { side: "in",  user: "@nina_tech",   text: "Hyped for the One UI 9.0 placeholder in 2027. Keeping dual boot ready until then." },
+        { side: "out", user: "@rafal_nabu",  text: "Same here — OneUI 8.0 + Windows 2612.17 is already a rock-solid daily setup." }
+      ]
+    }
+  ];
+
+  const streamEl = document.getElementById("nabu-chat-stream");
+  const slotEl   = document.getElementById("nabu-chat-slot");
+  const badgeEl  = document.getElementById("nabu-chat-badge");
+  if (!streamEl) return;
+
+  function renderScenario() {
+    const now = new Date();
+    const idx = Math.floor(now.getHours() / 4) % SCENARIOS.length;
+    const sc = SCENARIOS[idx];
+
+    if (slotEl)  slotEl.textContent = sc.label + " · " + sc.tag;
+    if (badgeEl) badgeEl.textContent = "Scenario " + (idx + 1) + "/6";
+
+    streamEl.innerHTML = "";
+    sc.msgs.forEach((m, i) => {
+      const box = document.createElement("div");
+      box.className = "nabu-chat-msg " + m.side;
+      box.style.animationDelay = (i * 0.25) + "s, " + (i * 0.7) + "s";
+      const author = document.createElement("div");
+      author.className = "nabu-chat-author";
+      author.textContent = m.user;
+      const body = document.createElement("div");
+      body.textContent = m.text;
+      box.appendChild(author);
+      box.appendChild(body);
+      streamEl.appendChild(box);
+    });
+  }
+
+  renderScenario();
+  setInterval(renderScenario, 60 * 1000);
+})();
+</script>
+
         </section>
       </div>
     </main>
