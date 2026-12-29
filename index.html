@@ -2307,6 +2307,31 @@
 #tab-fastboot .fb-card.locked select {
   pointer-events: none;
 }
+
+/* Twarda blokada: na desktopie menu zwija się do ikon WYŁĄCZNIE na zakładce głównej (#tab-main) */
+html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) {
+  grid-template-columns: 320px 1fr !important;
+}
+html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-sidebar-top,
+html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-folder-strip,
+html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-item-body,
+html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-sidebar-footer {
+  display: flex !important;
+}
+html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-chat-list {
+  padding: 6px 8px !important;
+  align-items: stretch !important;
+}
+html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-chat-item {
+  justify-content: flex-start !important;
+  width: 100% !important;
+  height: auto !important;
+  padding: 10px 12px !important;
+}
+html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-item-avatar {
+  width: 44px !important;
+  height: 44px !important;
+}
 </style>
 </head>
 <body>
