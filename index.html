@@ -2316,21 +2316,24 @@ html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-si
 html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-folder-strip,
 html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-item-body,
 html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-sidebar-footer {
-  display: flex !important;
+  display: revert !important;
 }
 html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-chat-list {
-  padding: 6px 8px !important;
-  align-items: stretch !important;
+  padding: revert !important;
+  align-items: revert !important;
+  gap: revert !important;
 }
 html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-chat-item {
-  justify-content: flex-start !important;
-  width: 100% !important;
-  height: auto !important;
-  padding: 10px 12px !important;
+  justify-content: revert !important;
+  padding: revert !important;
+  width: revert !important;
+  height: revert !important;
+  border-radius: revert !important;
 }
 html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-item-avatar {
-  width: 44px !important;
-  height: 44px !important;
+  width: revert !important;
+  height: revert !important;
+  font-size: revert !important;
 }
 </style>
 </head>
