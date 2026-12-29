@@ -2352,6 +2352,27 @@ html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-it
   font-size: 15px !important;
   border-radius: 50% !important;
 }
+
+/* Precyzyjne zaokrąglenie przycisków banera bez artefaktów */
+.banner-actions .btn-tg-primary,
+.banner-actions .btn-tg-glass {
+  border-radius: 9999px !important;
+  overflow: hidden !important;
+  background-clip: padding-box !important;
+  -webkit-backface-visibility: hidden !important;
+  backface-visibility: hidden !important;
+  transform: translateZ(0) !important;
+  -webkit-font-smoothing: antialiased !important;
+  padding: 10px 22px !important;
+}
+.banner-actions .btn-tg-primary {
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 6px 20px rgba(77, 163, 255, 0.28) !important;
+}
+.banner-actions .btn-tg-primary:hover,
+.banner-actions .btn-tg-glass:hover {
+  transform: translateY(-2px) translateZ(0) !important;
+}
 </style>
 </head>
 <body>
