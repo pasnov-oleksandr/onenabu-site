@@ -4668,5 +4668,84 @@ html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-it
     })();
   </script>
 
+
+<!-- ONE-NABU SNAP SCROLL START -->
+<script>
+(function () {
+  let snapLock = false;
+
+  function isMainActive() {
+    const tab = document.getElementById("tab-main");
+    return tab && tab.classList.contains("active");
+  }
+
+  function getScroller() {
+    const ws = document.querySelector(".tg-workspace");
+    if (ws && ws.scrollHeight > ws.clientHeight + 10) return ws;
+    return window;
+  }
+
+  function getScrollTop(scroller) {
+    return scroller === window ? window.scrollY : scroller.scrollTop;
+  }
+
+  function snapToPackages(e) {
+    if (!isMainActive() || snapLock) return;
+
+    const target = document.getElementById("packagesGrid");
+    if (!target) return;
+
+    const scroller = getScroller();
+    const scrollerTop = scroller === window ? 0 : scroller.getBoundingClientRect().top;
+    const dist = target.getBoundingClientRect().top - scrollerTop;
+
+    // Gdy jesteśmy nad kafelkami i użytkownik przewija w dół
+    if (getScrollTop(scroller) < 200 && dist > 40) {
+      if (e) e.preventDefault();
+      snapLock = true;
+
+      const offset = scroller === window ? 16 : 24;
+      const y = getScrollTop(scroller) + dist - offset;
+
+      if (scroller === window) {
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      } else {
+        scroller.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      }
+
+      setTimeout(function () { snapLock = false; }, 700);
+    }
+  }
+
+  // Mysz / touchpad
+  window.addEventListener("wheel", function (e) {
+    if (e.deltaY > 0) snapToPackages(e);
+  }, { passive: false, capture: true });
+
+  // Klawiatura
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") {
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      snapToPackages(e);
+    }
+  }, { capture: true });
+
+  // Dotyk (mobile)
+  let touchStartY = null;
+  window.addEventListener("touchstart", function (e) {
+    if (e.touches && e.touches.length) touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  window.addEventListener("touchmove", function (e) {
+    if (touchStartY === null || !e.touches || !e.touches.length) return;
+    if (touchStartY - e.touches[0].clientY > 15) {
+      snapToPackages(e);
+      touchStartY = null;
+    }
+  }, { passive: false, capture: true });
+})();
+</script>
+<!-- ONE-NABU SNAP SCROLL END -->
+
 </body>
 </html>
