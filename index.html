@@ -2312,28 +2312,45 @@
 html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) {
   grid-template-columns: 320px 1fr !important;
 }
-html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-sidebar-top,
-html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-folder-strip,
-html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-item-body,
+html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-sidebar-top {
+  display: flex !important;
+  padding: 12px 14px !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-folder-strip {
+  display: flex !important;
+  gap: 14px !important;
+  padding: 8px 16px 0 !important;
+}
+html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-item-body {
+  display: block !important;
+  min-width: 0 !important;
+}
 html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-sidebar-footer {
-  display: revert !important;
+  display: flex !important;
+  padding: 10px 14px !important;
+  align-items: center !important;
 }
 html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-chat-list {
-  padding: revert !important;
-  align-items: revert !important;
-  gap: revert !important;
+  padding: 6px !important;
+  display: flex !important;
+  align-items: stretch !important;
+  gap: 2px !important;
 }
 html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-chat-item {
-  justify-content: revert !important;
-  padding: revert !important;
-  width: revert !important;
-  height: revert !important;
-  border-radius: revert !important;
+  justify-content: flex-start !important;
+  padding: 9px 10px !important;
+  width: 100% !important;
+  height: auto !important;
+  border-radius: 12px !important;
+  gap: 11px !important;
 }
 html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-item-avatar {
-  width: revert !important;
-  height: revert !important;
-  font-size: revert !important;
+  width: 46px !important;
+  height: 46px !important;
+  font-size: 15px !important;
+  border-radius: 50% !important;
 }
 </style>
 </head>
