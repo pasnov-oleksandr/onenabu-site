@@ -2353,34 +2353,59 @@ html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-it
   border-radius: 50% !important;
 }
 
-/* Precyzyjne zaokrąglenie przycisków banera bez artefaktów */
-.banner-actions .btn-tg-primary,
-.banner-actions .btn-tg-glass {
+/* Czysty, szerszy styl przycisku One UI Explore 8.0 / 9.0 bez artefaktów */
+.scroll-cue-wrap {
+  width: 100% !important;
+  max-width: 820px !important;
+  margin: 0 auto 26px !important;
+  padding: 0 12px !important;
+}
+.scroll-cue-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
   border-radius: 9999px !important;
   overflow: hidden !important;
+  background: linear-gradient(135deg, #1b3a63 0%, #2a5f9e 50%, #1b3a63 100%) !important;
+  border: 1px solid rgba(130, 195, 255, 0.5) !important;
   background-clip: padding-box !important;
+  transform: translateZ(0) !important;
   -webkit-backface-visibility: hidden !important;
   backface-visibility: hidden !important;
-  transform: translateZ(0) !important;
-  -webkit-font-smoothing: antialiased !important;
-  padding: 10px 22px !important;
+  animation: none !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease !important;
 }
-.banner-actions .btn-tg-primary {
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  box-shadow: 0 6px 20px rgba(77, 163, 255, 0.28) !important;
-}
-.banner-actions .btn-tg-primary:hover,
-.banner-actions .btn-tg-glass:hover {
+.scroll-cue-row:hover {
   transform: translateY(-2px) translateZ(0) !important;
+  border-color: rgba(165, 215, 255, 0.9) !important;
+  filter: brightness(1.06) !important;
+  box-shadow: 0 14px 32px rgba(47, 128, 237, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
 }
-
-/* Desktop: mniejsze miejsce na zdjęcie w banerze (mobile bez zmian) */
-html.engine-desktop .wide-banner {
-  min-height: 145px !important;
+.scroll-paddle {
+  background: transparent !important;
+  border: none !important;
+  clip-path: none !important;
+  border-radius: 0 !important;
+  padding: 0 24px !important;
+  color: #9bd0ff !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
 }
-html.engine-desktop .wide-banner-inner {
-  padding-top: 22px !important;
-  padding-bottom: 22px !important;
+#scrollDownBtn.scroll-cue-btn {
+  flex: 1 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  animation: none !important;
+  padding: 15px 18px !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  color: #f6faff !important;
+  letter-spacing: 0.02em !important;
+  -webkit-font-smoothing: antialiased !important;
 }
 </style>
 </head>
@@ -2506,7 +2531,7 @@ html.engine-desktop .wide-banner-inner {
             </p>
           </div>
           <div class="banner-actions">
-            <button type="button" class="btn-tg-primary" onclick="const grid = document.querySelector('#tab-main .packages-grid'); if (!grid) return; if (document.documentElement.classList.contains('engine-desktop')) {   const ws = document.querySelector('.tg-workspace');   if (ws) {     const y = ws.scrollTop + grid.getBoundingClientRect().top - ws.getBoundingClientRect().top - 24;     ws.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });   } } else {   const y = window.scrollY + grid.getBoundingClientRect().top - 20;   window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }">Download One UI</button>
+            <button type="button" class="btn-tg-primary" data-jump="download">Download Build</button>
             <button type="button" class="btn-tg-glass" data-jump="community">Open Support Chat</button>
             <a class="btn-tg-glass" id="tgExternalLink" href="https://t.me/" target="_blank" rel="noopener">Join Telegram ↗</a>
           </div>
@@ -2521,7 +2546,7 @@ html.engine-desktop .wide-banner-inner {
             <div class="scroll-cue-row" onclick="window.scrollToBottomOfMain && window.scrollToBottomOfMain()">
               <span class="scroll-paddle left">⌄</span>
               <button type="button" class="scroll-cue-btn" id="scrollDownBtn">
-                <span>Explore 8.0 / 9.0 Systems &amp; Desktop Specs</span>
+                <span>One UI · Explore 8.0 / 9.0 Systems &amp; Desktop Specs</span>
               </button>
               <span class="scroll-paddle right">⌄</span>
             </div>
