@@ -2626,6 +2626,8 @@
       position: fixed;
       top: 0;
       left: 0;
+      right: auto;
+      bottom: auto;
       width: min(560px, calc(100vw - 32px));
       height: min(340px, calc(100vh - 32px));
       background: #f8fafc;
@@ -2817,6 +2819,9 @@
       const titleEl = document.getElementById("guide-preview-title");
       const subEl = document.getElementById("guide-preview-sub");
       if (!modal) return;
+      if (modal.parentElement !== document.body) {
+        document.body.appendChild(modal);
+      }
 
       let activeCard = null;
 
