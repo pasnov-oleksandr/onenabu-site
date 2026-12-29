@@ -2609,7 +2609,6 @@
       transition: transform 0.28s cubic-bezier(.22,1,.36,1), z-index 0s, box-shadow 0.28s ease;
       cursor: pointer;
     }
-    /* Układ kaskadowy (jak miejsca parkingowe) */
     .guide-card.slot-1 { transform: translateY(0px) rotate(-0.8deg); }
     .guide-card.slot-2 { transform: translateY(10px) rotate(0.7deg); }
     .guide-card.slot-3 { transform: translateY(4px) rotate(-0.6deg); }
@@ -2623,7 +2622,6 @@
       box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
     }
 
-    /* Podgląd dużej białej strony na pierwszym planie po najechaniu */
     .guide-preview-modal {
       position: fixed;
       top: 50%;
@@ -2647,9 +2645,17 @@
       opacity: 1;
       transform: translate(-50%, -50%) scale(1);
     }
-    .guide-preview-modal img {
+    .guide-preview-canvas {
+      flex: 1;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .guide-preview-canvas img {
       width: 100%;
-      height: calc(100% - 46px);
+      height: 100%;
       object-fit: cover;
       background: #ffffff;
       display: block;
@@ -2682,7 +2688,7 @@
       <span style="font-size:11.5px; color:#ff9e9e; opacity:.85;">Read First · Safety</span>
     </div>
 
-    <article class="tg-info-bubble guide-card slot-1" data-preview="assets/guide-preview.jpg" data-title="Warning · Safety Backup" data-sub="Hover preview (guide-preview.jpg)" style="background:rgba(33,18,22,0.55); border:1px dashed rgba(255,107,107,0.45);">
+    <article class="tg-info-bubble guide-card slot-1" data-preview="assets/guide-preview.jpg" data-title="Warning · Safety Backup" data-sub="assets/guide-preview.jpg" style="background:rgba(33,18,22,0.55); border:1px dashed rgba(255,107,107,0.45);">
       <div class="bubble-sender">Warning <span style="color:#ff8a8a;">Safety Backup</span></div>
       <h3>Back Up Persist &amp; Modem</h3>
       <p>Before resizing partitions or flashing multi-boot builds, back up <code>persist</code>, <code>modem</code>, and all important user files. Incorrect partitioning can cause data loss or bootloops.</p>
@@ -2695,7 +2701,7 @@
       <span style="font-size:11.5px; opacity:.65;">Preparation</span>
     </div>
 
-    <article class="tg-info-bubble guide-card slot-2" data-preview="assets/guide-preview.jpg" data-title="Unlocking Bootloader" data-sub="Hover preview (guide-preview.jpg)">
+    <article class="tg-info-bubble guide-card slot-2" data-preview="assets/guide-preview.jpg" data-title="Unlocking Bootloader" data-sub="assets/guide-preview.jpg">
       <div class="bubble-sender">Preparation <span>Xiaomi Pad 5 (nabu)</span></div>
       <h3>Unlock Bootloader &amp; Recovery</h3>
       <p>Unlock your Xiaomi Pad 5 bootloader using the official Mi Unlock flow, verify fastboot access on PC, and boot the recommended custom recovery with dynamic partition support.</p>
@@ -2708,7 +2714,7 @@
       <span style="font-size:11.5px; opacity:.65;">Flashing</span>
     </div>
 
-    <article class="tg-info-bubble guide-card slot-3" data-preview="assets/guide-preview.jpg" data-title="Custom ROM · OneNabu" data-sub="Hover preview (guide-preview.jpg)">
+    <article class="tg-info-bubble guide-card slot-3" data-preview="assets/guide-preview.jpg" data-title="Custom ROM · OneNabu" data-sub="assets/guide-preview.jpg">
       <div class="bubble-sender">Flashing <span>One UI &amp; Lineage Base</span></div>
       <h3>Install Custom ROM</h3>
       <p>Flash the ROM package via ADB sideload or fastboot, format <code>/data</code> when switching from MIUI/HyperOS, and complete the initial setup before adding modules.</p>
@@ -2721,7 +2727,7 @@
       <span style="font-size:11.5px; opacity:.55;">Android + Windows 11</span>
     </div>
 
-    <article class="tg-info-bubble guide-card slot-4" data-preview="assets/guide-preview.jpg" data-title="Dual Boot Windows 11" data-sub="Hover preview (guide-preview.jpg)">
+    <article class="tg-info-bubble guide-card slot-4" data-preview="assets/guide-preview.jpg" data-title="Dual Boot Windows 11" data-sub="assets/guide-preview.jpg">
       <div class="bubble-sender">Multi-Boot <span>Android + Windows 11</span></div>
       <h3>Partition &amp; Install Windows</h3>
       <p>Split internal storage between Android and Windows 11 ARM, apply the Windows image and UEFI boot files, and configure the dual-boot switcher for fast OS switching.</p>
@@ -2734,7 +2740,7 @@
       <span style="font-size:11.5px; opacity:.55;">WoA · GalaxyBook</span>
     </div>
 
-    <article class="tg-info-bubble guide-card slot-5" data-preview="assets/guide-preview.jpg" data-title="Galaxy Book Windows" data-sub="Hover preview (guide-preview.jpg)">
+    <article class="tg-info-bubble guide-card slot-5" data-preview="assets/guide-preview.jpg" data-title="Galaxy Book Windows" data-sub="assets/guide-preview.jpg">
       <div class="bubble-sender">WoA <span>GalaxyBook Drivers &amp; Tools</span></div>
       <h3>Drivers, Audio &amp; OfflineUpdater</h3>
       <p>Install the GalaxyBookNabu driver package, enable audio, stylus, and 120Hz display tuning, and keep UEFI components up to date via <code>OfflineUpdater.cmd</code>.</p>
@@ -2747,7 +2753,7 @@
       <span style="font-size:11.5px; opacity:.55;">Modules &amp; Recovery</span>
     </div>
 
-    <article class="tg-info-bubble guide-card slot-6" data-preview="assets/guide-preview.jpg" data-title="Post-Install &amp; Extras" data-sub="Hover preview (guide-preview.jpg)">
+    <article class="tg-info-bubble guide-card slot-6" data-preview="assets/guide-preview.jpg" data-title="Post-Install &amp; Extras" data-sub="assets/guide-preview.jpg">
       <div class="bubble-sender">Extras <span>Integrity &amp; Ecosystem</span></div>
       <h3>Apply Integrity &amp; Companion Modules</h3>
       <p>Add the recommended kernel, Play Integrity fixes, and companion packages from the Download section to complete your setup and keep Samsung services working smoothly.</p>
@@ -2757,10 +2763,12 @@
 
   <!-- Duża biała strona podglądu na pierwszym planie -->
   <div class="guide-preview-modal" id="guide-preview-modal" aria-hidden="true">
-    <img id="guide-preview-img" src="assets/guide-preview.jpg" alt="Guide Preview" />
+    <div class="guide-preview-canvas">
+      <img id="guide-preview-img" src="assets/guide-preview.jpg" alt="Guide Preview" onerror="this.style.display='none'" />
+    </div>
     <div class="guide-preview-bar">
       <div id="guide-preview-title">Guide Preview</div>
-      <span id="guide-preview-sub">Replace assets/guide-preview.jpg with your screenshot</span>
+      <span id="guide-preview-sub">assets/guide-preview.jpg</span>
     </div>
   </div>
 
@@ -2774,6 +2782,7 @@
 
       document.querySelectorAll("#tab-guide .guide-card").forEach((card) => {
         card.addEventListener("mouseenter", () => {
+          imgEl.style.display = "block";
           imgEl.src = card.dataset.preview || "assets/guide-preview.jpg";
           titleEl.textContent = card.dataset.title || "Guide Preview";
           subEl.textContent = card.dataset.sub || "";
