@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ONE NABU · One UI 8.0 & Windows 11 Galaxy Book (Xiaomi Pad 5) Dual Boot</title>
+  <title>ONE NABU · One UI & Windows 11 Galaxy Book (Xiaomi Pad 5) Dual Boot</title>
   <link rel="stylesheet" href="/assets/theme-onenabu.css" />
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
@@ -39,6 +39,42 @@
       grid-template-columns: 320px 1fr;
       height: 100dvh;
       width: 100%;
+    }
+
+
+    /* Płynne zwijanie lewego paska do samych ikon po zejściu w dół */
+    .tg-app {
+      transition: grid-template-columns 0.36s var(--ease-smooth);
+    }
+    .tg-app.sidebar-collapsed {
+      grid-template-columns: 68px 1fr;
+    }
+    .tg-app.sidebar-collapsed .tg-sidebar-top,
+    .tg-app.sidebar-collapsed .tg-folder-strip,
+    .tg-app.sidebar-collapsed .tg-item-body,
+    .tg-app.sidebar-collapsed .tg-sidebar-footer {
+      display: none !important;
+    }
+    .tg-app.sidebar-collapsed .tg-chat-list {
+      padding: 10px 6px;
+      align-items: center;
+      gap: 8px;
+    }
+    .tg-app.sidebar-collapsed .tg-chat-item {
+      justify-content: center;
+      padding: 6px;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+    }
+    .tg-app.sidebar-collapsed .tg-item-avatar {
+      width: 40px;
+      height: 40px;
+      font-size: 13px;
+    }
+    .tg-app.sidebar-collapsed .wide-banner-inner,
+    .tg-app.sidebar-collapsed .workspace-content {
+      max-width: 1440px;
     }
 
     /* LEWA KOLUMNA: Lista czatów / grup Telegrama */
@@ -684,7 +720,1594 @@
       50% { transform: translateY(4px); }
     }
 
-  </style>
+  
+    /* Tabela konfrontacji ARM64 vs PC */
+    .vs-table-wrap {
+      margin-top: 14px;
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(11, 17, 26, 0.72);
+    }
+    .vs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+    .vs-table th {
+      padding: 11px 14px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--tg-muted);
+      background: rgba(23, 33, 43, 0.9);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .vs-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      line-height: 1.45;
+      vertical-align: top;
+    }
+    .vs-table tr:last-child td { border-bottom: none; }
+    .vs-metric { font-weight: 600; color: #8cc8ff; white-space: nowrap; }
+    .vs-arm { color: #d8f3dc; background: rgba(46, 166, 111, 0.07); }
+    .vs-pc { color: #ffb4a2; background: rgba(217, 78, 120, 0.06); }
+
+  
+
+    /* Przycisk zejścia w dół z łopatkami po bokach i strzałką na pełną szerokość przycisku */
+    .scroll-cue-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: fit-content;
+      max-width: 100%;
+      margin: -2px auto 24px;
+    }
+    .scroll-cue-row {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      width: 100%;
+    }
+    .scroll-paddle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 13px;
+      background: linear-gradient(180deg, rgba(77, 163, 255, 0.26), rgba(43, 82, 120, 0.45));
+      border: 1px solid rgba(106, 179, 243, 0.45);
+      color: #8cc8ff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s, transform 0.25s;
+      user-select: none;
+    }
+    .scroll-paddle.left {
+      border-radius: 14px 0 0 14px;
+      border-right: none;
+      clip-path: polygon(16% 0%, 100% 0%, 100% 100%, 0% 100%);
+      padding-left: 16px;
+    }
+    .scroll-paddle.right {
+      border-radius: 0 14px 14px 0;
+      border-left: none;
+      clip-path: polygon(0% 0%, 84% 0%, 100% 100%, 0% 100%);
+      padding-right: 16px;
+    }
+    .scroll-cue-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 11px 22px;
+      border-radius: 0;
+      border-top: 1px solid rgba(106, 179, 243, 0.45);
+      border-bottom: 1px solid rgba(106, 179, 243, 0.45);
+      border-left: 1px solid rgba(106, 179, 243, 0.22);
+      border-right: 1px solid rgba(106, 179, 243, 0.22);
+      background: rgba(23, 33, 43, 0.9);
+      backdrop-filter: blur(12px);
+      color: #f0f7ff;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s;
+    }
+    .scroll-cue-row:hover .scroll-cue-btn,
+    .scroll-cue-row:hover .scroll-paddle {
+      background: rgba(43, 82, 120, 0.85);
+      color: #ffffff;
+    }
+    /* Szeroka strzałka pod przyciskiem o szerokości 100% przycisku */
+    .scroll-wide-arrow {
+      width: 100%;
+      height: 22px;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: wideArrowBounce 1.7s ease-in-out infinite;
+    }
+    .scroll-wide-arrow svg {
+      width: 100%;
+      height: 20px;
+      display: block;
+    }
+    @keyframes wideArrowBounce {
+      0%, 100% { transform: translateY(0); opacity: 0.7; }
+      50% { transform: translateY(5px); opacity: 1; }
+    }
+
+    /* Nawigacja i układ 3 pakietów wzorowany na play.pl/oferta/play-telewizja */
+    .play-offer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(20, 31, 45, 0.86);
+      border: 1px solid rgba(106, 179, 243, 0.18);
+    }
+    .play-offer-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .play-tab-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cfe4ff;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .play-tab-pill:hover,
+    .play-tab-pill.active {
+      background: #4da3ff;
+      border-color: #4da3ff;
+      color: #06101d;
+    }
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+    .pkg-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: rgba(19, 29, 43, 0.95);
+      border: 1px solid rgba(106, 179, 243, 0.22);
+      border-top: 4px solid #4da3ff;
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      transition: transform 0.28s var(--ease-smooth), border-color 0.28s, box-shadow 0.28s;
+    }
+    .pkg-card:hover,
+    .pkg-card.highlighted {
+      transform: translateY(-4px);
+      border-color: #6ab3f3;
+      box-shadow: 0 18px 40px rgba(77, 163, 255, 0.2);
+    }
+    .pkg-card.featured {
+      border-top: 4px solid #00d084;
+      background: linear-gradient(170deg, rgba(24, 45, 72, 0.98) 0%, rgba(15, 24, 38, 0.98) 100%);
+    }
+    .pkg-card.upcoming {
+      border-top: 4px solid #a855f7;
+      background: linear-gradient(170deg, rgba(34, 26, 58, 0.96) 0%, rgba(16, 22, 35, 0.98) 100%);
+    }
+    .pkg-ribbon {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 11px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      background: rgba(77, 163, 255, 0.18);
+      color: #8cc8ff;
+    }
+    .pkg-card.featured .pkg-ribbon {
+      background: #00d084;
+      color: #051b11;
+    }
+    .pkg-card.upcoming .pkg-ribbon {
+      background: #a855f7;
+      color: #ffffff;
+    }
+    .pkg-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .pkg-sub {
+      font-size: 12.5px;
+      color: var(--tg-muted);
+      margin-bottom: 14px;
+    }
+    /* Blok "W pakiecie" w stylu kafelków kanałów Play.pl */
+    .pkg-included-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px;
+      margin-bottom: 14px;
+      border-radius: 10px;
+      background: rgba(11, 17, 26, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .pkg-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2eeff;
+    }
+    .pkg-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: #d6e2f0;
+    }
+    .pkg-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.45;
+    }
+    .pkg-check {
+      color: #00d084;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .pkg-card.upcoming .pkg-check { color: #c084fc; }
+    .pkg-select-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: none;
+      background: #4da3ff;
+      color: #06101d;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.2s, filter 0.2s;
+    }
+    .pkg-select-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+    .pkg-card.featured .pkg-select-btn {
+      background: #00d084;
+      color: #041a10;
+    }
+    .pkg-card.upcoming .pkg-select-btn {
+      background: #a855f7;
+      color: #ffffff;
+    }
+
+
+  
+    /* ==========================================================================
+       SILNIK MOBILNY (html.engine-mobile) — automatyczny mirroring tego samego DOM
+       ========================================================================== */
+    html.engine-mobile body {
+      overflow-y: auto;
+      height: auto;
+      min-height: 100dvh;
+    }
+
+    html.engine-mobile .tg-app {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+      min-height: 100dvh;
+      padding-bottom: 72px; /* miejsce na dolny pasek nawigacji aplikacji */
+    }
+
+    /* Dolny pasek nawigacji (Bottom Tab Bar) zamiast bocznej listy czatów */
+    html.engine-mobile .tg-sidebar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      top: auto;
+      height: 66px;
+      width: 100%;
+      z-index: 120;
+      border-right: none;
+      border-top: 1px solid rgba(106, 179, 243, 0.22);
+      background: rgba(16, 24, 36, 0.94);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+    }
+    html.engine-mobile .tg-sidebar-top,
+    html.engine-mobile .tg-folder-strip,
+    html.engine-mobile .tg-sidebar-footer,
+    html.engine-mobile .tg-item-row2,
+    html.engine-mobile .tg-item-time {
+      display: none !important;
+    }
+    html.engine-mobile .tg-chat-list {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      align-items: center;
+      gap: 2px;
+      padding: 4px 6px;
+      height: 100%;
+      overflow: hidden;
+    }
+    html.engine-mobile .tg-chat-item {
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 3px;
+      min-width: 0;
+      width: 100%;
+      height: 56px;
+      padding: 4px 2px;
+      border-radius: 10px;
+      background: transparent;
+      text-align: center;
+    }
+    html.engine-mobile .tg-chat-item.active {
+      background: rgba(77, 163, 255, 0.22);
+    }
+    html.engine-mobile .tg-item-avatar {
+      width: 26px;
+      height: 26px;
+      font-size: 10px;
+    }
+    html.engine-mobile .tg-item-body {
+      width: 100%;
+    }
+    html.engine-mobile .tg-item-row1 {
+      justify-content: center;
+      margin-bottom: 0;
+    }
+    html.engine-mobile .tg-item-title {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    /* Przestrzeń robocza i kompaktowy baner mobilny */
+    html.engine-mobile .tg-workspace {
+      height: auto;
+      min-height: calc(100dvh - 66px);
+      overflow: visible;
+    }
+    html.engine-mobile .wide-banner {
+      min-height: 145px;
+    }
+    html.engine-mobile .wide-banner-inner {
+      padding: 16px 16px;
+      gap: 12px;
+    }
+    html.engine-mobile .banner-title {
+      font-size: 19px;
+      line-height: 1.22;
+    }
+    html.engine-mobile .banner-desc {
+      font-size: 12.5px;
+    }
+    html.engine-mobile .banner-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    html.engine-mobile .banner-actions a:last-child {
+      grid-column: span 2;
+      text-align: center;
+    }
+    html.engine-mobile .btn-tg-primary,
+    html.engine-mobile .btn-tg-glass {
+      text-align: center;
+      padding: 9px 12px;
+      font-size: 12.5px;
+    }
+
+    /* Kontener główny i dopasowane zdjęcie main.jpeg */
+    html.engine-mobile .workspace-content {
+      padding: 14px 14px 28px;
+    }
+    html.engine-mobile .main-showcase-img {
+      max-height: 215px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+
+    /* Przycisk zejścia w dół dopasowany do szerokości ekranu mobilnego */
+    html.engine-mobile .scroll-cue-wrap {
+      width: 100%;
+      margin-bottom: 18px;
+    }
+    html.engine-mobile .scroll-cue-btn {
+      font-size: 12px;
+      padding: 10px 12px;
+      flex: 1;
+    }
+    html.engine-mobile .scroll-paddle {
+      padding: 0 10px;
+    }
+
+    /* Karuzela pakietów Play.pl z przyciąganiem dotykowym (swipe snap) na mobile */
+    html.engine-mobile .play-offer-header {
+      padding: 10px 12px;
+    }
+    html.engine-mobile .play-offer-tabs {
+      width: 100%;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      scrollbar-width: none;
+    }
+    html.engine-mobile .play-offer-tabs::-webkit-scrollbar { display: none; }
+    html.engine-mobile .play-tab-pill { white-space: nowrap; }
+
+    html.engine-mobile .packages-grid {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 12px;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    html.engine-mobile .packages-grid::-webkit-scrollbar { display: none; }
+    html.engine-mobile .pkg-card {
+      flex: 0 0 86%;
+      scroll-snap-align: center;
+      padding: 18px 16px;
+    }
+
+    /* Tabela ARM64 vs PC w czytelnym układzie kart na smartfonie */
+    html.engine-mobile .device-power-banner {
+      padding: 16px 14px;
+    }
+    html.engine-mobile .vs-table thead { display: none; }
+    html.engine-mobile .vs-table,
+    html.engine-mobile .vs-table tbody,
+    html.engine-mobile .vs-table tr,
+    html.engine-mobile .vs-table td {
+      display: block;
+      width: 100%;
+    }
+    html.engine-mobile .vs-table tr {
+      margin-bottom: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    html.engine-mobile .vs-table td {
+      padding: 8px 12px;
+      font-size: 12.5px;
+    }
+
+    /* Community & Support + Ko-fi nad dolnym paskiem nawigacji */
+    html.engine-mobile .tg-feed {
+      height: 52dvh;
+    }
+    html.engine-mobile .tg-composer-meta {
+      grid-template-columns: 1fr;
+    }
+    html.engine-mobile .floatingchat-container-wrap,
+    html.engine-mobile .floatingchat-container-wrap-mobi {
+      right: 12px !important;
+      bottom: 76px !important;
+    }
+    html.engine-mobile .floatingchat-container,
+    html.engine-mobile .floatingchat-container-mobi {
+      right: 12px !important;
+      bottom: 132px !important;
+    }
+
+  
+
+    /* ==========================================================================
+       TIKTOK-STYLE VERTICAL VIDEO FEED (3 w rzędzie Desktop / 1 ekran Mobile)
+       ========================================================================== */
+    .sf-tiktok-stage {
+      position: relative;
+    }
+
+    /* DESKTOP: dokładnie 3 pionowe ekrany TikToka w rzędzie */
+    .sf-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .sf-app-card {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      background: #070c14;
+      border: 1px solid rgba(106, 179, 243, 0.25);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+      transition: transform 0.28s var(--ease-smooth), border-color 0.28s, box-shadow 0.28s;
+    }
+
+    .sf-app-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(106, 179, 243, 0.65);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6);
+    }
+
+    .sf-video-box {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: #050911;
+    }
+
+    .sf-video-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+
+    .sf-top-bar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .sf-os-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(18, 30, 48, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(106, 179, 243, 0.35);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .sf-duration-badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #8cc8ff;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    /* Boczne przyciski akcji po prawej w stylu TikTok (dźwięk / pauza) */
+    .sf-tiktok-actions {
+      position: absolute;
+      right: 12px;
+      bottom: 132px;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sf-tt-action-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(12, 19, 30, 0.72);
+      backdrop-filter: blur(10px);
+      color: #ffffff;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .sf-tt-action-btn:hover {
+      transform: scale(1.08);
+      background: rgba(77, 163, 255, 0.65);
+    }
+
+    /* Dolny gradient TikToka z opisem aplikacji */
+    .sf-app-body {
+      position: relative;
+      z-index: 4;
+      padding: 46px 54px 16px 15px;
+      background: linear-gradient(180deg, rgba(5, 9, 17, 0) 0%, rgba(5, 9, 17, 0.84) 42%, rgba(5, 9, 17, 0.97) 100%);
+      pointer-events: none;
+    }
+
+    .sf-app-body h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 5px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    }
+
+    .sf-app-body p {
+      font-size: 12px;
+      line-height: 1.42;
+      color: #dce8f8;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .sf-file-hint {
+      margin-top: 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #8cc8ff;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Nawigacja góra / dół dla trybu TikTok (widoczna głównie na mobile) */
+    .sf-tiktok-nav {
+      display: none;
+    }
+
+    /* ==========================================================================
+       MOBILE: Pojedynczy pełnoekranowy feed TikTok ze scrollem góra / dół
+       ========================================================================== */
+    html.engine-mobile #tab-samsung .play-offer-header {
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+    html.engine-mobile #tab-samsung .play-offer-header > div:first-child {
+      display: none;
+    }
+    html.engine-mobile .sf-grid {
+      display: flex;
+      flex-direction: column;
+      height: calc(100dvh - 148px);
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      gap: 12px;
+      border-radius: 20px;
+      scrollbar-width: none;
+    }
+    html.engine-mobile .sf-grid::-webkit-scrollbar {
+      display: none;
+    }
+    html.engine-mobile .sf-app-card {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      border-radius: 20px;
+    }
+    html.engine-mobile .sf-app-body {
+      padding: 54px 62px 20px 16px;
+    }
+    html.engine-mobile .sf-app-body h3 {
+      font-size: 17px;
+    }
+    html.engine-mobile .sf-app-body p {
+      font-size: 13px;
+      -webkit-line-clamp: 4;
+    }
+    html.engine-mobile .sf-tiktok-actions {
+      bottom: 165px;
+      right: 12px;
+    }
+    html.engine-mobile .sf-tiktok-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 15;
+    }
+    html.engine-mobile .sf-nav-arrow {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(106, 179, 243, 0.45);
+      background: rgba(14, 22, 34, 0.82);
+      backdrop-filter: blur(10px);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+    html.engine-mobile .sf-nav-arrow:active {
+      transform: scale(0.92);
+      background: #4da3ff;
+      color: #06101d;
+    }
+
+
+  
+    /* ==========================================================================
+       TRYB PEŁNOEKRANOWY DLA ZAKŁADKI SAMSUNG FEATURES (WEB + MOBILE)
+       ========================================================================== */
+    .tg-app.mode-samsung .wide-banner {
+      display: none !important;
+    }
+
+    html.engine-desktop .tg-app.mode-samsung {
+      grid-template-columns: 68px 1fr !important;
+    }
+    html.engine-desktop .tg-app.mode-samsung .tg-sidebar-top,
+    html.engine-desktop .tg-app.mode-samsung .tg-folder-strip,
+    html.engine-desktop .tg-app.mode-samsung .tg-item-body,
+    html.engine-desktop .tg-app.mode-samsung .tg-sidebar-footer {
+      display: none !important;
+    }
+    html.engine-desktop .tg-app.mode-samsung .tg-chat-list {
+      padding: 10px 6px;
+      align-items: center;
+      gap: 8px;
+    }
+    html.engine-desktop .tg-app.mode-samsung .tg-chat-item {
+      justify-content: center;
+      padding: 6px;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+    }
+    html.engine-desktop .tg-app.mode-samsung .tg-item-avatar {
+      width: 40px;
+      height: 40px;
+      font-size: 13px;
+    }
+
+    /* Dopasowanie wysokości 3 pionowych ekranów TikToka na desktopie, aby mieściły się w oknie bez ucinania */
+    html.engine-desktop #tab-samsung .workspace-content,
+    html.engine-desktop .tg-app.mode-samsung .workspace-content {
+      max-width: 1480px;
+      padding-top: 14px;
+      padding-bottom: 24px;
+    }
+    html.engine-desktop #sfAppsGrid {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 18px;
+    }
+    html.engine-desktop #sfAppsGrid .sf-app-card {
+      aspect-ratio: 9 / 15.5;
+      max-height: 76vh;
+      width: 100%;
+    }
+
+  
+    /* Gwarancja widoczności zakładki Samsung Features i kart TikToka */
+    #tab-samsung.active {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      width: 100% !important;
+      min-height: calc(100dvh - 40px) !important;
+    }
+    html.engine-desktop #tab-samsung.active #sfAppsGrid {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 18px !important;
+      width: 100% !important;
+    }
+    html.engine-desktop #tab-samsung.active .sf-app-card {
+      display: flex !important;
+      height: 600px !important;
+      min-height: 500px !important;
+      max-height: 78vh !important;
+      aspect-ratio: auto !important;
+    }
+    html.engine-mobile #tab-samsung.active #sfAppsGrid {
+      display: flex !important;
+      flex-direction: column !important;
+      height: calc(100dvh - 140px) !important;
+      min-height: 460px !important;
+    }
+    html.engine-mobile #tab-samsung.active .sf-app-card {
+      display: flex !important;
+      flex: 0 0 100% !important;
+      height: 100% !important;
+      min-height: 460px !important;
+    }
+
+  
+    /* CLEAN OVERRIDE: Samsung Features TikTok Grid & Full-Screen Workspace */
+    .tg-app.mode-samsung .wide-banner { display: none !important; }
+    .tg-app.mode-samsung .tg-workspace {
+      display: block !important;
+      width: 100% !important;
+      height: 100dvh !important;
+      overflow-y: auto !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+    .tg-app.mode-samsung .workspace-content {
+      display: block !important;
+      max-width: 1480px !important;
+      margin: 0 auto !important;
+      padding: 16px 20px 36px !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+    #tab-samsung.active {
+      display: block !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: none !important;
+      animation: none !important;
+    }
+    #tab-samsung.active .sf-tiktok-stage {
+      display: block !important;
+      width: 100% !important;
+      min-height: 520px !important;
+    }
+    html.engine-desktop #tab-samsung.active #sfAppsGrid {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 18px !important;
+    }
+    html.engine-desktop #tab-samsung.active .sf-app-card {
+      display: flex !important;
+      position: relative !important;
+      height: 580px !important;
+      min-height: 480px !important;
+      background: #0b1320 !important;
+      border-radius: 20px !important;
+      overflow: hidden !important;
+    }
+    html.engine-mobile #tab-samsung.active #sfAppsGrid {
+      display: flex !important;
+      flex-direction: column !important;
+      height: calc(100dvh - 140px) !important;
+    }
+    html.engine-mobile #tab-samsung.active .sf-app-card {
+      display: flex !important;
+      flex: 0 0 100% !important;
+      height: 100% !important;
+    }
+
+  
+    /* ==========================================================================
+       DEDYKOWANA PEŁNOEKRANOWA SCENA SAMSUNG FEATURES (TIKTOK SHORTS STAGE)
+       ========================================================================== */
+    #samsungShortsStage {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 68px; /* dokładnie obok zwiniętego lewego menu ikon */
+      z-index: 40;
+      background: radial-gradient(circle at top, #132238 0%, #09101a 100%);
+      overflow-y: auto;
+      padding: 18px 24px 36px;
+    }
+    #samsungShortsStage.active {
+      display: block !important;
+    }
+
+    html.engine-mobile #samsungShortsStage {
+      left: 0;
+      bottom: 66px; /* nad dolnym paskiem nawigacji mobilnej */
+      padding: 10px 12px 12px;
+      overflow: hidden;
+    }
+
+    .tt-stage-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .tt-stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(19, 31, 48, 0.9);
+      border: 1px solid rgba(106, 179, 243, 0.25);
+    }
+
+    /* DESKTOP: dokładnie 3 pionowe ekrany TikToka w rzędzie */
+    .tt-shorts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .tt-short-card {
+      position: relative;
+      height: 600px;
+      background: #050911;
+      border: 1px solid rgba(106, 179, 243, 0.32);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* Powiększenie aktualnie odtwarzanego klipu (5s preview) */
+    .tt-short-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+    html.engine-desktop .tt-short-card.is-playing-short {
+      transform: scale(1.045);
+      z-index: 6;
+      border: 2px solid #6ab3f3;
+      box-shadow: 0 22px 48px rgba(77, 163, 255, 0.38);
+    }
+    html.engine-desktop .tt-short-card.is-playing-short video {
+      transform: scale(1.03);
+      transition: transform 0.45s ease;
+    }
+    .tt-short-card:not(.is-playing-short) video {
+      transform: scale(1);
+      transition: transform 0.35s ease;
+    }
+
+    .tt-short-card:hover {
+      transform: translateY(-4px);
+      border-color: #6ab3f3;
+    }
+
+    .tt-short-card video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: pointer;
+    }
+
+    .tt-short-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .tt-short-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 25, 40, 0.85);
+      border: 1px solid rgba(106, 179, 243, 0.4);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .tt-short-dur {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.72);
+      color: #8cc8ff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .tt-short-mute {
+      position: absolute;
+      right: 12px;
+      bottom: 138px;
+      z-index: 4;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(12, 19, 30, 0.78);
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tt-short-overlay {
+      position: relative;
+      z-index: 3;
+      padding: 44px 54px 16px 16px;
+      background: linear-gradient(180deg, rgba(5, 9, 17, 0) 0%, rgba(5, 9, 17, 0.88) 45%, rgba(5, 9, 17, 0.98) 100%);
+      pointer-events: none;
+    }
+    .tt-short-overlay h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 5px;
+    }
+    .tt-short-overlay p {
+      font-size: 12.5px;
+      line-height: 1.42;
+      color: #dce8f8;
+    }
+    .tt-short-tags {
+      margin-top: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #8cc8ff;
+    }
+
+    /* MOBILE: 1 ekran TikToka ze scrollem góra/dół i bocznymi strzałkami */
+    .tt-mobile-arrows {
+      display: none;
+    }
+    html.engine-mobile .tt-stage-header {
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+    html.engine-mobile .tt-stage-header > div:first-child {
+      display: none;
+    }
+    html.engine-mobile .tt-shorts-grid {
+      display: flex;
+      flex-direction: column;
+      height: calc(100dvh - 132px);
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      gap: 12px;
+      scrollbar-width: none;
+    }
+    html.engine-mobile .tt-shorts-grid::-webkit-scrollbar {
+      display: none;
+    }
+    html.engine-mobile .tt-short-card {
+      flex: 0 0 100%;
+      height: 100%;
+      border-radius: 18px;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+    html.engine-mobile .tt-mobile-arrows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: fixed;
+      right: 16px;
+      top: 46%;
+      transform: translateY(-50%);
+      z-index: 50;
+    }
+    html.engine-mobile .tt-arrow-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(106, 179, 243, 0.5);
+      background: rgba(14, 22, 34, 0.85);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    }
+
+  
+    /* Wyraźne powiększenie aktywnego/pierwszego filmu po wejściu na Web */
+    html.engine-desktop #samsungShortsStage.active .tt-short-card.is-playing-short {
+      transform: scale(1.055) !important;
+      z-index: 10 !important;
+      border: 2px solid #6ab3f3 !important;
+      box-shadow: 0 24px 54px rgba(77, 163, 255, 0.45) !important;
+    }
+
+  
+    /* ==========================================================================
+       PEŁNY ODTWARZACZ PO KLIKNIĘCIU WYBRANEGO FILMU (WEB FULL PLAYER)
+       ========================================================================== */
+    #ttFullPlayerModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(5, 9, 17, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #ttFullPlayerModal.open {
+      display: flex !important;
+    }
+    .tt-modal-shell {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(320px, 430px) minmax(280px, 380px);
+      max-width: 860px;
+      width: 100%;
+      height: min(86vh, 760px);
+      background: #0c1524;
+      border: 1px solid rgba(106, 179, 243, 0.4);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+    }
+    .tt-modal-video-pane {
+      position: relative;
+      background: #000;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tt-modal-video-pane video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+    }
+    .tt-modal-info-pane {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, #101d30 0%, #0a121f 100%);
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .tt-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 10;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 25, 40, 0.85);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tt-modal-close:hover {
+      background: #4da3ff;
+      color: #06101d;
+    }
+    .tt-modal-nav-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .tt-modal-nav-btn {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(106, 179, 243, 0.35);
+      background: rgba(43, 82, 120, 0.45);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tt-modal-nav-btn:hover {
+      background: #4da3ff;
+      color: #06101d;
+    }
+    @media (max-width: 760px) {
+      .tt-modal-shell {
+        grid-template-columns: 1fr;
+        height: 88vh;
+      }
+      .tt-modal-info-pane { display: none; }
+    }
+
+  
+    /* ==========================================================================
+       INTERAKTYWNY HUD PRZEWODNIKA (TRYB URZĄDZENIA + WYMAGANE PLIKI + AKCJA)
+       ========================================================================== */
+    .guide-video-stage {
+      position: relative;
+      width: 100%;
+      background: #000;
+    }
+    .guide-hud-overlay {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 6;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .guide-hud-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(10, 18, 30, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(106, 179, 243, 0.42);
+      color: #f0f7ff;
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+    .guide-hud-chip.mode-pill {
+      border-color: rgba(0, 208, 132, 0.55);
+      color: #86efac;
+    }
+
+    /* Pasek inteligentnych sugestii pod wideo (tryb, pliki/skrypty, akcja) */
+    .guide-smart-inspector {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding: 14px 18px;
+      background: linear-gradient(180deg, rgba(16, 27, 43, 0.98) 0%, rgba(11, 19, 31, 0.98) 100%);
+      border-top: 1px solid rgba(106, 179, 243, 0.22);
+    }
+    .guide-insp-box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .guide-insp-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #8cc8ff;
+      margin-bottom: 5px;
+    }
+    .guide-insp-val {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.4;
+    }
+    .guide-files-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+    .guide-file-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(77, 163, 255, 0.16);
+      border: 1px solid rgba(77, 163, 255, 0.35);
+      color: #bae0ff;
+    }
+    .guide-tile-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .guide-tile-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(0, 208, 132, 0.12);
+      color: #86efac;
+      border: 1px solid rgba(0, 208, 132, 0.25);
+    }
+    .guide-tile-badge.file {
+      background: rgba(77, 163, 255, 0.12);
+      color: #93c5fd;
+      border-color: rgba(77, 163, 255, 0.25);
+    }
+
+    html.engine-mobile .guide-smart-inspector {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 12px 14px;
+    }
+    html.engine-mobile .guide-hud-overlay {
+      position: static;
+      padding: 8px 10px;
+      background: #0b1320;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+  
+  #tab-fastboot .af-steps {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+  }
+  #tab-fastboot .af-steps li {
+    padding: 5px 0 5px 24px;
+    position: relative;
+    font-size: 13px;
+    opacity: 0.72;
+  }
+  #tab-fastboot .af-steps li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 11px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+  }
+  #tab-fastboot .af-steps li.run { opacity: 1; color: #8cc8ff; }
+  #tab-fastboot .af-steps li.run::before { border-color: #3ad1e6; background: #3ad1e6; }
+  #tab-fastboot .af-steps li.ok { opacity: 1; color: #5fd68a; }
+  #tab-fastboot .af-steps li.ok::before { border-color: #5fd68a; background: #5fd68a; }
+  #tab-fastboot .af-steps li.bad { opacity: 1; color: #ff6b6b; }
+  #tab-fastboot .af-steps li.bad::before { border-color: #ff6b6b; background: #ff6b6b; }
+  #tab-fastboot .af-status {
+    font-size: 12.5px;
+    margin-top: 8px;
+    opacity: 0.9;
+  }
+  #tab-fastboot .af-status.ok { color: #5fd68a; }
+  #tab-fastboot .af-status.bad { color: #ff6b6b; }
+  #tab-fastboot .af-card.locked {
+    opacity: 0.48;
+  }
+  #tab-fastboot .af-card.locked button,
+  #tab-fastboot .af-card.locked input {
+    pointer-events: none;
+  }
+  #tab-fastboot .af-opt {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 9px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    background: rgba(14, 22, 33, 0.5);
+    margin-top: 8px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  #tab-fastboot .af-opt input {
+    margin-top: 3px;
+    accent-color: #4c8dff;
+  }
+  #tab-fastboot .af-divider {
+    grid-column: 1 / -1;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin: 10px 0 4px;
+    padding-top: 14px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #8cc8ff;
+  }
+  #tab-fastboot pre#afLog {
+    margin: 10px 0 0;
+    background: rgba(7, 11, 17, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 12px;
+    height: 180px;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #cbd5e1;
+  }
+
+</style>
+<style id="fb-native-styles">
+  #samsungShortsStage,
+  #samsungShortsStage.active {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  .tg-workspace:has(#tab-main:not(.active)) .wide-banner {
+    display: none !important;
+  }
+  #tab-fastboot.active {
+    display: block !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  #tab-fastboot .fb-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 10px;
+  }
+  #tab-fastboot .fb-row-nowrap {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+  }
+  #tab-fastboot .fb-input,
+  #tab-fastboot .fb-select {
+    width: 100%;
+    background: rgba(14, 22, 33, 0.72);
+    color: #f5f7fa;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font: inherit;
+    font-size: 13px;
+    margin-top: 6px;
+  }
+  #tab-fastboot .fb-btn {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #2b5278;
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  #tab-fastboot .fb-btn:hover { background: #366494; }
+  #tab-fastboot .fb-btn.secondary { background: rgba(255, 255, 255, 0.08); }
+  #tab-fastboot .fb-btn.secondary:hover { background: rgba(255, 255, 255, 0.14); }
+  #tab-fastboot .fb-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 12px;
+    opacity: 0.85;
+  }
+  #tab-fastboot .fb-bar {
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    margin-top: 10px;
+  }
+  #tab-fastboot .fb-bar > div {
+    height: 100%;
+    width: 0%;
+    background: #4c8dff;
+    transition: width 0.18s ease;
+  }
+  #tab-fastboot pre#fbLog {
+    margin: 10px 0 0;
+    background: rgba(7, 11, 17, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 12px;
+    height: 200px;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #cbd5e1;
+  }
+  #tab-fastboot .fb-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ef4444;
+    margin-right: 6px;
+  }
+  #tab-fastboot .fb-dot.ok { background: #38b000; }
+  #tab-fastboot .fb-warn {
+    display: none;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    color: #fde68a;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+</style>
+<style id="scroll-btn-pulse">
+  @keyframes scrollBtnPulse {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgba(106, 179, 243, 0.45);
+    }
+    50% {
+      transform: scale(1.03);
+      box-shadow: 0 0 18px 4px rgba(106, 179, 243, 0.72);
+    }
+  }
+  #scrollDownBtn,
+  .scroll-cue-row {
+    animation: scrollBtnPulse 2s ease-in-out infinite;
+  }
+  #scrollDownBtn:hover,
+  .scroll-cue-row:hover {
+    animation-play-state: paused;
+  }
+</style>
+<style id="cards-taller-30">
+  .tg-cards-grid .tg-info-bubble {
+    min-height: 240px;
+    padding-top: 26px !important;
+    padding-bottom: 30px !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+</style>
+<style id="editor-custom-css">
+#tab-fastboot .fb-card.locked {
+  opacity: .45;
+  transition: opacity .2s ease;
+}
+#tab-fastboot .fb-card.locked button,
+#tab-fastboot .fb-card.locked input,
+#tab-fastboot .fb-card.locked select {
+  pointer-events: none;
+}
+</style>
 </head>
 <body>
   <div class="tg-app">
@@ -696,9 +2319,9 @@
       </div>
 
       <div class="tg-folder-strip">
-        <span class="tg-folder-tab">All Channels</span>
-        <span>OneUI 8.0</span>
-        <span>Nabu</span>
+        <span class="tg-folder-tab">OneUI 8.0</span>
+        <span>OneUI 9.0 (2027)</span>
+        <span>Dual Boot</span>
       </div>
 
       <nav class="tg-chat-list" id="sidebarChatList">
@@ -729,19 +2352,16 @@
           </div>
         </button>
 
-        <button type="button" class="tg-chat-item" data-tab="samsung" data-keywords="samsung dex quick share notes good lock oneui">
-          <div class="tg-item-avatar av-samsung">SF</div>
-          <div class="tg-item-body">
-            <div class="tg-item-row1">
-              <span class="tg-item-title">Samsung Features</span>
-              <span class="tg-item-time">DeX</span>
-            </div>
-            <div class="tg-item-row2">
-              <span class="tg-item-preview">DeX, Multi-Control, Quick Share &amp; Notes</span>
-              <span class="tg-unread-badge">4</span>
-            </div>
+        <button type="button" class="tg-chat-item" data-tab="fastboot" data-keywords="samsung dex quick share notes good lock oneui">
+        <div class="tg-item-avatar av-samsung">FF</div>
+        <div class="tg-item-body">
+          <div class="tg-item-top">
+            <span class="tg-item-title">Fastboot Flash</span>
+            <span class="tg-item-time">WebUSB</span>
           </div>
-        </button>
+          <span class="tg-item-preview">Flash nabu images directly from browser</span>
+        </div>
+      </button>
 
         <button type="button" class="tg-chat-item" data-tab="sources" data-keywords="sources github repo kernel tree webhook">
           <div class="tg-item-avatar av-sources">SR</div>
@@ -805,9 +2425,9 @@
         <div class="wide-banner-inner">
           <div class="banner-left">
             <div class="banner-pill">● ONE NABU · Dual Boot</div>
-            <h1 class="banner-title">One UI 8.0 · Windows 11 Galaxy Book (Xiaomi Pad 5) Dual Boot</h1>
+            <h1 class="banner-title">One UI · Windows 11 Galaxy Book (Xiaomi Pad 5) Dual Boot</h1>
             <p class="banner-desc">
-              True Samsung One UI 8.0 and full Windows 11 Galaxy Book experience — built to work seamlessly alongside your powerful Samsung Galaxy phone.
+              True Samsung One UI and full Windows 11 Galaxy Book experience — built to work seamlessly alongside your powerful Samsung Galaxy phone.
             </p>
           </div>
           <div class="banner-actions">
@@ -819,101 +2439,160 @@
       </header>
 
       <div class="workspace-content">
-        <!-- 1. MAIN -->
-        <section class="tab-panel active" id="tab-main">
+<section class="tab-panel active" id="tab-main">
           <img class="main-showcase-img" src="/assets/media/main.jpeg" alt="OneNabu 2in1 Samsung OneUI & Galaxy Book Experience" onerror="this.style.display='none';" />
 
           <div class="scroll-cue-wrap">
-            <button type="button" class="scroll-cue-btn" id="scrollDownBtn">
-              <span>Explore Dual Spoof Galaxy AI Workspace &amp; Specs</span>
-              <span class="scroll-cue-arrow">↓</span>
-            </button>
+            <div class="scroll-cue-row" onclick="window.scrollToBottomOfMain && window.scrollToBottomOfMain()">
+              <span class="scroll-paddle left">⌄</span>
+              <button type="button" class="scroll-cue-btn" id="scrollDownBtn">
+                <span>Explore Dual Spoof Galaxy AI Workspace &amp; Specs</span>
+              </button>
+              <span class="scroll-paddle right">⌄</span>
+            </div>
           </div>
 
-          <div class="media-preview-box">
-            <video autoplay muted loop playsinline preload="metadata" onerror="this.parentElement.style.display='none';">
-              <source src="/assets/media/hero-demo.mp4" type="video/mp4" />
-            </video>
+          <!-- Pasek nawigacji pakietów w stylu Play.pl -->
+          <div class="play-offer-header" id="mainFeaturesAnchor">
+            <div>
+              <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:#8cc8ff; font-weight:700;">Choose Your OneNabu Setup</div>
+              <div style="font-size:16px; font-weight:800; color:#fff;">Select System Edition for Xiaomi Pad 5 (nabu)</div>
+            </div>
+            <div class="play-offer-tabs" id="playOfferTabs">
+              <button type="button" class="play-tab-pill active" data-pkg-filter="all">All Editions (3)</button>
+              <button type="button" class="play-tab-pill" data-pkg-filter="dualboot">Dual Boot Win 11</button>
+              <button type="button" class="play-tab-pill" data-pkg-filter="oneui8">One UI</button>
+              <button type="button" class="play-tab-pill" data-pkg-filter="oneui9">One UI 9.0 (2027)</button>
+            </div>
           </div>
 
-          <div class="tg-cards-grid" id="mainFeaturesAnchor">
-            <article class="tg-info-bubble">
-              <div class="bubble-sender">Oleksandr_Pasnov <span>Pinned · Overview</span></div>
-              <h3>About OneNabu 2in1 Project</h3>
-              <p>OneNabu 2in1 transforms the <strong>Xiaomi Pad 5 (nabu)</strong> into an intelligent Samsung OneUI &amp; Galaxy Book workstation — where desktop multitasking, subtle Galaxy AI workspace assistance, and cross-device continuity come together naturally.</p>
-              <ul>
-                <li><strong>Target Device:</strong> Xiaomi Pad 5 (<code>nabu</code> · Qualcomm SM8150)</li>
-                <li><strong>System Architecture:</strong> ARM64 · Multi-Boot &amp; Play Integrity ready</li>
-                <li><strong>Maintainer:</strong> Oleksandr_Pasnov</li>
-              </ul>
+          <div class="packages-grid" id="packagesGrid">
+            <!-- Pakiet 1: One Nabu Dual Boot Windows 11 -->
+            <article class="pkg-card featured" data-pkg="dualboot">
+              <div>
+                <span class="pkg-ribbon">Most Popular · 2-in-1 Flagship</span>
+                <h3 class="pkg-title">One Nabu Dual Boot Windows 11</h3>
+                <div class="pkg-sub">Full Samsung One UI + Native Windows 11 Galaxy Book</div>
+                <div class="pkg-included-strip">
+                  <span class="pkg-chip">One UI</span>
+                  <span class="pkg-chip">Windows 11 ARM64</span>
+                  <span class="pkg-chip">Samsung DeX</span>
+                  <span class="pkg-chip">Galaxy AI Flow</span>
+                </div>
+                <ul class="pkg-features">
+                  <li><span class="pkg-check">✓</span><span><strong>Instant Dual-Boot Switch:</strong> Boot between Samsung One UI tablet mode and full Windows 11 Galaxy Book desktop.</span></li>
+                  <li><span class="pkg-check">✓</span><span><strong>Galaxy Phone &amp; Book Synergy:</strong> Multi-Control, Quick Share, Second Screen, and universal clipboard sync.</span></li>
+                  <li><span class="pkg-check">✓</span><span><strong>Full Hardware Acceleration:</strong> 120 Hz WQHD+, quad Dolby Atmos speakers, and Play Integrity ready on <code>nabu</code>.</span></li>
+                </ul>
+              </div>
+              <button type="button" class="pkg-select-btn" onclick="window.openInstallGuide && window.openInstallGuide('One Nabu Dual Boot Windows 11')">
+                <span>Select Dual Boot Package</span>
+                <span>Install Guide →</span>
+              </button>
             </article>
 
-            <article class="tg-info-bubble">
-              <div class="bubble-sender">Samsung OneUI 8.0 · Galaxy AI Touch <span>Intelligent Workspace</span></div>
-              <h3>Fluid OneUI, DeX &amp; Smart Assistance</h3>
-              <p>Designed around effortless flow — combining large-screen DeX multitasking with subtle Galaxy AI-ready productivity tools:</p>
-              <ul>
-                <li><strong>Samsung DeX &amp; Adaptive Windows:</strong> Effortless desktop multitasking, smart window snapping, and external display scaling.</li>
-                <li><strong>Smart Notes &amp; Context Tools:</strong> Clean handwriting organization in Samsung Notes, instant text extraction, and reading assistance.</li>
-                <li><strong>Good Lock &amp; MultiStar:</strong> Tailored gestures, Theme Park visuals, and One Hand Operation+ shortcuts.</li>
-              </ul>
+            <!-- Pakiet 2: One UI -->
+            <article class="pkg-card" data-pkg="oneui8">
+              <div>
+                <span class="pkg-ribbon">Pure Samsung · Stable</span>
+                <h3 class="pkg-title">One UI Edition</h3>
+                <div class="pkg-sub">Dedicated Samsung Tablet &amp; Galaxy AI Workspace</div>
+                <div class="pkg-included-strip">
+                  <span class="pkg-chip">One UI</span>
+                  <span class="pkg-chip">DeX Desktop</span>
+                  <span class="pkg-chip">Good Lock</span>
+                  <span class="pkg-chip">Samsung Notes</span>
+                </div>
+                <ul class="pkg-features">
+                  <li><span class="pkg-check">✓</span><span><strong>Complete One UI + DeX:</strong> Resizable desktop windows, taskbar, external monitor output, and MultiStar.</span></li>
+                  <li><span class="pkg-check">✓</span><span><strong>Subtle Galaxy AI Productivity:</strong> Smart Notes handwriting cleanup, instant text extraction, and Galaxy Buds Auto-Switch.</span></li>
+                  <li><span class="pkg-check">✓</span><span><strong>All-Day ARM64 Battery:</strong> Whisper-quiet fanless operation with minimal overnight standby drain.</span></li>
+                </ul>
+              </div>
+              <button type="button" class="pkg-select-btn" onclick="window.openInstallGuide && window.openInstallGuide('One UI Edition')">
+                <span>Select One UI</span>
+                <span>Install Guide →</span>
+              </button>
             </article>
 
-            <article class="tg-info-bubble">
-              <div class="bubble-sender">Galaxy Book Ecosystem <span>Connected Intelligence</span></div>
-              <h3>Seamless Galaxy Book Continuity</h3>
-              <p>Your tablet quietly adapts to your workflow as an intuitive second screen and intelligent companion hub:</p>
-              <ul>
-                <li><strong>Multi-Control &amp; Second Screen:</strong> Glide your Galaxy Book cursor straight onto the tablet or extend your desktop wirelessly.</li>
-                <li><strong>Quick Share &amp; Shared Context:</strong> Instant peer-to-peer transfers, universal clipboard sync, and effortless cross-device flow.</li>
-                <li><strong>Galaxy Buds Auto-Switch:</strong> Smart audio handoff that follows your focus between laptop and tablet.</li>
-              </ul>
+            <!-- Pakiet 3: One UI 9.0 Coming Soon 2027 -->
+            <article class="pkg-card upcoming" data-pkg="oneui9">
+              <div>
+                <span class="pkg-ribbon">Coming Soon · 2027 Roadmap</span>
+                <h3 class="pkg-title">One UI 9.0</h3>
+                <div class="pkg-sub">Next-Gen Galaxy AI &amp; Cross-Device Architecture</div>
+                <div class="pkg-included-strip">
+                  <span class="pkg-chip">One UI 9.0 Core</span>
+                  <span class="pkg-chip">Next-Gen Galaxy AI</span>
+                  <span class="pkg-chip">2027 Release</span>
+                </div>
+                <ul class="pkg-features">
+                  <li><span class="pkg-check">✦</span><span><strong>Scheduled for 2027:</strong> Next-generation One UI 9.0 port engineered for Xiaomi Pad 5 (<code>nabu</code>) ARM64 hardware.</span></li>
+                  <li><span class="pkg-check">✦</span><span><strong>Next-Wave Ecosystem Continuity:</strong> Deeper Galaxy AI workspace integration with future Galaxy smartphones.</span></li>
+                  <li><span class="pkg-check">✦</span><span><strong>Upgrade-Ready Partitioning:</strong> Set up your bootloader and recovery now to be ready on day one.</span></li>
+                </ul>
+              </div>
+              <button type="button" class="pkg-select-btn" onclick="window.openInstallGuide && window.openInstallGuide('One UI 9.0 (2027)')">
+                <span>Prepare Device Now</span>
+                <span>Install Guide →</span>
+              </button>
             </article>
           </div>
 
-          <!-- Podsumowanie na końcu: zasilane przez jedno urządzenie — moc i parametry Xiaomi Pad 5 -->
+          <!-- Konfrontacja: ARM64 (ONE NABU) vs Tradycyjny Laptop x86 PC -->
           <div class="device-power-banner">
             <div class="device-power-header">
               <div>
-                <div class="bubble-sender" style="margin-bottom:4px;">Single-Device Powerhouse <span>All-in-One Hardware</span></div>
-                <h3 style="font-size:18px; color:#fff;">Powered by One Device — Xiaomi Pad 5 (nabu) Performance &amp; Specs</h3>
+                <div class="bubble-sender" style="margin-bottom:4px;">Direct Showdown <span>ARM64 Efficiency vs x86 Heat &amp; Losses</span></div>
+                <h3 style="font-size:18px; color:#fff;">ONE NABU (ARM64) vs Traditional x86 Laptop</h3>
               </div>
-              <span class="device-power-badge">100% Native Hardware</span>
+              <span class="device-power-badge">Zero Fans · Zero Watt Waste</span>
             </div>
             <p style="font-size:13.5px; line-height:1.55; color:#d6e2f0;">
-              Everything — from Samsung OneUI 8.0 and DeX desktop multitasking to multi-boot OS switching and Galaxy Book continuity — runs natively on a single <strong>Xiaomi Pad 5</strong> without external compute hardware.
+              Traditional x86 laptops burn most of your battery turning electricity into heat, fan noise, and overnight sleep drain. <strong>ONE NABU</strong> runs full <strong>One UI</strong> and <strong>Windows 11 Galaxy Book</strong> on lean ARM64 silicon — leaving bulky power bricks in the past.
             </p>
-            <div class="specs-grid">
-              <div class="spec-pill">
-                <div class="spec-label">Processor (SoC)</div>
-                <div class="spec-value">Qualcomm Snapdragon 860 (7 nm · Kryo 485 up to 2.96 GHz)</div>
-              </div>
-              <div class="spec-pill">
-                <div class="spec-label">Graphics (GPU)</div>
-                <div class="spec-value">Adreno 640 · Vulkan &amp; OpenGL ES Hardware Accelerated</div>
-              </div>
-              <div class="spec-pill">
-                <div class="spec-label">Display</div>
-                <div class="spec-value">11.0&quot; WQHD+ (2560 × 1600) · 120 Hz · HDR10 &amp; Dolby Vision</div>
-              </div>
-              <div class="spec-pill">
-                <div class="spec-label">Memory &amp; Storage</div>
-                <div class="spec-value">6 GB LPDDR4X RAM · 128 / 256 GB UFS 3.1 High-Speed Storage</div>
-              </div>
-              <div class="spec-pill">
-                <div class="spec-label">Battery &amp; Charging</div>
-                <div class="spec-value">8720 mAh High-Capacity Cell · 33W Fast Charging</div>
-              </div>
-              <div class="spec-pill">
-                <div class="spec-label">Audio &amp; I/O</div>
-                <div class="spec-value">Quad Stereo Speakers (Dolby Atmos) · USB-C 3.2 / Display Out &amp; Pogo Pins</div>
-              </div>
+            <div class="vs-table-wrap">
+              <table class="vs-table">
+                <thead>
+                  <tr>
+                    <th>Reality Check</th>
+                    <th>ONE NABU · ARM64 (Xiaomi Pad 5)</th>
+                    <th>Traditional x86 PC / Laptop</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="vs-metric">Energy vs Heat Loss</td>
+                    <td class="vs-arm"><strong>3–7 W</strong> in daily work — goes straight into screen &amp; tasks.</td>
+                    <td class="vs-pc"><strong>35–65 W</strong> space heater burning watts into thermal throttling.</td>
+                  </tr>
+                  <tr>
+                    <td class="vs-metric">Long-Session Runtime</td>
+                    <td class="vs-arm"><strong>10–14 hours</strong> of steady work without hunting for a wall outlet.</td>
+                    <td class="vs-pc">Drops to <strong>2.5–4 hours</strong> once tabs, sync, and turbo boost kick in.</td>
+                  </tr>
+                  <tr>
+                    <td class="vs-metric">Sleep / Standby Drain</td>
+                    <td class="vs-arm"><strong>~1–2% overnight</strong>; wakes in under 0.3 seconds like a phone.</td>
+                    <td class="vs-pc">Windows Modern Standby cooks inside your backpack and arrives at 12%.</td>
+                  </tr>
+                  <tr>
+                    <td class="vs-metric">Acoustics &amp; Comfort</td>
+                    <td class="vs-arm"><strong>0 dB completely fanless</strong> — zero dust buildup, zero whine.</td>
+                    <td class="vs-pc">Jet-engine fan spin the moment a background update starts.</td>
+                  </tr>
+                  <tr>
+                    <td class="vs-metric">Carry &amp; Charging</td>
+                    <td class="vs-arm"><strong>511 g</strong> tablet; tops up from any compact 33W phone charger.</td>
+                    <td class="vs-pc"><strong>1.8–2.5 kg</strong> laptop plus a proprietary brick weighing half a kilo.</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </section>
 
-        <!-- 2. GUIDE -->
-        <section class="tab-panel" id="tab-guide">
+<section class="tab-panel" id="tab-guide">
           <div class="tg-cards-grid">
             <article class="tg-info-bubble">
               <div class="bubble-sender">Step 01 <span>Preparation</span></div>
@@ -938,35 +2617,510 @@
           </div>
         </section>
 
-        <!-- 3. SAMSUNG FEATURES -->
-        <section class="tab-panel" id="tab-samsung">
-          <div class="media-preview-box">
-            <video autoplay muted loop playsinline preload="metadata" onerror="this.parentElement.style.display='none';">
-              <source src="/assets/media/samsung-features.mp4" type="video/mp4" />
-            </video>
+<section class="tab-panel" id="tab-fastboot">
+          <div class="tg-cards-grid">
+            <article class="tg-info-bubble af-card" id="afCard1">
+              <div class="bubble-sender">Autoflasher · Step 1 <span>Before you start</span></div>
+              <h3>Automatic ROM Installer (nabu)</h3>
+              <p>Bootloader must be unlocked, battery above 50%, and use a good USB cable. Clean install erases all user data.</p>
+              <label class="af-opt">
+                <input type="checkbox" id="afAgree">
+                <span>I understand the risks and that a clean install erases all data on the tablet.</span>
+              </label>
+            </article>
+
+            <article class="tg-info-bubble af-card locked" id="afCard2">
+              <div class="bubble-sender">Autoflasher · Step 2 <span>manifest.json</span></div>
+              <h3>Choose installer folder</h3>
+              <p>Select the release folder containing <code>manifest.json</code> and images. Files are verified locally via SHA-256 (nothing is uploaded).</p>
+              <div class="fb-row">
+                <button type="button" class="fb-btn" id="afPickBtn">Choose folder…</button>
+                <input type="file" id="afDirInput" webkitdirectory multiple style="display:none;">
+              </div>
+              <div class="af-status" id="afFilesStatus">Waiting for folder…</div>
+            </article>
+
+            <article class="tg-info-bubble af-card locked" id="afCard3">
+              <div class="bubble-sender">Autoflasher · Step 3 <span>WebUSB</span></div>
+              <h3>Connect tablet in Fastboot</h3>
+              <p>Hold <strong>Volume Down + Power</strong> until FASTBOOT appears, connect via USB, and select the device.</p>
+              <div class="fb-row">
+                <button type="button" class="fb-btn" id="afConnectBtn">Connect tablet</button>
+              </div>
+              <div class="af-status" id="afDevStatus">Not connected</div>
+            </article>
+
+            <article class="tg-info-bubble af-card locked" id="afCard4">
+              <div class="bubble-sender">Autoflasher · Step 4 <span>Flash</span></div>
+              <h3>Install Build</h3>
+              <label class="af-opt">
+                <input type="radio" name="afMode" value="clean" checked>
+                <span><strong>Clean install</strong> — erases userdata &amp; metadata</span>
+              </label>
+              <label class="af-opt">
+                <input type="radio" name="afMode" value="update">
+                <span><strong>Update</strong> — replaces system, keeps user data</span>
+              </label>
+              <div class="fb-bar"><div id="afBarFill"></div></div>
+              <div class="af-status" id="afProgText"></div>
+              <ul class="af-steps" id="afSteps"></ul>
+              <div class="fb-row">
+                <button type="button" class="fb-btn" id="afInstallBtn">Start Autoflash</button>
+              </div>
+            </article>
+
+            <article class="tg-info-bubble">
+              <div class="bubble-sender">Autoflasher Log <span>Console</span></div>
+              <div class="fb-row" style="margin-top:4px;">
+                <button type="button" class="fb-btn secondary" id="afCopyLogBtn">Copy</button>
+                <button type="button" class="fb-btn secondary" id="afClearLogBtn">Clear</button>
+              </div>
+              <pre id="afLog"></pre>
+            </article>
+
+            <div class="af-divider">Manual Fastboot Tools (Legacy / Individual Partitions)</div>
+
+            <div class="fb-warn" id="fbUsbBanner">
+              WebUSB is blocked on plain HTTP IP addresses. Open via <code>localhost</code> or enable <code>chrome://flags/#unsafely-treat-insecure-origin-as-secure</code> for <code>http://192.168.42.1:33</code>.
+            </div>
+
+            <article class="tg-info-bubble">
+              <div class="bubble-sender">OneNabu Fastboot Flash <span>WebUSB</span></div>
+              <h3><span class="fb-dot" id="fbDot"></span><span id="fbStatusText">Not connected in Fastboot</span></h3>
+              <p>Connect your Xiaomi Pad 5 (<code>nabu</code>) in Fastboot mode to flash partitions, boot recovery, or run commands directly from the browser.</p>
+              <div class="fb-row">
+                <button type="button" class="fb-btn" id="fbConnectBtn">Connect device Fastboot</button>
+                <button type="button" class="fb-btn secondary" id="fbDisconnectBtn">Disconnect</button>
+              </div>
+              <div class="fb-meta">
+                <span>Product: <strong id="fbProduct">—</strong></span>
+                <span>Slot: <strong id="fbSlot">—</strong></span>
+                <span>Unlocked: <strong id="fbUnlocked">—</strong></span>
+              </div>
+            </article>
+
+            <article class="tg-info-bubble fb-card locked">
+              <div class="bubble-sender">Commands &amp; Power <span>Fastboot</span></div>
+              <div class="fb-row-nowrap">
+                <input type="text" class="fb-input" id="fbCmdInput" placeholder="Enter command without 'fastboot' (e.g. getvar all)" style="margin-top:0;">
+                <button type="button" class="fb-btn" id="fbRunCmdBtn">Send</button>
+              </div>
+              <div class="fb-row">
+                <button type="button" class="fb-btn secondary" data-fb-cmd="reboot">Reboot</button>
+                <button type="button" class="fb-btn secondary" data-fb-cmd="reboot-fastboot">FastbootD</button>
+                <button type="button" class="fb-btn secondary" data-fb-cmd="reboot-recovery">Recovery</button>
+                <button type="button" class="fb-btn secondary" data-fb-cmd="reboot-bootloader">Bootloader</button>
+                <button type="button" class="fb-btn secondary" id="fbSwitchSlotBtn">Switch Slot</button>
+              </div>
+            </article>
+
+            <article class="tg-info-bubble fb-card locked">
+              <div class="bubble-sender">Partition Flasher <span>.img</span></div>
+              <select class="fb-select" id="fbPartSelect">
+                <option value="boot">boot</option>
+                <option value="boot_a">boot_a</option>
+                <option value="boot_b">boot_b</option>
+                <option value="dtbo">dtbo</option>
+                <option value="vendor_boot">vendor_boot</option>
+                <option value="vbmeta">vbmeta</option>
+                <option value="vbmeta_system">vbmeta_system</option>
+                <option value="super">super</option>
+                <option value="recovery">recovery</option>
+                <option value="custom">Custom partition…</option>
+              </select>
+              <input type="text" class="fb-input" id="fbCustomPart" placeholder="Custom partition name" style="display:none;">
+              <input type="file" class="fb-input" id="fbFlashFile" accept=".img,.bin">
+              <div class="fb-bar"><div id="fbBarFill"></div></div>
+              <div class="fb-row">
+                <button type="button" class="fb-btn" id="fbFlashBtn">Flash Image</button>
+              </div>
+            </article>
+
+            <article class="tg-info-bubble fb-card locked">
+              <div class="bubble-sender">Temporary Boot <span>RAM</span></div>
+              <input type="file" class="fb-input" id="fbBootFile" accept=".img">
+              <div class="fb-row">
+                <button type="button" class="fb-btn" id="fbBootBtn">Boot Image</button>
+              </div>
+            </article>
+
+            <article class="tg-info-bubble">
+              <div class="bubble-sender">Console Output <span>Log</span></div>
+              <div class="fb-row" style="margin-top:4px;">
+                <button type="button" class="fb-btn secondary" id="fbCopyLogBtn">Copy</button>
+                <button type="button" class="fb-btn secondary" id="fbClearLogBtn">Clear</button>
+              </div>
+              <pre id="fbLog"></pre>
+            </article>
           </div>
 
-          <div class="tg-cards-grid">
-            <article class="tg-info-bubble">
-              <div class="bubble-sender">Desktop Experience <span>OneUI DeX</span></div>
-              <h3>Samsung DeX Mode</h3>
-              <p>Full desktop windowing environment with bottom taskbar, external monitor output, and hardware keyboard/trackpad shortcuts.</p>
-            </article>
-            <article class="tg-info-bubble">
-              <div class="bubble-sender">Galaxy Continuity <span>Cross-Device</span></div>
-              <h3>Multi-Control &amp; Quick Share</h3>
-              <p>Instant peer-to-peer file sharing, universal clipboard sync, and seamless cursor/keyboard sharing with Galaxy Book laptops.</p>
-            </article>
-            <article class="tg-info-bubble">
-              <div class="bubble-sender">Stylus &amp; Notes <span>Productivity</span></div>
-              <h3>Samsung Notes &amp; Pen Suite</h3>
-              <p>Low-latency pen input, screen-off memo, PDF annotation, and full Good Lock module compatibility (MultiStar, Home Up, Theme Park).</p>
-            </article>
-          </div>
+          <script type="module">
+            import { FastbootDevice, setDebugLevel } from "/assets/fastboot.mjs";
+            setDebugLevel(0);
+
+
+            const $ = (id) => document.getElementById(id);
+            const logEl = $("fbLog");
+            const log = (msg) => {
+              const ts = new Date().toLocaleTimeString();
+              logEl.textContent += `[${ts}] ${msg}
+`;
+              logEl.scrollTop = logEl.scrollHeight;
+            };
+
+            let device = null;
+            let slot = "";
+
+            const setConnected = (ok) => {
+              $("fbDot").classList.toggle("ok", ok);
+              document.querySelectorAll("#tab-fastboot .fb-card").forEach(c => c.classList.toggle("locked", !ok));
+              $("fbStatusText").textContent = ok ? "Connected in Fastboot" : "Not connected in Fastboot";
+              if (!ok) {
+                $("fbProduct").textContent = "—";
+                $("fbSlot").textContent = "—";
+                $("fbUnlocked").textContent = "—";
+                slot = "";
+              }
+            };
+
+            setConnected(false);
+
+            const needDevice = () => {
+              if (!device) { log("Connect device in Fastboot first."); return false; }
+              return true;
+            };
+
+            if (!("usb" in navigator)) {
+              $("fbUsbBanner").style.display = "block";
+              log("WebUSB not available on this origin/browser.");
+            } else {
+              log("WebUSB ready (fastboot.js engine). Connect Xiaomi Pad 5 (nabu) in Fastboot mode.");
+            }
+
+            $("fbConnectBtn").onclick = async () => {
+              if (!("usb" in navigator)) { log("WebUSB unavailable — enable insecure origin flag."); return; }
+              try {
+                device = new FastbootDevice();
+                await device.connect();
+                const product = await device.getVariable("product");
+                const unlocked = await device.getVariable("unlocked");
+                slot = ((await device.getVariable("current-slot")) || "").replace("_", "");
+                $("fbProduct").textContent = product || "unknown";
+                $("fbSlot").textContent = slot ? slot.toUpperCase() : "—";
+                $("fbUnlocked").textContent = unlocked || "unknown";
+                setConnected(true);
+                log(`Connected: ${product} (slot ${slot || "?"}, unlocked: ${unlocked || "?"})`);
+              } catch (e) {
+                if (e.name !== "NotFoundError") log("Connect error: " + e.message);
+                device = null;
+              }
+            };
+
+            $("fbDisconnectBtn").onclick = async () => {
+              if (device && device.device) {
+                try { await device.device.close(); } catch (_) {}
+              }
+              device = null;
+              setConnected(false);
+              log("Disconnected.");
+            };
+
+            $("fbRunCmdBtn").onclick = async () => {
+              if (!needDevice()) return;
+              const cmd = $("fbCmdInput").value.trim();
+              if (!cmd) return;
+              try {
+                log(`$ fastboot ${cmd}`);
+                const res = await device.runCommand(cmd);
+                log(`  OKAY ${res.text || ""}`);
+              } catch (e) {
+                log("Error: " + e.message);
+              }
+            };
+            $("fbCmdInput").addEventListener("keydown", (e) => {
+              if (e.key === "Enter") $("fbRunCmdBtn").click();
+            });
+
+            document.querySelectorAll("[data-fb-cmd]").forEach((b) => {
+              b.onclick = async () => {
+                if (!needDevice()) return;
+                const cmd = b.dataset.fbCmd;
+                try {
+                  log(`$ fastboot ${cmd}`);
+                  await device.runCommand(cmd);
+                  if (cmd.startsWith("reboot")) {
+                    device = null;
+                    setConnected(false);
+                  }
+                } catch (e) {
+                  log("Error: " + e.message);
+                }
+              };
+            });
+
+            $("fbSwitchSlotBtn").onclick = async () => {
+              if (!needDevice()) return;
+              const target = slot === "a" ? "b" : "a";
+              try {
+                await device.runCommand("set_active:" + target);
+                slot = target;
+                $("fbSlot").textContent = target.toUpperCase();
+                log(`Switched active slot to ${target.toUpperCase()}`);
+              } catch (e) {
+                log("Error: " + e.message);
+              }
+            };
+
+            $("fbPartSelect").onchange = () => {
+              $("fbCustomPart").style.display = $("fbPartSelect").value === "custom" ? "block" : "none";
+            };
+
+            $("fbFlashBtn").onclick = async () => {
+              if (!needDevice()) return;
+              const file = $("fbFlashFile").files?.[0];
+              if (!file) { log("Select an image file first."); return; }
+              const part = $("fbPartSelect").value === "custom" ? $("fbCustomPart").value.trim() : $("fbPartSelect").value;
+              if (!part) { log("Enter target partition name."); return; }
+              try {
+                log(`$ fastboot flash ${part} ${file.name} (${(file.size / 1048576).toFixed(1)} MB)`);
+                $("fbBarFill").style.width = "0%";
+                let lastStep = -1;
+                await device.flashBlob(part, file, (progress) => {
+                  const raw = parseFloat(progress) || 0;
+                  const pct = Math.min(100, Math.max(0, raw <= 1 ? raw * 100 : raw));
+                  $("fbBarFill").style.width = pct.toFixed(1) + "%";
+                  const step = Math.floor(pct);
+                  if (step !== lastStep && (step % 5 === 0 || step === 1 || step === 100)) {
+                    lastStep = step;
+                    log(`  ${part}: ${pct.toFixed(1)}%`);
+                  }
+                });
+                $("fbBarFill").style.width = "100%";
+                log(`Flashed ${part} successfully.`);
+              } catch (e) {
+                log("Flash error: " + e.message);
+              }
+            };
+
+            $("fbBootBtn").onclick = async () => {
+              if (!needDevice()) return;
+              const file = $("fbBootFile").files?.[0];
+              if (!file) { log("Select a boot/recovery image first."); return; }
+              try {
+                log(`$ fastboot boot ${file.name}`);
+                await device.bootBlob(file);
+                log("Boot image sent.");
+              } catch (e) {
+                log("Boot error: " + e.message);
+              }
+            };
+
+            $("fbCopyLogBtn").onclick = () => navigator.clipboard && navigator.clipboard.writeText(logEl.textContent);
+            $("fbClearLogBtn").onclick = () => { logEl.textContent = ""; };
+          </script>
+          <script>
+            (() => {
+              const $ = (id) => document.getElementById(id);
+              const logEl = $("afLog");
+              const log = (msg) => {
+                const ts = new Date().toLocaleTimeString();
+                logEl.textContent += `[${ts}] ${msg}
+`;
+                logEl.scrollTop = logEl.scrollHeight;
+              };
+              const setStatus = (el, text, cls) => {
+                el.textContent = text;
+                el.className = "af-status" + (cls ? " " + cls : "");
+              };
+              const activate = (n) => {
+                for (let i = 1; i <= 4; i++) {
+                  const c = $("afCard" + i);
+                  if (c) c.classList.toggle("locked", i > n);
+                }
+              };
+
+              let FILES = null, MANIFEST = null, fb = null, SLOT = "";
+
+              async function sha256(file) {
+                const d = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+                return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, "0")).join("");
+              }
+
+              async function loadFolder(fileList) {
+                const map = {};
+                for (const f of fileList) {
+                  const parts = f.webkitRelativePath.split("/");
+                  const name = parts[parts.length - 1];
+                  const inImages = parts.length >= 2 && parts[parts.length - 2] === "images";
+                  if (inImages || parts.length === 2 || !map[name]) map[name] = f;
+                }
+                if (!map["manifest.json"]) throw new Error("manifest.json not found in selected folder.");
+                const m = JSON.parse(await map["manifest.json"].text());
+                const names = Object.keys(m.files);
+                let done = 0;
+                log(`manifest: ${m.name} (${names.length} files)`);
+                for (const name of names) {
+                  const f = map[name];
+                  if (!f) throw new Error("Missing file: images/" + name);
+                  if (f.size !== m.files[name].size) throw new Error("Incomplete file: images/" + name);
+                  setStatus($("afFilesStatus"), `Checking files… ${++done} of ${names.length}`);
+                  if (await sha256(f) !== m.files[name].sha256) throw new Error("Damaged file (SHA-256 mismatch): " + name);
+                  log(`  sha256 ok  ${name}  (${(f.size / 1048576).toFixed(1)} MB)`);
+                }
+                FILES = map;
+                MANIFEST = m;
+              }
+
+              const FB_FILTER = [{ classCode: 0xff, subclassCode: 0x42, protocolCode: 0x03 }];
+              class AfFastboot {
+                constructor(dev) { this.dev = dev; }
+                static async request() { return new AfFastboot(await navigator.usb.requestDevice({ filters: FB_FILTER })); }
+                async open() {
+                  const d = this.dev;
+                  await d.open();
+                  if (!d.configuration) await d.selectConfiguration(1);
+                  let found = null;
+                  for (const itf of d.configuration.interfaces)
+                    for (const alt of itf.alternates)
+                      if (alt.interfaceClass === 0xff && alt.interfaceSubclass === 0x42 && alt.interfaceProtocol === 0x03)
+                        found = { itf, alt };
+                  if (!found) throw new Error("Not a fastboot device");
+                  await d.claimInterface(found.itf.interfaceNumber);
+                  this.epIn = found.alt.endpoints.find(e => e.direction === "in" && e.type === "bulk").endpointNumber;
+                  this.epOut = found.alt.endpoints.find(e => e.direction === "out" && e.type === "bulk").endpointNumber;
+                }
+                async read() { return new TextDecoder().decode((await this.dev.transferIn(this.epIn, 256)).data); }
+                async cmd(text, quiet) {
+                  if (!quiet) log("$ fastboot " + text);
+                  await this.dev.transferOut(this.epOut, new TextEncoder().encode(text));
+                  for (;;) {
+                    const r = await this.read(), tag = r.slice(0, 4), body = r.slice(4);
+                    if (tag === "INFO") { if (!quiet) log("  " + body); continue; }
+                    if (tag === "TEXT") continue;
+                    if (tag === "OKAY") { if (!quiet) log("  OKAY " + body); return { ok: true, body }; }
+                    if (tag === "DATA") return { ok: true, data: parseInt(body, 16) };
+                    if (tag === "FAIL") { log("  FAIL " + body); throw new Error(`"${text}": ${body}`); }
+                    throw new Error("Unexpected: " + r);
+                  }
+                }
+                async getvar(n) { try { return (await this.cmd("getvar:" + n, true)).body.trim(); } catch (_) { return ""; } }
+                async flash(part, file, onBytes) {
+                  const size = file.size;
+                  log(`$ fastboot flash ${part} ${file.name} (${(size / 1048576).toFixed(1)} MB)`);
+                  const r = await this.cmd("download:" + size.toString(16).padStart(8, "0"), true);
+                  if (r.data !== size) throw new Error("Download size refused");
+                  const CH = 1638400;
+                  for (let off = 0; off < size; off += CH) {
+                    const buf = await file.slice(off, Math.min(off + CH, size)).arrayBuffer();
+                    const res = await this.dev.transferOut(this.epOut, buf);
+                    if (res.status !== "ok") throw new Error("USB transfer " + res.status);
+                    if (onBytes) onBytes(buf.byteLength);
+                  }
+                  const end = await this.read();
+                  if (!end.startsWith("OKAY")) throw new Error("download: " + end);
+                  await this.cmd("flash:" + part);
+                }
+              }
+
+              function planSteps(clean) {
+                const sup = MANIFEST.super, out = [];
+                out.push({ title: "Kernel (boot_b)", flash: ["boot_b", MANIFEST.boot] });
+                out.push({ title: "Drivers & device tree (vendor_boot_b)", flash: ["vendor_boot_b", MANIFEST.vendor_boot] });
+                out.push({ title: "Clear dtbo_b", erase: "dtbo_b" });
+                sup.forEach((f, i) => out.push({ title: `System part ${i + 1} of ${sup.length} (super)`, flash: ["super", f] }));
+                if (clean) {
+                  out.push({ title: "Erase user data", erase: "userdata" });
+                  out.push({ title: "Erase metadata", erase: "metadata" });
+                }
+                out.push({ title: "Select slot b", active: "b" });
+                out.push({ title: "Restart", reboot: true });
+                return out;
+              }
+
+              if (!("usb" in navigator)) {
+                log("WebUSB not available on this browser/origin.");
+              } else {
+                log("Autoflasher ready.");
+              }
+
+              $("afAgree").onchange = (e) => activate(e.target.checked ? 2 : 1);
+              $("afPickBtn").onclick = () => $("afDirInput").click();
+              $("afDirInput").onchange = async (e) => {
+                setStatus($("afFilesStatus"), "Checking…");
+                try {
+                  await loadFolder(e.target.files);
+                  setStatus($("afFilesStatus"), `✔ ${MANIFEST.name}: all files are intact`, "ok");
+                  activate(3);
+                } catch (err) {
+                  setStatus($("afFilesStatus"), err.message, "bad");
+                  log("ERROR: " + err.message);
+                }
+              };
+
+              $("afConnectBtn").onclick = async () => {
+                setStatus($("afDevStatus"), "Connecting…");
+                try {
+                  fb = await AfFastboot.request();
+                  await fb.open();
+                  const product = await fb.getvar("product");
+                  if (product !== "nabu") throw new Error(`Not a Xiaomi Pad 5 (found "${product || "unknown"}").`);
+                  if (await fb.getvar("is-userspace") === "yes") throw new Error("Device is in fastbootd — reboot to bootloader.");
+                  const unlocked = await fb.getvar("unlocked");
+                  if (unlocked !== "yes") throw new Error("Bootloader is locked.");
+                  SLOT = (await fb.getvar("current-slot")).replace("_", "") || "?";
+                  setStatus($("afDevStatus"), `✔ Xiaomi Pad 5 connected · unlocked · slot ${SLOT}`, "ok");
+                  activate(4);
+                } catch (err) {
+                  if (err.name !== "NotFoundError") {
+                    setStatus($("afDevStatus"), err.message, "bad");
+                    log("ERROR: " + err.message);
+                  }
+                }
+              };
+
+              $("afInstallBtn").onclick = async () => {
+                const clean = document.querySelector('input[name="afMode"]:checked').value === "clean";
+                const steps = planSteps(clean);
+                const ul = $("afSteps");
+                ul.innerHTML = "";
+                const lis = steps.map(st => { const li = document.createElement("li"); li.textContent = st.title; ul.appendChild(li); return li; });
+                const total = steps.reduce((a, st) => a + (st.flash ? FILES[st.flash[1]].size : 0), 0);
+                let sent = 0;
+                const onBytes = (n) => {
+                  sent += n;
+                  const pct = Math.min(100, sent * 100 / total);
+                  $("afBarFill").style.width = pct.toFixed(1) + "%";
+                  setStatus($("afProgText"), `${pct.toFixed(0)}% · ${(sent / 1048576).toFixed(0)} of ${(total / 1048576).toFixed(0)} MB`);
+                };
+                $("afInstallBtn").disabled = true;
+                try {
+                  for (let i = 0; i < steps.length; i++) {
+                    const st = steps[i];
+                    lis[i].className = "run";
+                    if (st.flash) await fb.flash(st.flash[0], FILES[st.flash[1]], onBytes);
+                    if (st.erase) await fb.cmd("erase:" + st.erase);
+                    if (st.active) await fb.cmd("set_active:" + st.active);
+                    if (st.reboot) { try { await fb.cmd("reboot"); } catch (_) {} }
+                    lis[i].className = "ok";
+                  }
+                  $("afBarFill").style.width = "100%";
+                  setStatus($("afProgText"), "✔ Installation complete!", "ok");
+                  log("Autoflash complete.");
+                } catch (err) {
+                  setStatus($("afProgText"), "Stopped: " + err.message, "bad");
+                  log("ERROR: " + err.message);
+                  $("afInstallBtn").disabled = false;
+                }
+              };
+
+              $("afCopyLogBtn").onclick = () => navigator.clipboard && navigator.clipboard.writeText(logEl.textContent);
+              $("afClearLogBtn").onclick = () => { logEl.textContent = ""; };
+            })();
+          </script>
+
         </section>
 
-        <!-- 4. SOURCES -->
-        <section class="tab-panel" id="tab-sources">
+<section class="tab-panel" id="tab-sources">
           <div class="tg-cards-grid">
             <article class="tg-info-bubble">
               <div class="bubble-sender">GitHub Repository <span>Open Source</span></div>
@@ -983,28 +3137,30 @@
           </div>
         </section>
 
-        <!-- 5. DOWNLOAD -->
-        <section class="tab-panel" id="tab-download">
+<section class="tab-panel" id="tab-download">
           <div class="tg-cards-grid">
-            <article class="tg-info-bubble">
-              <div class="bubble-sender">Latest Release <span>ROM Package</span></div>
-              <h3>OneNabu 2in1 Full Build (nabu)</h3>
-              <p>Complete OneUI 8.0 port archive for Xiaomi Pad 5 with pre-configured Samsung DeX, Multi-Boot scripts, and ecosystem tweaks.</p>
-              <br />
-              <a class="btn-tg-primary" href="https://github.com/pasnov-oleksandr/GalaxyBookNabu/releases" target="_blank" rel="noopener">Download from GitHub Releases ↗</a>
-            </article>
-            <article class="tg-info-bubble">
-              <div class="bubble-sender">Add-ons <span>Kernel &amp; Integrity</span></div>
-              <h3>Boot Images &amp; Companion Modules</h3>
-              <p>Download matching vendor boot images, audio fixes, and Play Integrity helper modules.</p>
-              <br />
-              <a class="btn-tg-glass" href="https://github.com/pasnov-oleksandr/GalaxyBookNabu" target="_blank" rel="noopener">Browse Files &amp; Releases ↗</a>
-            </article>
+            <a class="tg-info-bubble" href="https://t.me/MiPad_5/586" target="_blank" rel="noopener" style="text-decoration:none; color:inherit; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div class="bubble-sender">MiPad_5 <span>Release Post · #586</span></div>
+                <h3 style="margin-bottom:8px;">One Nabu · Latest Release Download</h3>
+                <p style="opacity:.86; font-size:13.5px; line-height:1.5; margin-bottom:14px;">
+                  Click this card to open the official release post on Telegram with download links, changelog, and build files.
+                </p>
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                  <span style="font-size:11.5px; padding:3px 9px; border-radius:999px; background:rgba(106,179,243,0.14); color:#8cc8ff; border:1px solid rgba(106,179,243,0.28);">#nabu</span>
+                  <span style="font-size:11.5px; padding:3px 9px; border-radius:999px; background:rgba(106,179,243,0.14); color:#8cc8ff; border:1px solid rgba(106,179,243,0.28);">#OneUI</span>
+                  <span style="font-size:11.5px; padding:3px 9px; border-radius:999px; background:rgba(106,179,243,0.14); color:#8cc8ff; border:1px solid rgba(106,179,243,0.28);">#Release</span>
+                  <span style="font-size:11.5px; padding:3px 9px; border-radius:999px; background:rgba(106,179,243,0.14); color:#8cc8ff; border:1px solid rgba(106,179,243,0.28);">#Download</span>
+                </div>
+              </div>
+              <div style="margin-top:16px; font-size:13px; font-weight:700; color:#6ab3f3;">
+                Open Telegram Post (t.me/MiPad_5/586) ↗
+              </div>
+            </a>
           </div>
         </section>
 
-        <!-- 6. COMMUNITY & SUPPORT -->
-        <section class="tab-panel" id="tab-community">
+<section class="tab-panel" id="tab-community">
           <div class="tg-group-shell" aria-label="OneNabu Telegram Community Feed">
             <div class="tg-pinned">
               <div class="tg-pinned-accent"></div>
@@ -1038,17 +3194,183 @@
             </form>
           </div>
         </section>
-
-        <footer class="site-footer">
-          ONENABU 2IN1 · Xiaomi Pad 5 (nabu) Port &amp; Tweaks by Oleksandr_Pasnov ©
-        </footer>
       </div>
     </main>
   </div>
 
   <script>
+
+    // ==========================================================================
+    // DUAL-ENGINE MIRRORING CONTROLLER (Desktop Engine <-> Mobile Engine)
+    // ==========================================================================
+    window.OneNabuEngine = (function () {
+      const root = document.documentElement;
+      const app = document.querySelector(".tg-app");
+
+      function detectMode() {
+        const params = new URLSearchParams(window.location.search);
+        const forced = params.get("view"); // opcjonalny podgląd ?view=mobile lub ?view=desktop
+        if (forced === "mobile" || forced === "desktop") return forced;
+
+        const isMobileWidth = window.innerWidth <= 840;
+        const isTgMobilePlatform = window.Telegram && window.Telegram.WebApp &&
+          ["android", "ios"].includes((window.Telegram.WebApp.platform || "").toLowerCase());
+
+        return (isMobileWidth || isTgMobilePlatform) ? "mobile" : "desktop";
+      }
+
+      function applyEngine() {
+        const mode = detectMode();
+        root.classList.remove("engine-desktop", "engine-mobile");
+        root.classList.add("engine-" + mode);
+        root.dataset.engine = mode;
+
+        if (mode === "mobile" && app) {
+          app.classList.remove("sidebar-collapsed");
+        }
+      }
+
+      // Nadpisanie funkcji przewijania w dół, aby działała identycznie na obu silnikach
+      window.scrollToBottomOfMain = function () {
+        if (root.dataset.engine === "mobile") {
+          const target = document.getElementById("mainFeaturesAnchor");
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
+            window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+          }
+        } else {
+          const ws = document.getElementById("workspaceArea");
+          if (ws) ws.scrollTo({ top: ws.scrollHeight, behavior: "smooth" });
+        }
+      };
+
+      applyEngine();
+      window.addEventListener("resize", applyEngine, { passive: true });
+      window.addEventListener("orientationchange", applyEngine, { passive: true });
+
+      return { applyEngine, detectMode };
+    })();
+
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     let activeTopic = "all";
+
+
+    // Automatyczne zwijanie lewego paska do ikon po zejściu w dół (full-width view)
+    (function setupSidebarAutoCollapse() {
+      const app = document.querySelector(".tg-app");
+      const ws = document.getElementById("workspaceArea");
+      if (!app || !ws) return;
+
+      function updateSidebarState() {
+        const mainActive = document.getElementById("tab-main")?.classList.contains("active");
+        if (mainActive && ws.scrollTop > 110) {
+          app.classList.add("sidebar-collapsed");
+        } else if (ws.scrollTop < 40) {
+          app.classList.remove("sidebar-collapsed");
+        }
+      }
+
+      ws.addEventListener("scroll", updateSidebarState, { passive: true });
+      document.getElementById("sidebarChatList")?.addEventListener("click", () => {
+        setTimeout(updateSidebarState, 50);
+      });
+    })();
+
+    // Nawigacja zakładek pakietów w stylu Play.pl
+    document.getElementById("playOfferTabs")?.addEventListener("click", (e) => {
+      const pill = e.target.closest(".play-tab-pill");
+      if (!pill) return;
+      document.querySelectorAll(".play-tab-pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      const filter = pill.dataset.pkgFilter;
+      document.querySelectorAll("#packagesGrid .pkg-card").forEach(card => {
+        card.classList.remove("highlighted");
+        if (filter === "all") {
+          card.style.display = "flex";
+        } else if (card.dataset.pkg === filter) {
+          card.style.display = "flex";
+          card.classList.add("highlighted");
+        } else {
+          card.style.display = "none";
+        }
+      });
+    });
+
+
+    // Nawigacja TikTok góra/dół na mobile oraz kontrola dźwięku
+    window.toggleShortMute = function (btn) {
+      const card = btn.closest(".sf-app-card");
+      const video = card ? card.querySelector("video") : null;
+      if (!video) return;
+      video.muted = !video.muted;
+      btn.textContent = video.muted ? "🔇" : "🔊";
+    };
+
+    (function setupTikTokNavigation() {
+      const grid = document.getElementById("sfAppsGrid");
+      const prevBtn = document.getElementById("sfPrevShort");
+      const nextBtn = document.getElementById("sfNextShort");
+      if (!grid) return;
+
+      function scrollShort(direction) {
+        const step = grid.clientHeight || 500;
+        grid.scrollBy({ top: direction * step, behavior: "smooth" });
+      }
+
+      prevBtn?.addEventListener("click", () => scrollShort(-1));
+      nextBtn?.addEventListener("click", () => scrollShort(1));
+    })();
+
+
+    // Synchronizacja trybu Samsung Features (ukrycie banera + zwinięcie paska bocznego + start od góry filmów)
+    (function setupSamsungStageFix() {
+      const app = document.querySelector(".tg-app");
+      const ws = document.getElementById("workspaceArea");
+      if (!app) return;
+
+      function syncStageMode(tabName) {
+        const currentTab = tabName || document.querySelector(".tab-panel.active")?.id?.replace("tab-", "") || "main";
+        if (currentTab === "samsung") {
+          app.classList.remove("mode-samsung");
+          app.classList.add("sidebar-collapsed");
+        } else {
+          app.classList.remove("mode-samsung");
+          if (!ws || ws.scrollTop <= 110) {
+            app.classList.remove("sidebar-collapsed");
+          }
+        }
+        if (ws) ws.scrollTo({ top: 0, behavior: "instant" });
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      // Obserwacja zmiany aktywnej zakładki w DOM (działa niezależnie od sposobu przełączenia)
+      const observer = new MutationObserver(() => {
+        const activePanel = document.querySelector(".tab-panel.active");
+        if (activePanel) {
+          syncStageMode(activePanel.id.replace("tab-", ""));
+        }
+      });
+
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        observer.observe(panel, { attributes: true, attributeFilter: ["class"] });
+      });
+
+      // Zwijanie paska bocznego także przy scrollowaniu w każdej zakładce na desktopie
+      if (ws) {
+        ws.addEventListener("scroll", () => {
+          const isSamsung = document.getElementById("tab-samsung")?.classList.contains("active");
+          if (isSamsung || ws.scrollTop > 90) {
+            app.classList.add("sidebar-collapsed");
+          } else {
+            app.classList.remove("sidebar-collapsed");
+          }
+        }, { passive: true });
+      }
+
+      // Uruchomienie od razu po załadowaniu strony
+      syncStageMode();
+    })();
 
     function switchTab(targetName) {
       const targetItem = document.querySelector(`.tg-chat-item[data-tab="${targetName}"]`);
@@ -1060,7 +3382,11 @@
 
       targetItem.classList.add("active");
       targetPanel.classList.add("active");
-      document.getElementById("workspaceArea").scrollTo({ top: 0, behavior: "smooth" });
+      const ws = document.getElementById("workspaceArea");
+      if (ws) ws.scrollTop = 0;
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
     }
 
     document.getElementById("sidebarChatList").addEventListener("click", (e) => {
@@ -1220,5 +3546,428 @@
       }
     });
   </script>
+
+  <script>
+    (function () {
+      function forceActivateTab(tabName) {
+        const app = document.querySelector(".tg-app");
+        const ws = document.getElementById("workspaceArea");
+        document.querySelectorAll(".tab-panel").forEach(p => {
+          const isMatch = p.id === "tab-" + tabName;
+          p.classList.toggle("active", isMatch);
+          if (isMatch) {
+            p.style.display = "block";
+            p.style.opacity = "1";
+            p.style.visibility = "visible";
+          } else {
+            p.style.display = "none";
+          }
+        });
+        document.querySelectorAll(".tg-chat-item[data-tab]").forEach(item => {
+          item.classList.toggle("active", item.dataset.tab === tabName);
+        });
+        if (app) {
+          if (tabName === "samsung") {
+            app.classList.remove("mode-samsung");
+          } else {
+            app.classList.remove("mode-samsung");
+            if (!ws || ws.scrollTop <= 110) {
+              app.classList.remove("sidebar-collapsed");
+            }
+          }
+        }
+        if (ws) ws.scrollTo({ top: 0, behavior: "instant" });
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      document.addEventListener("click", function (e) {
+        const chatItem = e.target.closest(".tg-chat-item[data-tab]");
+        if (chatItem) {
+          e.preventDefault();
+          forceActivateTab(chatItem.dataset.tab);
+        }
+      }, true);
+    })();
+  </script>
+
+
+  <!-- PEŁNOEKRANOWA SCENA SAMSUNG FEATURES (TIKTOK SHORTS) -->
+  <div id="samsungShortsStage" aria-label="Samsung Features Shorts">
+    <div class="tt-stage-inner">
+      <div class="tt-stage-header">
+        <div>
+          <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:#8cc8ff; font-weight:700;">Vertical Shorts Feed · ~40s App Showcases</div>
+          <div style="font-size:16px; font-weight:800; color:#fff;">Samsung Apps &amp; Phone Continuity (One UI &amp; Windows 11)</div>
+        </div>
+        <div class="play-offer-tabs" id="ttFilterTabs">
+          <button type="button" class="play-tab-pill active" data-filter="all">All Shorts (8)</button>
+          <button type="button" class="play-tab-pill" data-filter="phone">Phone Sync</button>
+          <button type="button" class="play-tab-pill" data-filter="oneui">One UI</button>
+          <button type="button" class="play-tab-pill" data-filter="windows">Windows 11</button>
+        </div>
+      </div>
+
+      <div class="tt-mobile-arrows">
+        <button type="button" class="tt-arrow-btn" id="ttUpBtn" title="Previous">▲</button>
+        <button type="button" class="tt-arrow-btn" id="ttDownBtn" title="Next">▼</button>
+      </div>
+
+      <div class="tt-shorts-grid" id="ttShortsGrid">
+        <article class="tt-short-card" data-cat="phone windows">
+          <video src="/assets/media/test.mp4" muted playsinline preload="metadata"></video>
+          <div class="tt-short-top"><span class="tt-short-badge">Windows 11 + Galaxy Phone</span><span class="tt-short-dur">~40s</span></div>
+          <button type="button" class="tt-short-mute" onclick="const v=this.parentElement.querySelector('video');v.muted=!v.muted;this.textContent=v.muted?'🔇':'🔊';">🔇</button>
+          <div class="tt-short-overlay">
+            <h3>Link to Windows &amp; Phone Link</h3>
+            <p>Live mirroring of your Samsung Galaxy smartphone in Windows 11, calls, SMS replies, and mobile app streaming.</p>
+            <div class="tt-short-tags">#PhoneContinuity · #Windows11</div>
+          </div>
+        </article>
+
+        <article class="tt-short-card" data-cat="phone oneui">
+          <video src="/assets/media/test.mp4" muted playsinline preload="metadata"></video>
+          <div class="tt-short-top"><span class="tt-short-badge">One UI + Galaxy Phone</span><span class="tt-short-dur">~40s</span></div>
+          <button type="button" class="tt-short-mute" onclick="const v=this.parentElement.querySelector('video');v.muted=!v.muted;this.textContent=v.muted?'🔇':'🔊';">🔇</button>
+          <div class="tt-short-overlay">
+            <h3>Samsung Multi-Control</h3>
+            <p>Drag files between your Samsung phone and One UI tablet, share cursor/keyboard, and answer calls seamlessly.</p>
+            <div class="tt-short-tags">#MultiControl · #OneUI8</div>
+          </div>
+        </article>
+
+        <article class="tt-short-card" data-cat="phone oneui windows">
+          <video src="/assets/media/test.mp4" muted playsinline preload="metadata"></video>
+          <div class="tt-short-top"><span class="tt-short-badge">One UI &amp; Windows 11</span><span class="tt-short-dur">~40s</span></div>
+          <button type="button" class="tt-short-mute" onclick="const v=this.parentElement.querySelector('video');v.muted=!v.muted;this.textContent=v.muted?'🔇':'🔊';">🔇</button>
+          <div class="tt-short-overlay">
+            <h3>Quick Share (Dual OS)</h3>
+            <p>High-speed Wi-Fi Direct transfers across your Samsung Galaxy phone, One UI, and Windows 11 Galaxy Book.</p>
+            <div class="tt-short-tags">#QuickShare · #DualBoot</div>
+          </div>
+        </article>
+
+        <article class="tt-short-card" data-cat="oneui">
+          <video src="/assets/media/test.mp4" muted playsinline preload="metadata"></video>
+          <div class="tt-short-top"><span class="tt-short-badge">One UI Desktop</span><span class="tt-short-dur">~40s</span></div>
+          <button type="button" class="tt-short-mute" onclick="const v=this.parentElement.querySelector('video');v.muted=!v.muted;this.textContent=v.muted?'🔇':'🔊';">🔇</button>
+          <div class="tt-short-overlay">
+            <h3>Samsung DeX Workstation</h3>
+            <p>Multi-window desktop environment, taskbar switching, external display scaling, and keyboard shortcuts on Xiaomi Pad 5.</p>
+            <div class="tt-short-tags">#SamsungDeX · #OneUI8</div>
+          </div>
+        </article>
+
+        <article class="tt-short-card" data-cat="oneui windows">
+          <video src="/assets/media/test.mp4" muted playsinline preload="metadata"></video>
+          <div class="tt-short-top"><span class="tt-short-badge">One UI + Windows 11</span><span class="tt-short-dur">~40s</span></div>
+          <button type="button" class="tt-short-mute" onclick="const v=this.parentElement.querySelector('video');v.muted=!v.muted;this.textContent=v.muted?'🔇':'🔊';">🔇</button>
+          <div class="tt-short-overlay">
+            <h3>Samsung Notes &amp; Galaxy AI</h3>
+            <p>Low-latency stylus writing, PDF annotation, smart handwriting alignment, and real-time Samsung Cloud note sync.</p>
+            <div class="tt-short-tags">#SamsungNotes · #GalaxyAI</div>
+          </div>
+        </article>
+
+        <article class="tt-short-card" data-cat="oneui windows">
+          <video src="/assets/media/test.mp4" muted playsinline preload="metadata"></video>
+          <div class="tt-short-top"><span class="tt-short-badge">One UI + Windows 11</span><span class="tt-short-dur">~40s</span></div>
+          <button type="button" class="tt-short-mute" onclick="const v=this.parentElement.querySelector('video');v.muted=!v.muted;this.textContent=v.muted?'🔇':'🔊';">🔇</button>
+          <div class="tt-short-overlay">
+            <h3>Samsung Gallery &amp; Studio</h3>
+            <p>120 Hz hardware-accelerated photo browsing, object eraser, and instant album sync with Gallery for Windows 11.</p>
+            <div class="tt-short-tags">#SamsungGallery · #120Hz</div>
+          </div>
+        </article>
+
+        <article class="tt-short-card" data-cat="phone windows">
+          <video src="/assets/media/test.mp4" muted playsinline preload="metadata"></video>
+          <div class="tt-short-top"><span class="tt-short-badge">Windows 11 Galaxy Book</span><span class="tt-short-dur">~40s</span></div>
+          <button type="button" class="tt-short-mute" onclick="const v=this.parentElement.querySelector('video');v.muted=!v.muted;this.textContent=v.muted?'🔇':'🔊';">🔇</button>
+          <div class="tt-short-overlay">
+            <h3>Samsung Flow &amp; Second Screen</h3>
+            <p>Biometric unlock handoff from your Samsung phone, shared notifications, and wireless Second Screen in Windows 11.</p>
+            <div class="tt-short-tags">#SamsungFlow · #GalaxyBook</div>
+          </div>
+        </article>
+
+        <article class="tt-short-card" data-cat="oneui">
+          <video src="/assets/media/test.mp4" muted playsinline preload="metadata"></video>
+          <div class="tt-short-top"><span class="tt-short-badge">One UI Tweaks</span><span class="tt-short-dur">~40s</span></div>
+          <button type="button" class="tt-short-mute" onclick="const v=this.parentElement.querySelector('video');v.muted=!v.muted;this.textContent=v.muted?'🔇':'🔊';">🔇</button>
+          <div class="tt-short-overlay">
+            <h3>Good Lock &amp; MultiStar</h3>
+            <p>Theme Park styling, Home Up grid tuning, multi-window pop-up gestures, and Samsung Pass autofill on nabu.</p>
+            <div class="tt-short-tags">#GoodLock · #MultiStar</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const stage = document.getElementById("samsungShortsStage");
+      const app = document.querySelector(".tg-app");
+      const grid = document.getElementById("ttShortsGrid");
+      let previewTimer = null;
+      let nextRandomTimer = null;
+
+      function stopAllShorts(keepZoomCard) {
+        clearTimeout(previewTimer);
+        clearTimeout(nextRandomTimer);
+        if (!stage) return;
+        stage.querySelectorAll(".tt-short-card").forEach(card => {
+          if (card !== keepZoomCard) {
+            card.classList.remove("is-playing-short");
+          }
+          const v = card.querySelector("video");
+          if (v) {
+            v.pause();
+            if (card !== keepZoomCard) {
+              try { v.currentTime = 0; } catch (_) {}
+            }
+          }
+        });
+      }
+
+      function getVisibleCards() {
+        if (!stage) return [];
+        return Array.from(stage.querySelectorAll(".tt-short-card")).filter(c => c.style.display !== "none");
+      }
+
+      // Otwarcie pojedynczego filmu:
+      // - initialPreview = true -> na starcie gra 5s i zatrzymuje się z zachowanym powiększeniem (zero losowego przeskoku na Web)
+      // - initialPreview = false -> po kliknięciu użytkownika odtwarza wybrany film do końca bez przerywania
+      function openSingleShort(targetCard, initialPreview) {
+        if (!stage || !stage.classList.contains("active")) return;
+        const cards = getVisibleCards();
+        if (!cards.length) return;
+
+        const card = targetCard && cards.includes(targetCard) ? targetCard : cards[0];
+        stopAllShorts(card);
+        card.classList.add("is-playing-short");
+
+        const v = card.querySelector("video");
+        if (v) {
+          v.muted = true;
+          const muteBtn = card.querySelector(".tt-short-mute");
+          if (muteBtn) muteBtn.textContent = "🔇";
+          try { v.currentTime = 0; } catch (_) {}
+          const playPromise = v.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(() => {
+              v.load();
+              v.play().catch(() => {});
+            });
+          }
+        }
+
+        const isMobile = document.documentElement.classList.contains("engine-mobile");
+
+        if (initialPreview) {
+          previewTimer = setTimeout(() => {
+            if (v) {
+              v.pause();
+              try { v.currentTime = 0; } catch (_) {}
+            }
+            if (isMobile) {
+              card.classList.remove("is-playing-short");
+              nextRandomTimer = setTimeout(() => {
+                const pool = getVisibleCards().filter(c => c !== card);
+                const nextCard = pool.length ? pool[Math.floor(Math.random() * pool.length)] : card;
+                if (nextCard) nextCard.scrollIntoView({ behavior: "smooth", block: "start" });
+                openSingleShort(nextCard, true);
+              }, 1000);
+            }
+          }, 5000);
+        }
+      }
+
+      function setSamsungStage(open) {
+        if (!stage) return;
+        if (open) {
+          stage.classList.add("active");
+          if (app) app.classList.add("sidebar-collapsed");
+          setTimeout(() => {
+            openSingleShort(getVisibleCards()[0], true);
+          }, 60);
+        } else {
+          stopAllShorts(null);
+          stage.classList.remove("active");
+          if (app) app.classList.remove("sidebar-collapsed");
+        }
+      }
+
+      // Kliknięcie dowolnej karty filmu od razu powiększa ją i odtwarza wybrany film (ponowne kliknięcie w grający film wznawia/pauzuje)
+      grid?.addEventListener("click", function (e) {
+        if (e.target.closest(".tt-short-mute")) return;
+        const clickedCard = e.target.closest(".tt-short-card");
+        if (!clickedCard) return;
+
+        const v = clickedCard.querySelector("video");
+        const isAlreadyFocused = clickedCard.classList.contains("is-playing-short");
+
+        if (isAlreadyFocused && v) {
+          clearTimeout(previewTimer);
+          clearTimeout(nextRandomTimer);
+          if (v.paused) {
+            v.muted = true;
+            v.play().catch(() => {});
+          } else {
+            v.pause();
+          }
+        } else {
+          openSingleShort(clickedCard, false);
+        }
+      });
+
+      document.addEventListener("click", function (e) {
+        const item = e.target.closest(".tg-chat-item[data-tab]");
+        if (!item) return;
+        const tab = item.dataset.tab;
+        document.querySelectorAll(".tg-chat-item[data-tab]").forEach(el => {
+          el.classList.toggle("active", el === item);
+        });
+        setSamsungStage(tab === "samsung");
+      }, true);
+
+      document.getElementById("ttFilterTabs")?.addEventListener("click", function (e) {
+        const btn = e.target.closest(".play-tab-pill");
+        if (!btn) return;
+        document.querySelectorAll("#ttFilterTabs .play-tab-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const f = btn.dataset.filter;
+        document.querySelectorAll("#ttShortsGrid .tt-short-card").forEach(c => {
+          const cats = (c.dataset.cat || "").split(" ");
+          c.style.display = (f === "all" || cats.includes(f)) ? "flex" : "none";
+        });
+        openSingleShort(getVisibleCards()[0], true);
+      });
+
+      document.getElementById("ttUpBtn")?.addEventListener("click", () => {
+        if (grid) grid.scrollBy({ top: -(grid.clientHeight || 500), behavior: "smooth" });
+      });
+      document.getElementById("ttDownBtn")?.addEventListener("click", () => {
+        if (grid) grid.scrollBy({ top: (grid.clientHeight || 500), behavior: "smooth" });
+      });
+    })();
+  </script>
+
+
+  <!-- PEŁNY ODTWARZACZ PO WYBORZE FILMU (WEB FULL PLAYER) -->
+  <div id="ttFullPlayerModal" role="dialog" aria-modal="true" aria-label="Full Video Player">
+    <div class="tt-modal-shell">
+      <button type="button" class="tt-modal-close" id="ttModalCloseBtn" title="Close player (Esc)">✕</button>
+      <div class="tt-modal-video-pane">
+        <video id="ttModalVideo" controls playsinline preload="auto"></video>
+      </div>
+      <div class="tt-modal-info-pane">
+        <div>
+          <span class="tt-short-badge" id="ttModalBadge" style="display:inline-block; margin-bottom:12px;">One UI &amp; Windows 11</span>
+          <h2 id="ttModalTitle" style="font-size:20px; font-weight:800; color:#fff; margin-bottom:10px;">App Showcase</h2>
+          <p id="ttModalDesc" style="font-size:13.5px; line-height:1.55; color:#d6e2f0;"></p>
+          <div id="ttModalTags" style="margin-top:14px; font-size:12px; font-weight:700; color:#8cc8ff;"></div>
+        </div>
+        <div>
+          <div style="font-size:12px; color:var(--tg-muted); margin-bottom:8px;">Switch showcase clip:</div>
+          <div class="tt-modal-nav-row">
+            <button type="button" class="tt-modal-nav-btn" id="ttModalPrevBtn">← Previous</button>
+            <button type="button" class="tt-modal-nav-btn" id="ttModalNextBtn">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const modal = document.getElementById("ttFullPlayerModal");
+      const modalVideo = document.getElementById("ttModalVideo");
+      const modalBadge = document.getElementById("ttModalBadge");
+      const modalTitle = document.getElementById("ttModalTitle");
+      const modalDesc = document.getElementById("ttModalDesc");
+      const modalTags = document.getElementById("ttModalTags");
+      const grid = document.getElementById("ttShortsGrid");
+      let activeIndex = 0;
+
+      function getCards() {
+        return Array.from(document.querySelectorAll("#ttShortsGrid .tt-short-card")).filter(c => c.style.display !== "none");
+      }
+
+      function openFullPlayer(card) {
+        if (!modal || !modalVideo || !card) return;
+        const cards = getCards();
+        activeIndex = Math.max(0, cards.indexOf(card));
+
+        // Zatrzymanie miniaturek w tle i zaznaczenie aktywnej karty
+        document.querySelectorAll("#ttShortsGrid .tt-short-card").forEach(c => {
+          c.classList.toggle("is-playing-short", c === card);
+          const v = c.querySelector("video");
+          if (v) v.pause();
+        });
+
+        const srcVideo = card.querySelector("video");
+        const srcUrl = (srcVideo && (srcVideo.currentSrc || srcVideo.getAttribute("src"))) || "/assets/media/test.mp4";
+
+        if (modalBadge) modalBadge.textContent = card.querySelector(".tt-short-badge")?.textContent || "";
+        if (modalTitle) modalTitle.textContent = card.querySelector("h3")?.textContent || "";
+        if (modalDesc) modalDesc.textContent = card.querySelector("p")?.textContent || "";
+        if (modalTags) modalTags.textContent = card.querySelector(".tt-short-tags")?.textContent || "";
+
+        modalVideo.src = srcUrl;
+        modalVideo.currentTime = 0;
+        modal.classList.add("open");
+        modalVideo.play().catch(() => {
+          modalVideo.muted = true;
+          modalVideo.play().catch(() => {});
+        });
+      }
+
+      function closeFullPlayer() {
+        if (!modal || !modalVideo) return;
+        modalVideo.pause();
+        modalVideo.removeAttribute("src");
+        modalVideo.load();
+        modal.classList.remove("open");
+      }
+
+      // Na wersji Web kliknięcie w dowolną kartę otwiera pełny odtwarzacz (#ttFullPlayerModal)
+      grid?.addEventListener("click", function (e) {
+        if (e.target.closest(".tt-short-mute")) return;
+        const card = e.target.closest(".tt-short-card");
+        if (!card) return;
+        if (!document.documentElement.classList.contains("engine-mobile")) {
+          e.stopImmediatePropagation();
+          openFullPlayer(card);
+        }
+      }, true);
+
+      document.getElementById("ttModalCloseBtn")?.addEventListener("click", closeFullPlayer);
+      modal?.addEventListener("click", function (e) {
+        if (e.target === modal) closeFullPlayer();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (!modal?.classList.contains("open")) return;
+        if (e.key === "Escape") closeFullPlayer();
+        if (e.key === "ArrowRight") document.getElementById("ttModalNextBtn")?.click();
+        if (e.key === "ArrowLeft") document.getElementById("ttModalPrevBtn")?.click();
+      });
+
+      document.getElementById("ttModalPrevBtn")?.addEventListener("click", function () {
+        const cards = getCards();
+        if (!cards.length) return;
+        activeIndex = (activeIndex - 1 + cards.length) % cards.length;
+        openFullPlayer(cards[activeIndex]);
+      });
+
+      document.getElementById("ttModalNextBtn")?.addEventListener("click", function () {
+        const cards = getCards();
+        if (!cards.length) return;
+        activeIndex = (activeIndex + 1) % cards.length;
+        openFullPlayer(cards[activeIndex]);
+      });
+    })();
+  </script>
+
 </body>
 </html>
