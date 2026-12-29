@@ -3281,7 +3281,7 @@
           </div>
 
         
-<!-- Floating Chat Widget (clean, silent 4h rotation) -->
+<!-- Floating Chat Widget (clean, randomized non-repeating queue) -->
 <style>
   @keyframes onenabuFloatCard {
     0%, 100% { transform: translateY(0px); }
@@ -3354,7 +3354,7 @@
 
 <script>
 (function () {
-  const SCENARIOS = [
+  const POOL = [
     [
       { side: "in",  user: "@mateo_nabu",  text: "Just finished flashing OneUI 8.0 on slot A. Encryption on /data booted clean on the first try." },
       { side: "out", user: "@kuba_dev",    text: "Nice! Keep KernelSU 1.0.5.80 legacy as is, no extra modules needed for daily stability." }
@@ -3384,10 +3384,45 @@
   const streamEl = document.getElementById("nabu-chat-stream");
   if (!streamEl) return;
 
-  function renderScenario() {
-    const idx = Math.floor(new Date().getHours() / 4) % SCENARIOS.length;
-    const msgs = SCENARIOS[idx];
+  const KEY_QUEUE = "onenabu_chat_queue_v2";
+  const KEY_STATE = "onenabu_chat_state_v2";
+  const FOUR_HOURS = 4 * 60 * 60 * 1000;
 
+  function shuffle(arr, avoidFirst) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    if (avoidFirst !== undefined && a[0] === avoidFirst && a.length > 1) {
+      [a[0], a[1]] = [a[1], a[0]];
+    }
+    return a;
+  }
+
+  function pickNextIndex() {
+    const now = Date.now();
+    const saved = JSON.parse(localStorage.getItem(KEY_STATE) || "null");
+
+    if (saved && (now - saved.ts) < FOUR_HOURS && typeof saved.idx === "number") {
+      return saved.idx;
+    }
+
+    let queue = JSON.parse(localStorage.getItem(KEY_QUEUE) || "[]");
+    const lastIdx = saved ? saved.idx : undefined;
+
+    if (!Array.isArray(queue) || queue.length === 0) {
+      queue = shuffle(POOL.map((_, i) => i), lastIdx);
+    }
+
+    const nextIdx = queue.shift();
+    localStorage.setItem(KEY_QUEUE, JSON.stringify(queue));
+    localStorage.setItem(KEY_STATE, JSON.stringify({ idx: nextIdx, ts: now }));
+    return nextIdx;
+  }
+
+  function render() {
+    const msgs = POOL[pickNextIndex()] || POOL[0];
     streamEl.innerHTML = "";
     msgs.forEach((m, i) => {
       const box = document.createElement("div");
@@ -3404,8 +3439,8 @@
     });
   }
 
-  renderScenario();
-  setInterval(renderScenario, 60 * 1000);
+  render();
+  setInterval(render, 60 * 1000);
 })();
 </script>
 
