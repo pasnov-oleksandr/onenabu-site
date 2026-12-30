@@ -3187,6 +3187,7 @@ html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-it
             $("fbConnectBtn").onclick = async () => {
               if (!("usb" in navigator)) { log("WebUSB unavailable — enable insecure origin flag."); return; }
               try {
+                log("Opening WebUSB picker...");
                 device = new FastbootDevice();
                 await device.connect();
                 const product = await device.getVariable("product");
@@ -3198,7 +3199,7 @@ html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-it
                 setConnected(true);
                 log(`Connected: ${product} (slot ${slot || "?"}, unlocked: ${unlocked || "?"})`);
               } catch (e) {
-                if (e.name !== "NotFoundError") log("Connect error: " + e.message);
+                log("Connect error [" + e.name + "]: " + e.message);
                 device = null;
               }
             };
