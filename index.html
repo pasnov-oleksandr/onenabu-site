@@ -3412,18 +3412,23 @@ html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-it
 
               function planSteps(clean) {
                 const sup = MANIFEST.super, out = [];
+                out.push({ title: "Kernel (boot_a)", flash: ["boot_a", MANIFEST.boot] });
                 out.push({ title: "Kernel (boot_b)", flash: ["boot_b", MANIFEST.boot] });
+                out.push({ title: "Drivers & device tree (vendor_boot_a)", flash: ["vendor_boot_a", MANIFEST.vendor_boot] });
                 out.push({ title: "Drivers & device tree (vendor_boot_b)", flash: ["vendor_boot_b", MANIFEST.vendor_boot] });
+                out.push({ title: "Clear dtbo_a", erase: "dtbo_a" });
                 out.push({ title: "Clear dtbo_b", erase: "dtbo_b" });
                 sup.forEach((f, i) => out.push({ title: `System part ${i + 1} of ${sup.length} (super)`, flash: ["super", f] }));
                 if (clean) {
                   out.push({ title: "Erase user data", erase: "userdata" });
                   out.push({ title: "Erase metadata", erase: "metadata" });
                 }
-                out.push({ title: "Select slot b", active: "b" });
+                out.push({ title: "Select slot a", active: "a" });
                 out.push({ title: "Restart", reboot: true });
                 return out;
               }
+
+
 
               if (!("usb" in navigator)) {
                 log("WebUSB not available on this browser/origin.");
