@@ -3440,8 +3440,8 @@ html.engine-desktop .tg-app.sidebar-collapsed:not(:has(#tab-main.active)) .tg-it
                 out.push({ title: "Kernel (boot_b)", flash: ["boot_b", MANIFEST.boot] });
                 out.push({ title: "Drivers & device tree (vendor_boot_a)", flash: ["vendor_boot_a", MANIFEST.vendor_boot] });
                 out.push({ title: "Drivers & device tree (vendor_boot_b)", flash: ["vendor_boot_b", MANIFEST.vendor_boot] });
-                out.push({ title: "Clear dtbo_a", erase: "dtbo_a" });
-                out.push({ title: "Clear dtbo_b", erase: "dtbo_b" });
+                out.push({ title: "Device tree overlay (dtbo_a)", flash: ["dtbo_a", MANIFEST.dtbo] });
+                out.push({ title: "Device tree overlay (dtbo_b)", flash: ["dtbo_b", MANIFEST.dtbo] });
                 sup.forEach((f, i) => out.push({ title: `System part ${i + 1} of ${sup.length} (super)`, flash: ["super", f] }));
                 if (clean) {
                   out.push({ title: "Erase user data", erase: "userdata" });
